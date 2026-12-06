@@ -1,0 +1,134 @@
+
+from pathlib import Path
+from Bio import SeqIO
+from urllib.parse import unquote
+import csv
+import re
+
+klasor = Path(__file__).resolve().parent
+
+fasta = klasor / "ecoli_CDS.fna"
+gff = klasor / "genomic.gff"
+
+baslangiclar = {"ATG", "GTG", "TTG"}
+stoplar = {"TAA", "TAG", "TGA"}
+
+# GFF dosyasındaki psödogen etiketleri
+pseudo_locus = set()
+
+with open(gff, encoding="utf-8") as f:
+    for satir in f:
+        if satir.startswith("#"):
+            continue
+
+        alanlar = satir.rstrip("\n").split("\t")
+
+        if len(alanlar) < 9:
+            continue
+
+        ozellikler = {}
+
+        for parca in alanlar[8].split(";"):
+            if "=" in parca:
+                anahtar, deger = parca.split("=", 1)
+                ozellikler[anahtar] = unquote(deger)
+
+        if (
+            alanlar[2].lower() == "pseudogene"
+            or ozellikler.get("pseudo", "").lower() == "true"
+            or "pseudogene" in ozellikler
+        ):
+            locus = ozellikler.get("locus_tag")
+            if locus:
+                pseudo_locus.add(locus)
+
+# Kalite kontrol sonuçları
+sonuclar = []
+temiz_kayitlar = []
+
+for kayit in SeqIO.parse(str(fasta), "fasta"):
+    dna = str(kayit.seq).upper()
+
+    eslesme = re.search(
+        r"\[locus_tag=([^\]]+)\]",
+        kayit.description
+    )
+    locus = eslesme.group(1) if eslesme else ""
+
+    baslik = kayit.description.lower()
+
+    nedenler = []
+
+    if (
+        locus in pseudo_locus
+        or "pseudo=true" in baslik
+        or "pseudogene=" in baslik
+        or "[pseudo]" in baslik
+    ):
+        nedenler.append("psodogen")
+
+    if len(dna) % 3 != 0:
+        nedenler.append("uzunluk")
+
+    if dna[:3] not in baslangiclar:
+        nedenler.append("baslangic")
+
+    if dna[-3:] not in stoplar:
+        nedenler.append("stop")
+
+    if len(dna) % 3 == 0:
+        kodonlar = [
+            dna[i:i+3]
+            for i in range(0, len(dna), 3)
+        ]
+
+        if any(k in stoplar for k in kodonlar[:-1]):
+            nedenler.append("ic_stop")
+
+    durum = "UYARI" if nedenler else "GECTI"
+
+    sonuclar.append({
+        "gen_id": kayit.id,
+        "locus_tag": locus,
+        "uzunluk": len(dna),
+        "durum": durum,
+        "nedenler": ";".join(nedenler)
+    })
+
+    if not nedenler:
+        temiz_kayitlar.append(kayit)
+
+# Sonuç dosyalarını oluştur
+with open(
+    klasor / "ecoli_qc_sonuclari.csv",
+    "w",
+    newline="",
+    encoding="utf-8-sig"
+) as f:
+    yazici = csv.DictWriter(
+        f,
+        fieldnames=[
+            "gen_id", "locus_tag",
+            "uzunluk", "durum", "nedenler"
+        ]
+    )
+    yazici.writeheader()
+    yazici.writerows(sonuclar)
+
+SeqIO.write(
+    temiz_kayitlar,
+    str(klasor / "ecoli_CDS_temiz.fna"),
+    "fasta"
+)
+
+print("E. coli QC Sonuçları")
+print("--------------------")
+print("Toplam CDS:", len(sonuclar))
+print(
+    "Uyarılı CDS:",
+    sum(x["durum"] == "UYARI" for x in sonuclar)
+)
+print("Kontrolleri geçen CDS:", len(temiz_kayitlar))
+print("\nDosyalar oluşturuldu:")
+print("ecoli_qc_sonuclari.csv")
+print("ecoli_CDS_temiz.fna")
