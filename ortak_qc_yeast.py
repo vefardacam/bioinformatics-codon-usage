@@ -10,10 +10,10 @@ import gzip
 klasor = Path(__file__).resolve().parent
 
 parser = argparse.ArgumentParser(description="CDS kalite kontrolü")
-parser.add_argument("--cds", type=Path, default=klasor / "ecoli_CDS.fna")
-parser.add_argument("--gff", type=Path, default=klasor / "genomic.gff")
-parser.add_argument("--rapor", type=Path, default=klasor / "ecoli_qc_sonuclari.csv")
-parser.add_argument("--temiz-fasta", type=Path, default=klasor / "ecoli_CDS_temiz.fna")
+parser.add_argument("--cds", type=Path, required=True)
+parser.add_argument("--gff", type=Path, required=True)
+parser.add_argument("--rapor", type=Path, required=True)
+parser.add_argument("--temiz-fasta", type=Path, required=True)
 args = parser.parse_args()
 
 def open_text(path):
