@@ -2,13 +2,21 @@
 from pathlib import Path
 from Bio import SeqIO
 from urllib.parse import unquote
+import argparse
 import csv
 import re
 
 klasor = Path(__file__).resolve().parent
 
-fasta = klasor / "ecoli_CDS.fna"
-gff = klasor / "genomic.gff"
+parser = argparse.ArgumentParser(description="CDS kalite kontrolü")
+parser.add_argument("--cds", type=Path, default=klasor / "ecoli_CDS.fna")
+parser.add_argument("--gff", type=Path, default=klasor / "genomic.gff")
+parser.add_argument("--rapor", type=Path, default=klasor / "ecoli_qc_sonuclari.csv")
+parser.add_argument("--temiz-fasta", type=Path, default=klasor / "ecoli_CDS_temiz.fna")
+args = parser.parse_args()
+
+fasta = args.cds
+gff = args.gff
 
 baslangiclar = {"ATG", "GTG", "TTG"}
 stoplar = {"TAA", "TAG", "TGA"}
@@ -100,7 +108,7 @@ for kayit in SeqIO.parse(str(fasta), "fasta"):
 
 # Sonuç dosyalarını oluştur
 with open(
-    klasor / "ecoli_qc_sonuclari.csv",
+        args.rapor,
     "w",
     newline="",
     encoding="utf-8-sig"
@@ -117,18 +125,15 @@ with open(
 
 SeqIO.write(
     temiz_kayitlar,
-    str(klasor / "ecoli_CDS_temiz.fna"),
+        str(args.temiz_fasta),
     "fasta"
 )
 
-print("E. coli QC Sonuçları")
-print("--------------------")
+print("CDS Kalite Kontrol Sonuçları")
 print("Toplam CDS:", len(sonuclar))
-print(
-    "Uyarılı CDS:",
-    sum(x["durum"] == "UYARI" for x in sonuclar)
-)
+print("Uyarılı CDS:", sum(x["durum"] == "UYARI" for x in sonuclar))
 print("Kontrolleri geçen CDS:", len(temiz_kayitlar))
+
 print("\nDosyalar oluşturuldu:")
-print("ecoli_qc_sonuclari.csv")
-print("ecoli_CDS_temiz.fna")
+print(args.rapor)
+print(args.temiz_fasta)
