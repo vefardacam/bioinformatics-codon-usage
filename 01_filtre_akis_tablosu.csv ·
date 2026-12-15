@@ -1,0 +1,6 @@
+organism_key,organism,accession,ham_kayit,elendi_psodogen,elendi_belirsiz_baz,elendi_uzunluk_3,elendi_baslangic,elendi_stop,elendi_ic_stop,temiz_kayit,korunma_orani_pct,atg_baslangic_pct,ribozomal_gen_sayisi
+plasmodium,P. falciparum 3D7,GCF_000002765.6,5356,0,0,0,0,0,4,5352,99.93,100.0,81
+yeast,S. cerevisiae S288C,GCF_000146045.2,6027,6,0,0,1,0,16,6004,99.62,100.0,132
+human,H. sapiens (MANE),GRCh38 / MANE v1.5,19363,0,70,1,33,0,24,19235,99.34,99.98,162
+ecoli,E. coli K-12,GCF_000005845.2,4318,18,0,0,6,0,3,4291,99.37,90.26,58
+streptomyces,S. coelicolor A3(2),GCF_000203835.1,8188,192,0,0,37,0,0,7959,97.2,66.84,64
