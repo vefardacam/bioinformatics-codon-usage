@@ -1,0 +1,30 @@
+        "local_path": "data/raw/streptomyces_GCF_000203835.1_ASM20383v1_assembly_stats.txt",
+        "size_bytes": 8192,
+        "sha256": "3c2c64b5589d4449a0285b8c9c708345ef1d64a535885a16b5c47d88acf1ac1c",
+        "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/203/835/GCF_000203835.1_ASM20383v1/GCF_000203835.1_ASM20383v1_assembly_stats.txt"
+      },
+      "notes": "Yüksek GC'li aktinobakteri (GC ≈ %72.1); GC ölçeğinin üst ucu"
+    },
+    {
+      "organism_key": "human",
+      "organism_name": "Homo sapiens GRCh38 (MANE Select)",
+      "owner": "Üye C",
+      "source": "NCBI RefSeq / Ensembl MANE",
+      "accession": "GRCh38 / MANE v1.5",
+      "assembly_name": "GRCh38.p14_MANE_v1.5",
+      "cds_file": {
+        "local_path": "data/raw/human_MANE.GRCh38.v1.5.refseq_rna.gbff.gz",
+        "size_bytes": 86563420,
+        "sha256": "c7cfa52db191ecd43c20b5817ee7ab6164c5bb292cb8128ab6f6a1cd0aaf5989",
+        "url": "https://ftp.ncbi.nlm.nih.gov/refseq/MANE/MANE_human/current/MANE.GRCh38.v1.5.refseq_rna.gbff.gz"
+      },
+      "summary_file": {
+        "local_path": "data/raw/human_MANE.GRCh38.v1.5.summary.txt.gz",
+        "size_bytes": 1115288,
+        "sha256": "d10ace2720681a3b2e0eefd9da4f551274a6b4141ac9bfd6a2565dfb6e9ad55c",
+        "url": "https://ftp.ncbi.nlm.nih.gov/refseq/MANE/MANE_human/current/MANE.GRCh38.v1.5.summary.txt.gz"
+      },
+      "notes": "İnsan protein kodlayan gen başına tek kanonik transkript (MANE Select); izokorik heterojen GC yapısı"
+    }
+  ]
+}
