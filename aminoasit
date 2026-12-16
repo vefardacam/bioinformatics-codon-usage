@@ -1,0 +1,33 @@
+- **Belgeler:** Sütun tanımları için [`data/VERI_SOZLUGU.md`](data/VERI_SOZLUGU.md), yapay zekâ kullanım kaydı için [`YZ_GUNLUGU.md`](YZ_GUNLUGU.md) dosyalarına bakınız.
+## Grup 5 Rol Dağılımı
+| Üye   | Ad Soyad       | Sahiplendiği İş                           |
+| ----- | -------------- | ----------------------------------------- |
+| Üye A | Feyza Ünal     | *E. coli* K-12 + Ortak QC betiği          |
+| Üye B | Nur Şimşek     | *S. cerevisiae* S288C + RSCU              |
+| Üye C | Semanur Orak   | *H. sapiens* (MANE Select) + GC1/GC2/GC3  |
+| Üye D | Büşra Karaman  | *S. coelicolor* A3(2) + ENC–GC3 ve CAI    |
+| Üye E | Vefa Arda Çam  | *P. falciparum* 3D7 + Amino asit bileşimi |
+# Büyük ham veri dosyaları GitHub 100 MB sınırını aşmaması için hariç tutulur;
+# scripts/01_download_data.py ile baştan indirilebilir.
+data/raw/*.fna.gz
+data/raw/*.gbff.gz
+data/raw/*.txt.gz
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+{
+  "downloaded_at_utc": "2026-12-08 18:10:29 UTC",
+  "downloaded_date": "2026-12-08",
+      "organism_name": "Homo sapiens GRCh38 (MANE Select)",
+      "owner": "Üye C",
+      "source": "NCBI RefSeq / Ensembl MANE",
+      "accession": "GRCh38 / MANE v1.5.",
+      "assembly_name": "GRCh38.p14_MANE_v1.5.",
+      "accession": "GRCh38 / MANE v1.5",
+      "assembly_name": "GRCh38.p14_MANE_v1.5",
+      "cds_file": {
+        "local_path": "data/raw/human_MANE.GRCh38.v1.5.refseq_rna.gbff.gz",
+        "size_bytes": 86563420,
+    }
+  ]
+}
