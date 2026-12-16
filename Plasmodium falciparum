@@ -1,0 +1,115 @@
+# Grup 5 (Üye E) — *Plasmodium falciparum* 3D7 ve GC İçeriğinin Amino Asit Seçimine Etkisi
+
+- **Ders:** MBG403 Biyoinformatik (2026–2027 Güz Dönemi)
+- **Kurum:** Sivas Cumhuriyet Üniversitesi, Fen Fakültesi, Moleküler Biyoloji ve Genetik
+- **Ana Proje:** Genetik Kodun Lehçeleri: Bakteri, Maya, Sıtma Paraziti ve İnsanda Kodon Kullanım Yanlılığı
+- **Üye E Sorumluluğu:** Vefa Arda Çam — *Plasmodium falciparum* 3D7 veri hattı + 5 organizma arası amino asit bileşimi analizi
+
+## Proje Özeti
+
+Genetik kodun dejenereliği nedeniyle 18 amino asit birden fazla eş anlamlı kodonla kodlanır. Ancak mutasyon basıncı uç noktalara ulaştığında — örneğin genom GC içeriği **%19,3** olan sıtma paraziti *Plasmodium falciparum* 3D7 ile genom GC içeriği **%72,1** olan *Streptomyces coelicolor* A3(2) arasında — nükleotit yanlılığı yalnızca üçüncü (wobble) kodon pozisyonunu (`GC3`) değil, birinci ve ikinci pozisyonlar (`GC1`, `GC2`) üzerinden **proteinlerin amino asit bileşimini** de doğrudan şekillendirir.
+
+Bu depo, Grup 5 kapsamında beş organizmanın resmi NCBI RefSeq ve MANE Select protein kodlayan dizileri (CDS) üzerinde yürütülen ortak kalite kontrol (QC), kodon kullanım yanlılığı (`GC1/2/3`, `RSCU`, `ENC`, `CAI`) ve özellikle **Üye E** odağındaki **GC–amino asit seçimi (GARP vs. FYMINK)** ile ***P. falciparum* poli-Asparajin (poly-Asn)** analizlerini tekrarlanabilir Python betikleri ve Jupyter/Colab defteriyle sunar.
+
+## Veri Kaynakları ve Ortak QC Özeti
+
+Ham veriler `scripts/01_download_data.py` ile **08.12.2026** tarihinde resmi NCBI FTP sunucularından indirilmiş, `data/raw/` klasöründe değiştirilmeden saklanmış ve SHA-256 doğrulama özetleri [`data/raw/download_manifest.json`](data/raw/download_manifest.json) dosyasına kaydedilmiştir.
+
+| Organizma                        | Sorumlu | Erişim / Sürüm        | Ham CDS | Temiz CDS | Korunma | Ribozomal |
+| -------------------------------- | ------- | --------------------- | ------: | --------: | ------: | --------: |
+| *Plasmodium falciparum* 3D7      | Üye E   | `GCF_000002765.6`     |   5.356 |     5.352 |  %99,93 |        81 |
+| *Saccharomyces cerevisiae* S288C | Üye B   | `GCF_000146045.2`     |   6.027 |     6.004 |  %99,62 |       132 |
+| *Homo sapiens* (MANE Select)     | Üye C   | `GRCh38 / MANE v1.5`  |  19.363 |    19.235 |  %99,34 |       162 |
+| *Escherichia coli* K-12 MG1655   | Üye A   | `GCF_000005845.2`     |   4.318 |     4.291 |  %99,37 |        58 |
+| *Streptomyces coelicolor* A3(2)  | Üye D   | `GCF_000203835.1`     |   8.188 |     7.959 |  %97,20 |        64 |
+
+Ortak QC filtre sırası:
+
+1. Psödogen (`pseudo=true`) kayıtlarının elenmesi
+2. Standart `A/T/G/C` dışı belirsiz baz içeren dizilerin elenmesi
+3. Uzunluğu 3'ün katı olmayan dizilerin elenmesi
+4. Geçerli başlangıç (`ATG`, `GTG`, `TTG`) ve stop (`TAA`, `TAG`, `TGA`) kontrolü
+5. İç stop kodonu bulunan dizilerin elenmesi
+
+## Üye E Temel Bulguları: *Plasmodium* ve Amino Asit Bileşimi
+
+| Organizma               | Genom GC | CDS GC |   GC3 |   ENC | GARP (%) | FYMINK (%) | Asn (%) | Poli-Asn (≥5 N) |
+| ----------------------- | -------: | -----: | ----: | ----: | -------: | ---------: | ------: | --------------: |
+| *P. falciparum* 3D7     |    %19,3 | %25,04 | %18,1 | 38,12 |   %10,98 |     %45,42 |  %12,10 |          %31,65 |
+| *S. cerevisiae* S288C   |    %38,3 | %40,35 | %39,4 | 50,31 |   %19,92 |     %29,89 |   %5,79 |           %1,63 |
+| *H. sapiens* (MANE)     |    %40,9 | %53,08 | %60,3 | 48,24 |   %25,89 |     %22,54 |   %3,48 |           %0,06 |
+| *E. coli* K-12          |    %50,8 | %51,02 | %54,7 | 47,06 |   %26,25 |     %24,56 |   %3,87 |           %0,00 |
+| *S. coelicolor* A3(2)   |    %72,1 | %72,15 | %92,6 | 31,59 |   %37,62 |     %13,14 |   %1,65 |           %0,00 |
+
+- **GC-zengin kodonlu GARP (Gly, Ala, Arg, Pro):** CDS GC içeriği arttıkça proteomdaki payı %10,98'den %37,62'ye yükselir (`r = +0,9983`, `p = 0,00008`).
+- **AT-zengin kodonlu FYMINK (Phe, Tyr, Met, Ile, Asn, Lys):** Aynı GC ekseninde %45,42'den %13,14'e düşer (`r = -0,9819`, `p = 0,00293`).
+- **Poli-Asparajin (Poly-Asn) İmzası:** *P. falciparum* 3D7 proteomunun %14,43'ü (ağırlıklı proteom) Asparajin olup temiz genlerin **%31,65'inde** (1.694 gen; en uzun kesintisiz tekrar = 83 Asn) en az 5 ardışık Asparajin (`NNNNN+`) bulunur.
+- **Nötralite Analizi (Sueoka, 1988):** *P. falciparum* genlerinde `GC12–GC3` regresyon eğimi `0,2485` (`r = 0,1725`) olup aşırı AT mutasyon basıncına rağmen protein katlanmasını koruyan arındırıcı doğal seçilimin sürdüğünü gösterir.
+- **Bonus Optimizasyon (*TP53* -> *E. coli*):** Gerçek MANE Select insan *TP53* geni (`NM_000546.6`, 393 kodon) optimize edildiğinde amino asit özdeşliği %100 korunarak *E. coli* CAI değeri `0,3514`'ten `1,0000`'e yükselmiş, 74 nadir kodon sıfırlanmıştır.
+
+### Üye E Ana Grafikleri
+
+![GC İçeriğinin Amino Asit Seçimine Etkisi](results/figures/fig05_amino_asit_gc_iliskisi.png)
+
+![Plasmodium falciparum 3D7 Uç AT Proteom Profili](results/figures/fig06_plasmodium_uc_gc_profili.png)
+
+## Depo Yapısı
+
+```text
+grup05_kodon_yanliligi/
+├── README.md                          <- Proje özeti, bulgular ve çalıştırma rehberi
+├── .gitignore                         <- 100 MB üzeri ham dosyaları dışlar
+├── YZ_GUNLUGU.md                      <- Yapay zekâ kullanım ve doğrulama günlüğü
+├── data/
+│   ├── raw/                           <- Ham NCBI RefSeq / MANE dosyaları (DEĞİŞTİRİLMEZ)
+│   ├── processed/                     <- Temiz gen metrikleri ve Plasmodium uzun format tablo
+│   └── VERI_SOZLUGU.md                <- Dosya ve sütun açıklamaları
+├── notebooks/
+│   └── Grup05_UyeE_Plasmodium_ve_AminoAsit_Analizi.ipynb
+├── scripts/
+│   ├── 01_download_data.py            <- Veri indirme ve SHA-256 kaydı
+│   ├── 02_qc_and_analysis.py          <- Ortak QC, RSCU, ENC, CAI ve Amino Asit analizi
+│   ├── 03_generate_figures.py         <- 6 adet 300 DPI grafik
+│   ├── 04_create_notebook.py          <- Jupyter/Colab defteri üretici
+│   ├── 05_generate_report_html_pdf.py <- 12 sayfalık PDF rapor üretici
+│   └── 06_generate_pptx.py            <- 12 slaytlık PPTX sunum üretici
+├── results/
+│   ├── tables/                        <- CSV ve JSON sonuç tabloları
+│   └── figures/                       <- 300 DPI PNG şekiller (fig01-fig06)
+├── report/
+│   └── Grup05_UyeE_Rapor.pdf          <- Teslim edilecek 12 sayfalık PDF rapor
+├── presentation/
+│   └── Grup05_UyeE_Sunum.pptx         <- 10 dakikalık sunum dosyası
+└── toplantilar/                       <- 5 haftalık toplantı notu
+```
+
+## Kurulum ve Çalıştırma
+
+```bash
+pip install biopython pandas numpy scipy matplotlib seaborn python-pptx nbformat
+
+python scripts/01_download_data.py
+python scripts/02_qc_and_analysis.py
+python scripts/03_generate_figures.py
+python scripts/05_generate_report_html_pdf.py
+python scripts/06_generate_pptx.py
+```
+
+Google Colab kullanıcıları [`notebooks/Grup05_UyeE_Plasmodium_ve_AminoAsit_Analizi.ipynb`](notebooks/Grup05_UyeE_Plasmodium_ve_AminoAsit_Analizi.ipynb) defterini doğrudan çalıştırabilir.
+
+## Kod İncelemesi (Review) ve Doğrulama Özeti
+
+- **Satır Sayısı Denkliği:** Beş organizmanın tamamında `ham_kayit - elenen_toplam == temiz_kayit` doğrulandı (`5.356 - 4 = 5.352` *P. falciparum*).
+- **Küçük Örnek RSCU Doğrulaması:** İki genlik elle hesaplanan testte `ATG = 1,00`, `TGG = 1,00`, `TTT = 1,60`, `TTC = 0,40`, `GCT = 2,00` değerleri otomatik `assert` testinden geçti.
+- **Biyolojik Mantık Kontrolü:** Tüm GC oranları `%0–100`, ENC değerleri `20–61`, CAI değerleri `0–1` aralığındadır.
+- **Belgeler:** Sütun tanımları için [`data/VERI_SOZLUGU.md`](data/VERI_SOZLUGU.md), yapay zekâ kullanım kaydı için [`YZ_GUNLUGU.md`](YZ_GUNLUGU.md) dosyalarına bakınız.
+
+## Grup 5 Rol Dağılımı
+
+| Üye   | Ad Soyad       | Sahiplendiği İş                           |
+| ----- | -------------- | ----------------------------------------- |
+| Üye A | Feyza Ünal     | *E. coli* K-12 + Ortak QC betiği          |
+| Üye B | Nur Şimşek     | *S. cerevisiae* S288C + RSCU              |
+| Üye C | Semanur Orak   | *H. sapiens* (MANE Select) + GC1/GC2/GC3  |
+| Üye D | Büşra Karaman  | *S. coelicolor* A3(2) + ENC–GC3 ve CAI    |
+| Üye E | Vefa Arda Çam  | *P. falciparum* 3D7 + Amino asit bileşimi |
