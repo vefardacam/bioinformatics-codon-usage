@@ -1,0 +1,25 @@
+# Grup 5 yapay zekâ kullanım günlüğü
+
+## Üye A çalışmasına verilen destek
+
+Araçlar ChatGPT ve Codex. Aşağıdaki istemler konuşmalardan özetlenmiştir. Grup dışından bir yardımcı, yapay zekâ desteğiyle dosyaları hazırladı ve VS Code üzerinden deneme yaptı. Bu kayıt doğrulanabilen çalışmaları kapsar. Üyenin bireysel kod incelemesi ayrıca belgelenmelidir.
+
+### 12 Aralık 2026 — Dosya yollarının seçilmesi
+
+- **Amaç ve istem** — Ortak kalite kontrol betiğinde CDS ve GFF girdileri ile CSV ve FASTA çıktılarını komut satırından seçilebilir hâle getirme adımlarını göster.
+- **Sonuç** — Betiğe dosya yolu seçenekleri eklendi. [Değişiklik kaydı #1](https://github.com/vefardacam/bioinformatics-codon-usage/pull/1).
+- **Doğrulama** — Deneme adlarıyla iki çıktı oluşturuldu. PowerShell ile dosyaların varlığı ve boyutları kontrol edildi. Terminal 4.318 girdi, 27 uyarı ve 4.291 geçen kayıt bildirdi.
+
+### 18 Aralık 2026 — E. coli sonuçlarının kontrolü ve ortak tablo
+
+- **Amaç ve istem** — İnsan verisini beklemeden E. coli kalite kontrolünü gözden geçir, ortak dört sütunlu tabloyu ve filtre taslağını hazırla.
+- **Sonuç** — [Arda_Kontrol](Arda_Kontrol) içindeki deneme sürümüne belirsiz baz ve altı bazdan kısa dizi kontrolleri eklendi. Kaynak sayım tablosu korundu. Dört sütunlu çıktı ve geçici grup özeti oluşturuldu. [Değişiklik kaydı #2](https://github.com/vefardacam/bioinformatics-codon-usage/pull/2).
+- **Doğrulama** — VS Code çalıştırmasında önceki raporla kayıt kimliği, durum ve gerekçeler eşleşti. Temiz FASTA üzerinden 4.291 kayıt için 64'er kodon satırı kontrol edildi. Terminal 274.624 satırı doğruladı. Üç aşamadaki eleme toplamı 18 + 6 + 3 = 27.
+- **Sınır** — Bu deneme E. coli verisiyle yapıldı. Diğer türlerin sonuçları aynı betikle yeniden doğrulanmadı. İnsan satırı boş bırakıldı. Maya QC raporundaki 6.002 geçen kayıt ile grup özetindeki 6.004 arasındaki fark açık kaldı.
+
+### 18 Aralık 2026 — Belgeleme
+
+- **Amaç ve istem** — Üye A için veri sözlüğünü ve yapay zekâ kullanım günlüğünü hazırla.
+- **Sonuç** — [Veri sözlüğüne](VERI_SOZLUGU.md) kaynak dosyalar, sütun adları, birimler ve sayım kuralları eklendi. Bu günlük yapay zekâ tarafından konuşma ve depo kayıtlarından derlendi.
+- **Doğrulama** — [23955f1](https://github.com/vefardacam/bioinformatics-codon-usage/tree/23955f1) sürümündeki CSV başlıkları ile filtre aşamaları karşılaştırıldı. Kontrol çalıştırmasındaki dört sütunlu tablonun toplamı 1.330.151 kodon ve 4.291 son stop olarak hesaplandı.
+- **Açık noktalar** — İlk veri indirme tarihi, diğer oturumlar ve üyenin kendi inceleme notları kaynak kayıtlarından tamamlanmalıdır.
