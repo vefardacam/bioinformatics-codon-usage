@@ -1,21 +1,77 @@
-# Grup 5 — Genetik Kodun Lehçeleri: Bakteri, Maya, Sıtma Paraziti ve İnsanda Kodon Kullanım Yanlılığı
-# Genetik Kodun Lehçeleri: Bakteri, Maya, Sıtma Paraziti ve İnsanda Kodon Kullanım Yanlılığı
-**Ders:** MBG403 Biyoinformatik (2026–2027 Güz Dönemi)  
-**Kurum:** Sivas Cumhuriyet Üniversitesi · Fen Fakültesi · Moleküler Biyoloji ve Genetik  
-**Odak:** **Üye E** — *Plasmodium falciparum* 3D7 (uç AT genomu) ve 5 organizma arası GC–amino asit bileşimi analizi
-![Ders](https://img.shields.io/badge/Ders-MBG403%20Biyoinformatik-0f6fb8)
-![Grup](https://img.shields.io/badge/Grup-Grup%205%20%C2%B7%20%C3%9Cye%20E-c0392b)
-![Python](https://img.shields.io/badge/Python-3.12-3776ab)
-![Veri](https://img.shields.io/badge/Veri-NCBI%20RefSeq%20%26%20MANE%20v1.5-16a085)
-**Sivas Cumhuriyet Üniversitesi · Fen Fakültesi · Moleküler Biyoloji ve Genetik Bölümü**  
-**Dönem:** 2026–2027 Güz Dönemi  
-**Üye E Uzmanlık Odağı:** *Plasmodium falciparum* 3D7 (uç AT genomu) ve GC içeriğinin amino asit seçimine etkisi
----
-## 1. Proje Özeti
-## Proje Özeti
-Bu depo, genomik GC içeriği bakımından geniş bir evrimsel yelpazeyi kapsayan beş organizmada (*Plasmodium falciparum* 3D7, *Saccharomyces cerevisiae* S288C, *Homo sapiens* GRCh38 MANE Select, *Escherichia coli* K-12 MG1655 ve *Streptomyces coelicolor* A3(2)) protein kodlayan dizilerin (CDS) indirilmesi, ortak kalite kontrolü (QC), kodon kullanım yanlılığı (GC1/2/3, RSCU, Wright ENC, ribozomal CAI) ve **GC içeriğinin amino asit seçimine etkisi (GARP vs. FYMINK ve poli-Asparajin tekrarları)** analizlerinin tamamını tekrarlanabilir Python betikleri ve Jupyter/Colab defteriyle sunar.
-Standart genetik kod dejeneredir: 18 amino asit birden fazla eş anlamlı kodonla kodlanırken yalnızca Metiyonin (`ATG`) ve Triptofan (`TGG`) tek kodonludur. Ancak canlılar eş anlamlı kodonları eşit olasılıkla kullanmaz; bu yanlılık **genomik mutasyon basıncını (GC/AT yanlılığı)**, **hücresel tRNA havuzunu** ve **gen ifade düzeyini** yansıtır.
-## 2. Grup Üyeleri ve Rol Dağılımı
-Bu proje, genom GC içeriği **%19,3'ten %72,1'e** uzanan beş model organizmanın protein kodlayan dizilerini (CDS) resmi NCBI RefSeq ve MANE Select kaynaklarından indirip ortak bir kalite kontrol (QC) boru hattıyla temizler; **GC1/GC2/GC3**, **RSCU**, **Wright (1990) ENC**, **Sharp & Li (1987) CAI** ve **20 amino asitlik proteom bileşimi (GARP vs. FYMINK)** analizlerini tamamen tekrarlanabilir Python koduyla gerçekleştirir.
----
-## Veri Kaynakları ve Filtre Akış Özeti
+# Genetik Kodun Lehçeleri
+## Bakteri, maya, sıtma paraziti ve insanda kodon kullanım yanlılığı
+
+**Grup 5 · MBG403 Biyoinformatik · 2026–2027 Güz**  
+Sivas Cumhuriyet Üniversitesi · Fen Fakültesi · Moleküler Biyoloji ve Genetik
+
+[Veri sözlüğü](VERI_SOZLUGU.md) · [Yapay zekâ günlüğü](YZ_GUNLUGU.md) · [Filtre akış taslağı](Arda_Kontrol/ortak_filtre_taslak.csv) · [E. coli çalıştırma notları](Arda_Kontrol/OKU.md)
+
+**18 Aralık 2026 · Taslak sonuçlar.** E. coli için 4.318 kayıttan 4.291'i kalite kontrolünü geçti. Ortak sayım tablosunun 274.624 satırı temiz dizilerle doğrulandı. Beş türün karşılaştırması için insan verisinin güncel sürümü ve aşağıdaki sayım farklarının açıklaması bekleniyor.
+
+## Araştırma sorusu
+
+Aynı amino asidi kodlayan farklı kodonlar beş organizmada ne sıklıkta kullanılıyor? Bu farklılıkların GC içeriğiyle ilişkisini ve ribozomal protein genlerinin genel dağılımdan nasıl ayrıldığını inceliyoruz. Ribozomal protein genlerini yüksek ifadeli genler için bir referans olarak kullanıyoruz. Proje doğrudan gen ifadesi ölçmüyor.
+
+## Görev dağılımı ve veri kaynakları
+
+Her üye kendi organizmasının protein kodlayan dizilerini (CDS), kalite kontrolünü (QC) ve kodon sayımını üstlenir. Son sütun, üyelerin karşılaştırmalı çalışmadaki sorumluluğunu gösterir.
+
+| Üye | Organizma | Kaynak ve sürüm | Sorumluluk |
+|---|---|---|---|
+| A | *Escherichia coli* K-12 MG1655 | [NCBI GCF_000005845.2](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000005845.2/) | Ortak QC kuralları ve filtre akışı |
+| B | *Saccharomyces cerevisiae* S288C | [NCBI GCF_000146045.2](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000146045.2/) | Göreli eş anlamlı kodon kullanımı (RSCU) ve ısı haritaları |
+| C | *Homo sapiens* | GRCh38 · [Ensembl](https://www.ensembl.org/Homo_sapiens/Info/Index) ve [MANE Select](https://www.ncbi.nlm.nih.gov/refseq/MANE/) v1.5 | Gen başına tek transkript seçimi, genom ve CDS GC, GC1/2/3 |
+| D | *Streptomyces coelicolor* A3(2) | [NCBI GCF_000203835.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000203835.1/) | Etkin kodon sayısı (ENC), Wright eğrisi ve kodon uyum indeksi (CAI) |
+| E | *Plasmodium falciparum* 3D7 | [NCBI GCF_000002765.6](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000002765.6/) | Amino asit bileşimi ve GC ilişkisi, özellikle Ala, Gly, Pro ve Arg |
+
+## Filtre akışı
+
+Girdi sayısı ilgili kaynak tabloda izlenen ilk aşamaya aittir. Türler arasında başlangıç aşamaları farklı olabileceği için şu an ortak bir toplam verilmiyor.
+
+| Organizma | Girdi | Elenen | Kalan | Kaynak ve doğrulama durumu |
+|---|---:|---:|---:|---|
+| E. coli | 4.318 | 27 | 4.291 | [Filtre akışı](Arda_Kontrol/ecoli_filtre_akisi.csv) kayıt bazında doğrulandı. |
+| Maya | 6.008 | 6 | 6.002 | [QC raporu](yeast_qc_report.csv) esas alındı. Grup özetinde 6.027 giriş ve 6.004 geçen kayıt var. |
+| İnsan | — | — | — | Güncel MANE seçimi ve filtre akışı bekleniyor. |
+| S. coelicolor | 8.188 | 229 | 7.959 | [Üye D filtre tablosundan](streptomyces_filtre_akisi.csv) aktarıldı. |
+| P. falciparum | 5.356 | 4 | 5.352 | [Ortak taslaktaki](Arda_Kontrol/ortak_filtre_taslak.csv) sayılar grup özetinden aktarıldı. Kaynak çıktılarla teyit bekliyor. |
+
+## E. coli sonuçlarını yeniden üretme
+
+VS Code'da `ecoli_CDS.fna`, `genomic.gff` ve `Arda_Kontrol` klasörünün birlikte göründüğü depo kökünü açın. Python 3 ve Biopython gerekir. Terminalde komutları sırayla çalıştırın.
+
+```powershell
+python -m pip install biopython
+python ./Arda_Kontrol/hazirla.py
+```
+
+[hazirla.py](Arda_Kontrol/hazirla.py) kendi klasöründeki betikleri geçici bir dizinde çalıştırır. Depo kökündeki eski QC raporunu karşılaştırma için okur. Aşağıdaki üç CSV dosyasını yeniler. Bu dosyalara elle eklediğiniz notları önce ayrı kaydedin.
+
+| Çıktı | Nasıl okunur? |
+|---|---|
+| [ecoli_filtre_akisi.csv](Arda_Kontrol/ecoli_filtre_akisi.csv) | 18 psödogen, 6 başlangıç kodonu ve 3 iç stop uyarısı ilk eleme nedenine göre sayıldı. |
+| [ecoli_kodon_ortak.csv](Arda_Kontrol/ecoli_kodon_ortak.csv) | Her CDS için 64 satır bulunur. Sıfır değerler ve son stop kodonu dahildir. |
+| [ortak_filtre_taslak.csv](Arda_Kontrol/ortak_filtre_taslak.csv) | Diğer türler için mevcut dosyalardaki sayıları aktarır. İnsan satırını boş bırakır. |
+
+Beklenen kontrol çıktısı `Doğrulanan satır: 274624` şeklindedir. Bu sayı 4.291 × 64 satırı ifade eder. Tablodaki `sayi` sütununun toplamı 1.330.151 kodondur.
+
+**Sürüm farkı** — [Arda_Kontrol/ortak_qc.py](Arda_Kontrol/ortak_qc.py) belirsiz bazları ve altı bazdan kısa dizileri ayrıca işaretler. Kökteki [ortak_qc.py](ortak_qc.py) ile [maya betiği](ortak_qc_yeast.py) ayrı sürümlerdir. Bu çalıştırma yalnız E. coli sonuçlarını yeniden üretir.
+
+## Karşılaştırmalı analizlerin durumu
+
+| Analiz | Depodaki çalışma | Son kontrolde yapılacak iş |
+|---|---|---|
+| Kodon kullanımı | [E. coli RSCU](ecoli_rscu.csv) ve [maya RSCU](yeast_rscu.csv) | Ortak RSCU dosyasında başlık ve bazı kodonlar eksik. Tam tabloyu kaynak çıktıyla karşılaştırıp ribozomal genler ile tüm genlerin farkını doğrulayın. |
+| GC dağılımları | [E. coli gen bazlı GC sonuçları](ecoli_gc_sonuclari.csv) | Son stopun dahil edilmesi ve gen ortalamalarının ağırlıklandırılması için aynı yöntemi kullanın. İnsan verisini ekleyip beş türün grafiklerini yenileyin. |
+| ENC ve CAI | [Üye D defteri](UyeD_Streptomyces_Analiz.ipynb) ve [gen düzeyindeki sonuçlar](streptomyces_enc_cai_ozet.csv) | Ribozomal gen sayısı bireysel tabloda 63, [grup özetinde](03_organizma_ozet_istatistikler.csv) 64. Kullanılan gen listesini ve ortalamaları karşılaştırın. |
+| Amino asit bileşimi | [Amino asit tablosu](04_amino_asit_bilesimi_ve_gc_korelasyon.csv) ve [karşılaştırma grafiği](fig06_plasmodium_uc_gc_profili.png) | Tablo başlığını ve eksik Arjinin satırını orijinal çıktıdan geri yükleyin. |
+
+## Teslim öncesi kontrol
+
+- [ ] Her tür için indirme tarihini, erişim numarasını ve kullanılan sürümü kaynak kaydından teyit et.
+- [ ] Ortak sayım biçimini kontrol et. Alanlar `gen_id`, `organizma`, `kodon` ve `sayi` olmalı. Geniş biçimdeki maya tablosunu birleştirmeden önce dönüştür.
+- [ ] Eksik CSV ve JSON dosyalarını tam sürümleriyle değiştir. Nihai tablo, şekil ve rapor sayılarını karşılaştır.
+- [ ] Windows'ta çakışan `Plasmodium` ve `plasmodium` dosyalarına, içerikleri korunarak farklı adlar ver.
+- [ ] Ekip üyelerinin katkılarını, akran kod incelemelerini, toplantı notlarını ve yapay zekâ kullanım kayıtlarını tamamla.
+- [ ] 24 Aralık 2026 saat 23.59'a kadar 8–12 sayfalık PDF raporu, GitHub deposunu ve sunumu teslim et. Her üye akran değerlendirmesini ayrı ve gizli gönderir.
+- [ ] 25 Aralık 2026 için 10 dakikalık sunumu ve 5 dakikalık soru-cevabı prova et.
