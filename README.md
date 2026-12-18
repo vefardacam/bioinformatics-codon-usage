@@ -79,3 +79,66 @@ Son komut paket içindeki temiz FASTA'yı karşılaştırır. yerel/ref.csv olu�
 Bu klasörü yüklemeden önce depoda yazma yetkisi olan hesabı kullanın. Yalnız Uye_C dizinini seçin. Yeni dalda eklenen dosyaların listesini kontrol edin. Büyük kaynak dosyaları dışarıda bırakın.
 
 Yapay zekâ günlüğüne aktarılabilecek kayıt — 18 Aralık 2026. Amaç, mevcut insan sonuçlarını denetlemek ve depoya uygun boyutta paylaşmak. ChatGPT/Codex desteğiyle sayımlar ve GC tabloları temiz dizilerle karşılaştırıldı. MANE v1.5 RefSeq karşılaştırması yapıldı. Betikler düzenlendi ve grafikler yeniden çizildi. Ham genomun yeniden sayımı ile ilk seçim aşaması açık kaldı. Üye kendi çalıştırma sonucunu ve gözlemlerini ayrıca eklemelidir.
+## Üye C – Ham Veri Kaynakları ve İndirme Bağlantıları
+
+### Referans Bilgileri
+
+* Organizma: Homo sapiens
+* Referans genom: GRCh38
+* Veri tabanı: Ensembl
+* Doğrulanan Ensembl sürümü: Release 116
+* MANE Select sürümü: v1.5
+* Dosya formatı: FASTA
+
+### 1. Protein Kodlayan Diziler (CDS)
+
+İnsan genomuna ait protein kodlayan diziler Ensembl veri tabanından temin edilmiştir.
+
+Dosya adı: Homo_sapiens.GRCh38.cds.all.fa.gz
+
+[Ham CDS dosyasını indir](https://ftp.ensembl.org/pub/release-116/fasta/homo_sapiens/cds/Homo_sapiens.GRCh38.cds.all.fa.gz)
+
+İndirilen dosya sıkıştırılmış biçimdedir. Analiz öncesinde sıkıştırma kaldırılarak Homo_sapiens.GRCh38.cds.all.fa elde edilmelidir.
+
+### 2. İnsan Referans Genom Dizisi
+
+Genom genelindeki GC yüzdesinin hesaplanmasında GRCh38 birincil genom derlemesi kullanılmıştır.
+
+Dosya adı: Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz
+
+[Ham genom dosyasını indir](https://ftp.ensembl.org/pub/release-116/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz)
+
+Bu dosya sıkıştırılmış biçimiyle genom_gc.py betiği tarafından okunabilmektedir.
+
+### 3. MANE Select Referans Verisi
+
+Gen başına tek bir referans transkript seçimi için MANE Select v1.5 kullanılmıştır.
+
+Dosya adı: MANE.GRCh38.v1.5.summary.txt.gz
+
+[NCBI MANE v1.5 dosyasını indir](https://ftp.ncbi.nlm.nih.gov/refseq/MANE/MANE_human/release_1.5/MANE.GRCh38.v1.5.summary.txt.gz)
+
+### 4. Veri Saklama ve Tekrarlanabilirlik
+
+Ham CDS ve genom dosyaları yüksek dosya boyutları nedeniyle GitHub deposuna doğrudan eklenmemiştir.
+
+Analizlerin tekrarlanabilmesi amacıyla resmî veri kaynakları ve sürümlü indirme bağlantıları yukarıda paylaşılmıştır.
+
+Ham dosyalar Uye_C/yerel/ klasöründe saklanmalıdır.
+
+Temizlenmiş CDS verileri, kodon sayım tabloları, GC analiz sonuçları, grafikler ve Python betikleri Uye_C klasöründe sunulmaktadır.
+
+### 5. Veri Kontrol Sonuçları
+
+| Parametre | Sonuç |
+|---|---:|
+| Ham CDS sayısı | 382428 |
+| MANE Select eşleşmesi | 19293 |
+| Kalite kontrolünde elenen | 62 |
+| Temiz gen sayısı | 19231 |
+| Kodon sayım tablosu satır sayısı | 1230784 |
+| Genom GC | %40,869 |
+| CDS GC | %53,08 |
+| GC1 | %56,26 |
+| GC2 | %42,73 |
+| GC3 | %60,26 |
