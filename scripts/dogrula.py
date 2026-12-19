@@ -1,4 +1,4 @@
-"""Depo kökünde python Arda_Kontrol/dogrula.py. Kaynakları değiştirmez."""
+"""Depo kökünde python scripts/dogrula.py. Kaynakları değiştirmez."""
 from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -11,6 +11,7 @@ from tablo_kontrol import denetle
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+TABLES = ROOT / "results" / "tables"
 
 
 def oku(p):
@@ -55,8 +56,8 @@ def maya(tmp):
 
 
 def ecoli():
-    denetle(HERE / "ecoli_kodon_ortak.csv", 4291)
-    satirlar = list(oku(HERE / "ecoli_gc_ortak.csv"))
+    denetle(TABLES / "ecoli_kodon_ortak.csv", 4291)
+    satirlar = list(oku(TABLES / "ecoli_gc_ortak.csv"))
     oran = {r["Gen_ID"]: r for r in satirlar}
     kontrol(len(oran) == len(satirlar) == 4291, "GC kayıt sayısı veya tekillik hatası")
     for rec in SeqIO.parse(ROOT / "ecoli_CDS_temiz.fna", "fasta"):

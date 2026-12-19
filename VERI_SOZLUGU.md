@@ -15,7 +15,7 @@ Bu bölüm 19 Aralık kontrolündeki dosyaları tanımlar. Dosya adları depo k�
 | `GCF_000005845.2_ASM584v2_genomic.fna` | Genom GC hesabının dizisi |
 | `ecoli_qc_sonuclari.csv` | Her girdi kaydının kontrol sonucu |
 | `ecoli_CDS_temiz.fna` | Kontrolden geçen 4.291 CDS |
-| `Arda_Kontrol/ecoli_filtre_akisi.csv` | Belirsiz baz aşamasını da gösteren sıralı eleme tablosu |
+| `results/tables/ecoli_filtre_akisi.csv` | Belirsiz baz aşamasını da gösteren sıralı eleme tablosu |
 
 | Sütun | Tür veya birim | Anlam |
 |---|---|---|
@@ -31,7 +31,7 @@ Akış tablosunda her kayıt ilk elendiği aşamada bir kez sayılır. 18 psödo
 
 ### Kodon sayımları ve ölçümler
 
-`ecoli_kodon_sayimlari.csv` lokus etiketini de saklar. [Dört sütunlu ortak tablo](Arda_Kontrol/ecoli_kodon_ortak.csv) her CDS için gözlenmeyen kodonlara da sıfır yazar. Bir satırın anahtarı `organizma + gen_id + kodon` birleşimidir.
+`ecoli_kodon_sayimlari.csv` lokus etiketini de saklar. [Dört sütunlu ortak tablo](results/tables/ecoli_kodon_ortak.csv) her CDS için gözlenmeyen kodonlara da sıfır yazar. Bir satırın anahtarı `organizma + gen_id + kodon` birleşimidir.
 
 | Sütun | Tür veya birim | Anlam |
 |---|---|---|
@@ -49,11 +49,11 @@ Kökteki `ecoli_gc_analizi.py` son stopu dahil eder ve genel konum yüzdelerini 
 
 ### E. coli karşılaştırma dosyaları
 
-`Arda_Kontrol/ecoli_gc_ortak.csv` içindeki `Organizma` tür etiketidir. `Gen_ID` sayım tablosundaki `gen_id` ile eşleşir. `CDS_GC`, `GC1`, `GC2`, `GC3` son stop hariç yüzde değerleridir. `ecoli_gc_ozet.csv` her ölçüm için gen sayısı, eşit ağırlıklı ortalama, ortanca ve örneklem standart sapması (yüzde puanı) verir.
+`results/tables/ecoli_gc_ortak.csv` içindeki `Organizma` tür etiketidir. `Gen_ID` sayım tablosundaki `gen_id` ile eşleşir. `CDS_GC`, `GC1`, `GC2`, `GC3` son stop hariç yüzde değerleridir. `ecoli_gc_ozet.csv` her ölçüm için gen sayısı, eşit ağırlıklı ortalama, ortanca ve örneklem standart sapması (yüzde puanı) verir.
 
 ### Ortak filtre taslağı
 
-[Ortak taslakta](Arda_Kontrol/ortak_filtre_taslak.csv) `organizma` tür etiketidir. `girdi`, `elenen` ve `kalan` kayıt sayılarını, `kaynak` sayıları sağlayan dosyayı, `durum` doğrulama notunu gösterir. Boş hücre veri beklendiğini belirtir. Mayada 19 mitokondri kaydı ayrıldıktan sonraki 6.008 kayıt esas alınır. İnsan satırı MANE seçimi sonrası bildirilen 19.293 girdiyi gösterir ve kaynak dosyalarla doğrulanmayı bekler.
+[Ortak taslakta](results/tables/ortak_filtre_taslak.csv) `organizma` tür etiketidir. `girdi`, `elenen` ve `kalan` kayıt sayılarını, `kaynak` sayıları sağlayan dosyayı, `durum` doğrulama notunu gösterir. Boş hücre veri beklendiğini belirtir. Mayada 19 mitokondri kaydı ayrıldıktan sonraki 6.008 kayıt esas alınır. İnsan satırı MANE seçimi sonrası bildirilen 19.293 girdiyi gösterir ve kaynak dosyalarla doğrulanmayı bekler.
 
 ## 2. Grup analizlerinde kullanılan genel alanlar
 

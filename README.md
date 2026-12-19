@@ -4,7 +4,7 @@
 **Grup 5 · MBG403 Biyoinformatik · 2026–2027 Güz**  
 Sivas Cumhuriyet Üniversitesi · Fen Fakültesi · Moleküler Biyoloji ve Genetik
 
-[Veri sözlüğü](VERI_SOZLUGU.md) · [Yapay zekâ günlüğü](YZ_GUNLUGU.md) · [Filtre akış taslağı](Arda_Kontrol/ortak_filtre_taslak.csv) · [E. coli çalıştırma notları](Arda_Kontrol/OKU.md)
+[Veri sözlüğü](VERI_SOZLUGU.md) · [Yapay zekâ günlüğü](YZ_GUNLUGU.md) · [Filtre akış taslağı](results/tables/ortak_filtre_taslak.csv) · [E. coli çalıştırma notları](docs/Arda.md)
 
 **19 Aralık 2026 · Taslak sonuçlar.** E. coli için 4.318 kayıttan 4.291’i kalite kontrolünü geçti. İnsan için MANE Select seçiminin ardından 19.231 gen bildirildi. Beş türün karşılaştırılması için insan analiz dosyalarının depoda doğrulanması ve aşağıdaki sayım farklarının açıklanması gerekiyor.
 
@@ -30,11 +30,11 @@ Girdi sayısı ilgili kaynak tabloda izlenen ilk aşamaya aittir. Türler arası
 
 | Organizma | Girdi | Elenen | Kalan | Kaynak ve doğrulama durumu |
 |---|---:|---:|---:|---|
-| E. coli | 4.318 | 27 | 4.291 | [Filtre akışı](Arda_Kontrol/ecoli_filtre_akisi.csv) kayıt bazında doğrulandı. |
-| Maya | 6.008 | 6 | 6.002 | [QC raporu](yeast_qc_report.csv) esas alındı. 6.027 ham kayıttan 19 mitokondri kaydı ayrıldı. Grup özetindeki 6.004 için [inceleme](Arda_Kontrol/OKU.md). |
+| E. coli | 4.318 | 27 | 4.291 | [Filtre akışı](results/tables/ecoli_filtre_akisi.csv) kayıt bazında doğrulandı. |
+| Maya | 6.008 | 6 | 6.002 | [QC raporu](yeast_qc_report.csv) esas alındı. 6.027 ham kayıttan 19 mitokondri kaydı ayrıldı. Grup özetindeki 6.004 için [inceleme](docs/Arda.md). |
 | İnsan | 19.293 | 62 | 19.231 | MANE Select eşleşmesinden sonraki kalite kontrolü. [Seçim ve hesaplama ayrıntıları](#insan-gc) |
 | S. coelicolor | 8.188 | 229 | 7.959 | [Üye D filtre tablosundan](streptomyces_filtre_akisi.csv) aktarıldı. |
-| P. falciparum | 5.356 | 4 | 5.352 | [Ortak taslaktaki](Arda_Kontrol/ortak_filtre_taslak.csv) sayılar grup özetinden aktarıldı. Kaynak çıktılarla teyit bekliyor. |
+| P. falciparum | 5.356 | 4 | 5.352 | [Ortak taslaktaki](results/tables/ortak_filtre_taslak.csv) sayılar grup özetinden aktarıldı. Kaynak çıktılarla teyit bekliyor. |
 
 <a id="insan-gc"></a>
 
@@ -64,33 +64,35 @@ GC3 ortancası %60,92 ve standart sapması 16,60 yüzde puanıdır. Genler aras�
 
 ## E. coli sonuçlarını yeniden üretme
 
-VS Code'da `ecoli_CDS.fna`, `genomic.gff` ve `Arda_Kontrol` klasörünün birlikte göründüğü depo kökünü açın. Python 3 ve Biopython gerekir. Terminalde komutları sırayla çalıştırın.
+VS Code'da `ecoli_CDS.fna`, `genomic.gff` ve `scripts` klasörünün birlikte göründüğü depo kökünü açın. Python 3, Biopython ve grafik için Matplotlib gerekir. Terminalde komutları sırayla çalıştırın.
 
 ```powershell
-python -m pip install biopython
-python ./Arda_Kontrol/hazirla.py
+python -m pip install biopython matplotlib
+python scripts/hazirla.py
+python scripts/dogrula.py
+python scripts/gc3_grafik.py
 ```
 
-[hazirla.py](Arda_Kontrol/hazirla.py) kendi klasöründeki betikleri geçici bir dizinde çalıştırır. Depo kökündeki eski QC raporunu karşılaştırma için okur. Aşağıdaki üç CSV ile iki GC tablosunu yeniler. Bu dosyalara elle eklediğiniz notları önce ayrı kaydedin.
+[hazirla.py](scripts/hazirla.py) ara dosyaları geçici bir dizinde üretir. Depo kökündeki eski QC raporunu karşılaştırma için okur. Beş CSV dosyasını [results/tables](results/tables) altında yeniler. Doğrulamadan sonra grafik [results/figures](results/figures) altına kaydedilir. Bu dosyalara elle eklediğiniz notları önce ayrı kaydedin.
 
 | Çıktı | Nasıl okunur? |
 |---|---|
-| [ecoli_filtre_akisi.csv](Arda_Kontrol/ecoli_filtre_akisi.csv) | 18 psödogen, 6 başlangıç kodonu ve 3 iç stop uyarısı ilk eleme nedenine göre sayıldı. |
-| [ecoli_kodon_ortak.csv](Arda_Kontrol/ecoli_kodon_ortak.csv) | Her CDS için 64 satır bulunur. Sıfır değerler ve son stop kodonu dahildir. |
-| [ortak_filtre_taslak.csv](Arda_Kontrol/ortak_filtre_taslak.csv) | Diğer türler için mevcut dosyalardaki sayıları aktarır. İnsan satırı MANE seçimi sonrası bildirilen geçici değerleri gösterir. |
+| [ecoli_filtre_akisi.csv](results/tables/ecoli_filtre_akisi.csv) | 18 psödogen, 6 başlangıç kodonu ve 3 iç stop uyarısı ilk eleme nedenine göre sayıldı. |
+| [ecoli_kodon_ortak.csv](results/tables/ecoli_kodon_ortak.csv) | Her CDS için 64 satır bulunur. Sıfır değerler ve son stop kodonu dahildir. |
+| [ortak_filtre_taslak.csv](results/tables/ortak_filtre_taslak.csv) | Diğer türler için mevcut dosyalardaki sayıları aktarır. İnsan satırı MANE seçimi sonrası bildirilen geçici değerleri gösterir. |
 
 Beklenen kontrol çıktısı `Doğrulanan satır: 274624` şeklindedir. Bu sayı 4.291 × 64 satırı ifade eder. Tablodaki `sayi` sütununun toplamı 1.330.151 kodondur.
 
-**Ortak kontrol** — [Kökteki betik](ortak_qc.py) E. coli ve maya için aynı kontrol kurallarını iki ayrı profille uygular. Eski maya betiği karşılaştırma için korunmuştur. [Doğrulama adımları ve maya incelemesi](Arda_Kontrol/OKU.md) iki profilin kapsamını açıklar.
+**Ortak kontrol** — [Kökteki betik](ortak_qc.py) E. coli ve maya için aynı kontrol kurallarını iki ayrı profille uygular. Eski maya betiği karşılaştırma için korunmuştur. [Doğrulama adımları ve maya incelemesi](docs/Arda.md) iki profilin kapsamını açıklar.
 
-**Karşılaştırmaya hazır E. coli verileri** — [Gen bazlı GC](Arda_Kontrol/ecoli_gc_ortak.csv) · [Özet](Arda_Kontrol/ecoli_gc_ozet.csv) · [GC3 grafiği](Arda_Kontrol/ecoli_gc3_ortak.png). Son stop hariç tutuldu ve her gene eşit ağırlık verildi.
+**Karşılaştırmaya hazır E. coli verileri** — [Gen bazlı GC](results/tables/ecoli_gc_ortak.csv) · [Özet](results/tables/ecoli_gc_ozet.csv) · [GC3 grafiği](results/figures/ecoli_gc3_ortak.png). Son stop hariç tutuldu ve her gene eşit ağırlık verildi.
 
 ## Karşılaştırmalı analizlerin durumu
 
 | Analiz | Depodaki çalışma | Son kontrolde yapılacak iş |
 |---|---|---|
 | Kodon kullanımı | [E. coli RSCU](ecoli_rscu.csv) ve [maya RSCU](yeast_rscu.csv) | Ortak RSCU dosyasında başlık ve bazı kodonlar eksik. Tam tabloyu kaynak çıktıyla karşılaştırıp ribozomal genler ile tüm genlerin farkını doğrulayın. |
-| GC dağılımları | [E. coli gen bazlı GC sonuçları](Arda_Kontrol/ecoli_gc_ortak.csv) | Son stopun dahil edilmesi ve gen ortalamalarının ağırlıklandırılması için aynı yöntemi kullanın. İnsan için bildirilen sonuçları gen düzeyindeki verilerle doğrulayıp beş türün grafiklerini yenileyin. |
+| GC dağılımları | [E. coli gen bazlı GC sonuçları](results/tables/ecoli_gc_ortak.csv) | Son stopun dahil edilmesi ve gen ortalamalarının ağırlıklandırılması için aynı yöntemi kullanın. İnsan için bildirilen sonuçları gen düzeyindeki verilerle doğrulayıp beş türün grafiklerini yenileyin. |
 | ENC ve CAI | [Üye D defteri](UyeD_Streptomyces_Analiz.ipynb) ve [gen düzeyindeki sonuçlar](streptomyces_enc_cai_ozet.csv) | Ribozomal gen sayısı bireysel tabloda 63, [grup özetinde](03_organizma_ozet_istatistikler.csv) 64. Kullanılan gen listesini ve ortalamaları karşılaştırın. |
 | Amino asit bileşimi | [Amino asit tablosu](04_amino_asit_bilesimi_ve_gc_korelasyon.csv) ve [karşılaştırma grafiği](fig06_plasmodium_uc_gc_profili.png) | Tablo başlığını ve eksik Arjinin satırını orijinal çıktıdan geri yükleyin. |
 

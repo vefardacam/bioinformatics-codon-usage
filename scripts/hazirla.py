@@ -1,4 +1,4 @@
-"""Depo kökünde python Arda_Kontrol/hazirla.py ile çalıştırın."""
+"""Depo kökünde python scripts/hazirla.py ile çalıştırın."""
 from pathlib import Path
 from itertools import product
 from collections import Counter
@@ -7,6 +7,7 @@ from Bio import SeqIO
 
 here = Path(__file__).resolve().parent
 root = here.parent
+tables = root / "results" / "tables"
 def oku(p):
     with p.open(encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
@@ -20,11 +21,12 @@ def kontrol(ok, mesaj):
 
 def hazirla(d):
     for name in ("ecoli_CDS.fna","genomic.gff"):
-        kontrol((root/name).is_file(), f"{root/name} yok. Arda_Kontrol klasörünü depo köküne koyun.")
+        kontrol((root/name).is_file(), f"{root/name} yok. Girdi dosyalarını depo kökünde kontrol edin.")
     for name in ("ortak_qc.py","ecoli_filtre_akisi.py","ecoli_kodon_sayimi.py"):
-        shutil.copyfile((root if name == "ortak_qc.py" else here) / name, d/name)
-        args=["--cds",str(root/"ecoli_CDS.fna"),"--gff",str(root/"genomic.gff")] if name=="ortak_qc.py" else []
-        subprocess.run([sys.executable,str(d/name),*args],check=True)
+        script = (root if name == "ortak_qc.py" else here) / name
+        args=["--cds",str(root/"ecoli_CDS.fna"),"--gff",str(root/"genomic.gff"),
+              "--rapor",str(d/"ecoli_qc_sonuclari.csv"),"--temiz-fasta",str(d/"ecoli_CDS_temiz.fna")] if name=="ortak_qc.py" else ["--calisma", str(d)]
+        subprocess.run([sys.executable,str(script),*args],check=True)
     qc=oku(d/"ecoli_qc_sonuclari.csv")
     flow=oku(d/"ecoli_filtre_akisi.csv")
     clean={r["gen_id"] for r in qc if r["durum"]=="GECTI"}
@@ -85,8 +87,9 @@ def hazirla(d):
     denetle(d/"ecoli_kodon_ortak.csv", len(clean))
     from gc_ortak import hesapla
     hesapla(d/"ecoli_CDS_temiz.fna", d)
+    tables.mkdir(parents=True, exist_ok=True)
     for name in ("ecoli_gc_ortak.csv","ecoli_gc_ozet.csv","ecoli_kodon_ortak.csv","ortak_filtre_taslak.csv","ecoli_filtre_akisi.csv"):
-        shutil.copyfile(d/name,here/name)
-    print("Tamamlandı. Çıktılar:",here)
+        shutil.copyfile(d/name,tables/name)
+    print("Tamamlandı. Çıktılar:",tables)
 with tempfile.TemporaryDirectory() as temp:
     hazirla(Path(temp))
