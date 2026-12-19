@@ -1,0 +1,33 @@
+      "G": {
+        "pearson_r": 0.9864,
+        "pearson_p": 0.0019,
+        "delta_aa_per_10pct_gc": 1.441,
+        "plasmodium_pct": 2.819,
+        "streptomyces_pct": 9.562
+      },
+      "P": {
+        "pearson_r": 0.886,
+        "pearson_p": 0.0454,
+        "delta_aa_per_10pct_gc": 0.894,
+        "plasmodium_pct": 1.978,
+        "streptomyces_pct": 6.16
+      },
+      "R": {
+        "pearson_r": 0.9967,
+        "pearson_p": 0.0002,
+        "delta_aa_per_10pct_gc": 1.186,
+        "plasmodium_pct": 2.638,
+        "streptomyces_pct": 8.31
+      }
+    }
+  },
+  "uretilen_dosyalar": [
+    "data/processed/plasmodium_temiz_cds.fna.gz",
+    "results/tables/nur_simsek_gen_bazli_64_kodon_sayimi_genis_format.csv",
+    "results/tables/nur_simsek_gen_bazli_kodon_uzun_format.csv",
+    "results/tables/nur_simsek_amino_asit_ve_gc_korelasyon.csv",
+    "results/tables/nur_simsek_key_findings_summary.json",
+    "results/tables/nur_simsek_ozet.json",
+    "results/nur_simsek_kalite_kontrol_raporu.md"
+  ]
+}
