@@ -1,0 +1,25 @@
+    ax.tick_params(axis="y", rotation=0)
+    ax.tick_params(axis="x", rotation=0)
+
+    heatmap_path = kok / "yeast_species_rscu_heatmap.png"
+    fig.savefig(heatmap_path, dpi=300, bbox_inches="tight")
+    plt.close(fig)
+
+    # Summary output
+    max_row = tur_rscu_df.loc[tur_rscu_df["tur_rscu"].idxmax()]
+    min_row = tur_rscu_df.loc[tur_rscu_df["tur_rscu"].idxmin()]
+    print("yeast_analiz.py basariyla tamamlandi.")
+    print(f"- Toplam QC kaydi: {toplam_qc}")
+    print(f"- Temiz CDS sayisi: {temiz_fna_sayisi}")
+    print(f"- Uzun kodon sayim satiri: {len(uzun_sayim)}")
+    print(f"- Uzun CSV boyutu: {long_csv_path.stat().st_size / (1024 * 1024):.2f} MB")
+    print(f"- Uzun ZIP boyutu: {long_zip_path.stat().st_size / (1024 * 1024):.2f} MB")
+    print(f"- Tur duzeyi RSCU kodon sayisi: {len(tur_rscu_df)}")
+    print(f"- En yuksek RSCU: {max_row['kodon']} ({max_row['tur_rscu']:.4f})")
+    print(f"- En dusuk RSCU: {min_row['kodon']} ({min_row['tur_rscu']:.4f})")
+    print(f"- Frekans kodon sayisi: {len(frekans)}")
+    print(f"- Frekans yuzde toplami: {frekans['yuzde'].sum():.6f}")
+
+
+if __name__ == "__main__":
+    main()
