@@ -8,6 +8,12 @@ Sivas Cumhuriyet Üniversitesi · Fen Fakültesi · Moleküler Biyoloji ve Genet
 
 **19 Aralık 2026 · Taslak sonuçlar.** E. coli için 4.318 kayıttan 4.291’i kalite kontrolünü geçti. İnsan için MANE Select seçiminin ardından 19.231 gen bildirildi. Beş türün karşılaştırılması için insan analiz dosyalarının depoda doğrulanması ve aşağıdaki sayım farklarının açıklanması gerekiyor.
 
+## Taslak rapor
+
+[PDF’yi oku](docs/rapor/Grup5_Taslak_Rapor.pdf) · [Düzenlenebilir Word dosyası](docs/rapor/Grup5_Taslak_Rapor.docx)
+
+19 Aralık 2026 tarihli taslak, `ae39b0d` sürümündeki sonuçlara dayanır. Ortak tablo kesinleşince Word dosyasındaki sayıları, şekilleri, yorumları ve katkı tablosunu güncelleyin. PDF’yi güncel Word dosyasından yeniden oluşturup iki dosyayı birlikte kaydedin.
+
 ## Araştırma sorusu
 
 Aynı amino asidi kodlayan farklı kodonlar beş organizmada ne sıklıkta kullanılıyor? Bu farklılıkların GC içeriğiyle ilişkisini ve ribozomal protein genlerinin genel dağılımdan nasıl ayrıldığını inceliyoruz. Ribozomal protein genlerini yüksek ifadeli genler için bir referans olarak kullanıyoruz. Proje doğrudan gen ifadesi ölçmüyor.
