@@ -5,8 +5,8 @@ karşılaştırmalı ENC–GC3s ve CAI analiz betiği.
 Çıktılar:
 - bes_organizma_enc_cai_ozet.csv
 - bes_organizma_karsilastirma_ozet.csv
-- bes_organizma_enc_gc3s_karsilastirma.png
 - bes_organizma_cai_istatistik.csv
+- bes_organizma_enc_gc3s_karsilastirma.png
 - bes_organizma_cai_dagilimi.png
 """
 
@@ -15,6 +15,7 @@ import gzip
 import math
 import os
 import re
+import subprocess
 import urllib.request
 from collections import Counter
 
@@ -59,13 +60,24 @@ COLORS = {
 
 
 def find_repo_root():
-    candidates = [os.getcwd(), os.path.dirname(os.path.abspath(__file__)),
-                  os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                  "/content/bioinformatics-codon-usage"]
+    candidates = [os.getcwd()]
+    if "__file__" in globals():
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        candidates.extend([script_dir, os.path.dirname(script_dir)])
+    candidates.append("/content/bioinformatics-codon-usage")
+
     for path in candidates:
         if os.path.isfile(os.path.join(path, "streptomyces_enc_cai_ozet.csv")):
             return path
-    return os.getcwd()
+
+    clone_dir = os.path.join(os.getcwd(), "bioinformatics-codon-usage")
+    if not os.path.isdir(clone_dir):
+        subprocess.run(
+            ["git", "clone", "--depth", "1",
+             "https://github.com/vefardacam/bioinformatics-codon-usage.git", clone_dir],
+            check=True,
+        )
+    return clone_dir
 
 
 def fetch_url(url, dest):
@@ -127,7 +139,7 @@ def filter_cds(records, allow_alt_starts=False, drop_mito=False):
         low = h.lower()
         if "pseudo=true" in low:
             continue
-        if drop_mito and ("nc_001224" in low or "mitochondri" in low or "chromosome=mt" in low):
+        if drop_mito and ("nc_001224" in low or "chromosome=mt" in low):
             continue
         if len(s) < 6 or len(s) % 3 != 0:
             continue
@@ -170,11 +182,13 @@ def analyze_organism(org_label, clean_records, is_ribo_fn):
         codons_body = [s[i:i + 3] for i in range(3, len(s) - 3, 3)]
         c_body = Counter(codons_body)
         syn_list = [c for c in codons_body if c in SYN_CODONS]
-        if len(syn_list) < 10:
-            continue
         if is_ribo:
             ribo_total.update(c_body)
         gene_counts.append(syn_list)
+        gc3s_val = (
+            sum(1 for c in syn_list if c[2] in ("G", "C")) / len(syn_list)
+            if len(syn_list) > 0 else np.nan
+        )
         rows.append({
             "organizma": org_label,
             "gen_id": gid,
@@ -182,7 +196,7 @@ def analyze_organism(org_label, clean_records, is_ribo_fn):
             "uzunluk_bp": len(s),
             "GC": (s.count("G") + s.count("C")) / len(s),
             "GC3": sum(1 for c in codons_all if c[2] in ("G", "C")) / len(codons_all),
-            "GC3s": sum(1 for c in syn_list if c[2] in ("G", "C")) / len(syn_list),
+            "GC3s": gc3s_val,
             "ENC": calc_enc(c_body),
         })
 
@@ -194,7 +208,10 @@ def analyze_organism(org_label, clean_records, is_ribo_fn):
             weights[c] = v / mx
 
     for row, syn_list in zip(rows, gene_counts):
-        row["CAI"] = float(math.exp(sum(math.log(weights[c]) for c in syn_list) / len(syn_list)))
+        if len(syn_list) > 0:
+            row["CAI"] = float(math.exp(sum(math.log(weights[c]) for c in syn_list) / len(syn_list)))
+        else:
+            row["CAI"] = np.nan
     return pd.DataFrame(rows)
 
 
@@ -208,10 +225,11 @@ def fmt_p(p):
 
 def main():
     repo_root = find_repo_root()
-    cache_dir = os.path.join(repo_root, "_tmp_cds_cache")
+    out_dir = os.getcwd()
+    cache_dir = os.path.join(out_dir, "_tmp_cds_cache")
     os.makedirs(cache_dir, exist_ok=True)
 
-    # 1) E. coli K-12
+    print("1/5: E. coli K-12 isleniyor...")
     ecoli_path = fetch_ncbi_cds(
         "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/",
         "GCF_000005845.2",
@@ -229,7 +247,7 @@ def main():
                   and not any(b in h.lower() for b in bad_ecoli),
     )
 
-    # 2) S. cerevisiae S288C (sitozolik 40S/60S ribozomal proteinler)
+    print("2/5: S. cerevisiae S288C isleniyor...")
     yeast_matches = glob.glob(os.path.join(repo_root, "*GCF_000146045.2*cds*.fna.gz"))
     yeast_path = yeast_matches[0] if yeast_matches else fetch_ncbi_cds(
         "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/146/045/",
@@ -249,7 +267,7 @@ def main():
                   and not any(b in h.lower() for b in bad_yeast),
     )
 
-    # 3) P. falciparum 3D7 (sitozolik ribozomal proteinler)
+    print("3/5: P. falciparum 3D7 isleniyor...")
     pf_path = fetch_ncbi_cds(
         "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/002/765/",
         "GCF_000002765.6",
@@ -267,7 +285,7 @@ def main():
                   and not any(b in h.lower() for b in bad_pf),
     )
 
-    # 4) H. sapiens (MANE Select)
+    print("4/5: H. sapiens (MANE Select) isleniyor...")
     mane_base = "https://ftp.ncbi.nlm.nih.gov/refseq/MANE/MANE_human/current/"
     mane_html = urllib.request.urlopen(
         urllib.request.Request(mane_base, headers=HEADERS), timeout=60
@@ -308,7 +326,7 @@ def main():
         lambda h: "ribosomal protein" in h.lower() and not any(b in h.lower() for b in bad_hum),
     )
 
-    # 5) S. coelicolor A3(2)
+    print("5/5: S. coelicolor A3(2) yukleniyor...")
     df_strep = pd.read_csv(os.path.join(repo_root, "streptomyces_enc_cai_ozet.csv"))
     df_strep["organizma"] = "S. coelicolor A3(2)"
     df_strep["ribozomal_mi"] = df_strep["ribozomal_mi"].astype(str).str.lower().isin(["true", "1", "evet"])
@@ -318,9 +336,10 @@ def main():
     df_strep = df_strep[["organizma", "gen_id", "ribozomal_mi", "uzunluk_bp", "GC", "GC3", "GC3s", "ENC", "CAI"]]
 
     all_df = pd.concat([df_pf, df_yeast, df_ecoli, df_human, df_strep], ignore_index=True)
-    all_df.to_csv(os.path.join(repo_root, "bes_organizma_enc_cai_ozet.csv"), index=False)
+    for col in ("GC", "GC3", "GC3s", "ENC", "CAI"):
+        all_df[col] = all_df[col].round(6)
+    all_df.to_csv(os.path.join(out_dir, "bes_organizma_enc_cai_ozet.csv"), index=False)
 
-    # Ozet tablo ve CAI istatistikleri
     summary_rows, stats_rows, p_map = [], [], {}
     for org in ORDER:
         sub = all_df[all_df["organizma"] == org]
@@ -351,10 +370,11 @@ def main():
             "MWU_p": f"{p_val:.2e}",
         })
 
-    pd.DataFrame(summary_rows).to_csv(os.path.join(repo_root, "bes_organizma_karsilastirma_ozet.csv"), index=False)
-    pd.DataFrame(stats_rows).to_csv(os.path.join(repo_root, "bes_organizma_cai_istatistik.csv"), index=False)
+    sum_df = pd.DataFrame(summary_rows)
+    stats_df = pd.DataFrame(stats_rows)
+    sum_df.to_csv(os.path.join(out_dir, "bes_organizma_karsilastirma_ozet.csv"), index=False)
+    stats_df.to_csv(os.path.join(out_dir, "bes_organizma_cai_istatistik.csv"), index=False)
 
-    # Grafik 1: ENC-GC3s + Wright Egrisi
     s_grid = np.linspace(0.01, 0.99, 400)
     wright_curve = 2.0 + s_grid + 29.0 / (s_grid ** 2 + (1.0 - s_grid) ** 2)
 
@@ -393,10 +413,9 @@ def main():
     ax_all.legend(fontsize=8, loc="lower left", frameon=True)
     fig1.suptitle("Beş Organizmada ENC – GC3s Dağılımı ve Wright Eğrisi Karşılaştırması", fontsize=14, fontweight="bold")
     plt.tight_layout(rect=[0, 0, 1, 0.96])
-    fig1.savefig(os.path.join(repo_root, "bes_organizma_enc_gc3s_karsilastirma.png"), dpi=300)
+    fig1.savefig(os.path.join(out_dir, "bes_organizma_enc_gc3s_karsilastirma.png"), dpi=300)
     plt.close(fig1)
 
-    # Grafik 2: CAI Dagilimlari
     fig2, axes2 = plt.subplots(2, 3, figsize=(16, 10), dpi=300)
     axes2 = axes2.flatten()
     bins = np.linspace(0.0, 1.0, 36)
@@ -448,9 +467,8 @@ def main():
     fig2.suptitle("Beş Organizmada Kodon Uyum İndeksi (CAI) Dağılımları (Referans: Kendi Ribozomal Genleri)",
                   fontsize=13.5, fontweight="bold")
     plt.tight_layout(rect=[0, 0, 1, 0.95])
-    fig2.savefig(os.path.join(repo_root, "bes_organizma_cai_dagilimi.png"), dpi=300)
+    fig2.savefig(os.path.join(out_dir, "bes_organizma_cai_dagilimi.png"), dpi=300)
     plt.close(fig2)
-    print("Tum analizler, tablolar ve grafikler basariyla olusturuldu.")
 
 
 if __name__ == "__main__":
