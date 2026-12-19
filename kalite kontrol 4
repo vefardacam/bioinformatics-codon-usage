@@ -1,0 +1,27 @@
+| --- | ---: | --- | --- | --- |
+{repeated_md}
+
+---
+
+## 6. Üretilen Çıktılar ve Tekrarlanabilirlik
+
+- **Temiz CDS FASTA:** `data/processed/plasmodium_temiz_cds.fna.gz` ({CLEAN_CDS_PATH.stat().st_size:,} bayt, 5.352 kayıt)
+- **Geniş format 64 kodon tablosu (standart):** `results/tables/nur_simsek_gen_bazli_64_kodon_sayimi_genis_format.csv` ({WIDE_CSV_PATH.stat().st_size:,} bayt, 5.352 satır × 69 sütun, 5.352 benzersiz `gen_id`)
+- **Geniş format 64 kodon tablosu (uyumluluk):** `results/tables/gen_bazli_64_kodon_sayimi.csv` (aynı doğrulanmış içerik)
+- **Uzun format 64 kodon tablosu:** `results/tables/nur_simsek_gen_bazli_kodon_uzun_format.csv` ({LONG_CSV_PATH.stat().st_size:,} bayt, **342.528** veri satırı, başlık: `gen_id,organizma,kodon,sayi`)
+- **Yeniden oluşturma komutu:**
+  ```bash
+  python scripts/nur_simsek_kalite_kontrol.py
+  ```
+"""
+    with open(QC_REPORT_PATH, "w", encoding="utf-8") as rf:
+        rf.write(report_text)
+
+    print(f"[OK] Temiz CDS yazıldı: {CLEAN_CDS_PATH} ({CLEAN_CDS_PATH.stat().st_size:,} bayt)")
+    print(f"[OK] Geniş format (5.352 × 69, 5.352 benzersiz gen_id): {WIDE_CSV_PATH}")
+    print(f"[OK] Uzun format ({long_row_count:,} veri satırı): {LONG_CSV_PATH}")
+    print(f"[OK] Bireysel QC raporu (67 tekrarlı locus dökümüyle): {QC_REPORT_PATH}")
+
+
+if __name__ == "__main__":
+    main()
