@@ -36,3 +36,15 @@ Araçlar ChatGPT ve Codex. Aşağıdaki istemler konuşmalardan özetlenmiştir.
 - **Amaç** — Kodları, sonuçları ve çalıştırma notlarını ayırmak.
 - **İşlem** — ChatGPT/Codex betiklerin yollarını, [çalıştırma notlarını](docs/Arda.md) ve belge bağlantılarını güncelledi. Ortak QC betiği kökte kaldı.
 - **Denetim** — Boş bir sonuç diziniyle yapılan denemede beş CSV ve GC3 grafiği yeniden üretildi. Altı dosya da önceki sürümle bayt düzeyinde eşleşti.
+
+## Beş Organizma Karşılaştırmalı Analiz (ENC–GC3s ve CAI) — Yapay Zekâ Kullanım Kaydı
+
+- **Tarih:** 19 Aralık 2026
+- **Kullanılan Araç:** Gemini
+- **Kullanım Amacı:**
+  - *P. falciparum* 3D7, *S. cerevisiae* S288C, *E. coli* K-12, *H. sapiens* (MANE Select) ve *S. coelicolor* A3(2) için karşılaştırmalı ENC–GC3s ve CAI analiz betiğinin (`scripts/bes_organizma_enc_cai_analiz.py`) geliştirilmesi ve hata ayıklaması.
+  - Grafik ve özet istatistik çıktılarının (Mann–Whitney U testi, Wright eğrisi ve CAI dağılımları) yorumlanması ve `bes_organizma_biyolojik_yorum.md` ile `VERI_SOZLUGU.md` metinlerinin düzenlenmesi.
+- **Doğrulama ve Manuel Düzeltmeler:**
+  - Filtreleme kuralları (mitokondriyal CDS ayrımı, alternatif başlangıç kodonları, ribozomal gen seçimi) kontrol edilerek organizma gen sayıları (`5352`, `6002`, `4291`, `19231`, `7959`) tüm tablo ve metinlerde eşitlendi.
+  - Toplam `GC` hesabında yöntem birliği sağlamak için son durdurma (stop) kodonu çıkarılacak şekilde (`s[:-3]`) betik güncellendi.
+  - Çıktı yolları proje klasör düzenine (`results/tables/` ve `results/figures/`) uyarlandı ve GitHub üzerindeki bozuk görsel yüklemeleri tek tek doğrulanarak yenilendi.
