@@ -1,144 +1,104 @@
-# Üye C • İnsan CDS ve GC analizleri
+# Genetik Kodun Lehçeleri
+## Bakteri, maya, sıtma paraziti ve insanda kodon kullanım yanlılığı
 
-## 1. VS Code ile doğrulama
+**Grup 5 · MBG403 Biyoinformatik · 2026–2027 Güz**  
+Sivas Cumhuriyet Üniversitesi · Fen Fakültesi · Moleküler Biyoloji ve Genetik
 
-1. ZIP'i ayıklayın. İçinde kontrol.py bulunan Uye_C klasörünü, Arda_Guncel içindeki Arda_Kontrol ile aynı seviyeye kopyalayın. Uye_C içinde bir Uye_C klasörü daha olmamalı.
-2. VS Code → File → Open Folder ile Arda_Guncel'i açın. Terminal → New Terminal seçin.
-3. Aşağıdaki komutları PowerShell'de ayrı ayrı çalıştırın.
+[Veri sözlüğü](VERI_SOZLUGU.md) · [Yapay zekâ günlüğü](YZ_GUNLUGU.md) · [Filtre akış taslağı](Arda_Kontrol/ortak_filtre_taslak.csv) · [E. coli çalıştırma notları](Arda_Kontrol/OKU.md)
+
+**19 Aralık 2026 · Taslak sonuçlar.** E. coli için 4.318 kayıttan 4.291’i kalite kontrolünü geçti. İnsan için MANE Select seçiminin ardından 19.231 gen bildirildi. Beş türün karşılaştırılması için insan analiz dosyalarının depoda doğrulanması ve aşağıdaki sayım farklarının açıklanması gerekiyor.
+
+## Araştırma sorusu
+
+Aynı amino asidi kodlayan farklı kodonlar beş organizmada ne sıklıkta kullanılıyor? Bu farklılıkların GC içeriğiyle ilişkisini ve ribozomal protein genlerinin genel dağılımdan nasıl ayrıldığını inceliyoruz. Ribozomal protein genlerini yüksek ifadeli genler için bir referans olarak kullanıyoruz. Proje doğrudan gen ifadesi ölçmüyor.
+
+## Görev dağılımı ve veri kaynakları
+
+Her üye kendi organizmasının protein kodlayan dizilerini (CDS), kalite kontrolünü (QC) ve kodon sayımını üstlenir. Son sütun, üyelerin karşılaştırmalı çalışmadaki sorumluluğunu gösterir.
+
+| Üye | Organizma | Kaynak ve sürüm | Sorumluluk |
+|---|---|---|---|
+| A | *Escherichia coli* K-12 MG1655 | [NCBI GCF_000005845.2](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000005845.2/) | Ortak QC kuralları ve filtre akışı |
+| B | *Saccharomyces cerevisiae* S288C | [NCBI GCF_000146045.2](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000146045.2/) | Göreli eş anlamlı kodon kullanımı (RSCU) ve ısı haritaları |
+| C | *Homo sapiens* | GRCh38 · [Ensembl](https://www.ensembl.org/Homo_sapiens/Info/Index) ve [MANE Select](https://www.ncbi.nlm.nih.gov/refseq/MANE/) v1.5 | Gen başına tek transkript seçimi, genom ve CDS GC, GC1/2/3 |
+| D | *Streptomyces coelicolor* A3(2) | [NCBI GCF_000203835.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000203835.1/) | Etkin kodon sayısı (ENC), Wright eğrisi ve kodon uyum indeksi (CAI) |
+| E | *Plasmodium falciparum* 3D7 | [NCBI GCF_000002765.6](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000002765.6/) | Amino asit bileşimi ve GC ilişkisi, özellikle Ala, Gly, Pro ve Arg |
+
+## Filtre akışı
+
+Girdi sayısı ilgili kaynak tabloda izlenen ilk aşamaya aittir. Türler arasında başlangıç aşamaları farklı olabileceği için şu an ortak bir toplam verilmiyor.
+
+| Organizma | Girdi | Elenen | Kalan | Kaynak ve doğrulama durumu |
+|---|---:|---:|---:|---|
+| E. coli | 4.318 | 27 | 4.291 | [Filtre akışı](Arda_Kontrol/ecoli_filtre_akisi.csv) kayıt bazında doğrulandı. |
+| Maya | 6.008 | 6 | 6.002 | [QC raporu](yeast_qc_report.csv) esas alındı. Grup özetinde 6.027 giriş ve 6.004 geçen kayıt var. |
+| İnsan | 19.293 | 62 | 19.231 | MANE Select eşleşmesinden sonraki kalite kontrolü. [Seçim ve hesaplama ayrıntıları](#insan-gc) |
+| S. coelicolor | 8.188 | 229 | 7.959 | [Üye D filtre tablosundan](streptomyces_filtre_akisi.csv) aktarıldı. |
+| P. falciparum | 5.356 | 4 | 5.352 | [Ortak taslaktaki](Arda_Kontrol/ortak_filtre_taslak.csv) sayılar grup özetinden aktarıldı. Kaynak çıktılarla teyit bekliyor. |
+
+<a id="insan-gc"></a>
+
+## İnsan verileri ve GC sonuçları
+
+[Üye C’nin ayrıntılı yöntem, dosya ve doğrulama notları](https://github.com/vefardacam/bioinformatics-codon-usage/blob/29c8d0ab974aff8dc32e04846b3e47ee01c9d979/README.md) önceki sürümde korunuyor. Aşağıdaki sayılar bu notlardan aktarıldı. `Uye_C/kontrol.py` ve beklenen klasör yapısı ana dalda henüz bulunmadığı için bu bölümdeki sonuçlar depodan bağımsız olarak yeniden üretilmedi.
+
+### Ham veriler
+
+| Kaynak | İndirme bağlantısı | Kullanım |
+|---|---|---|
+| Ensembl 116 · GRCh38 | [İnsan CDS dizileri](https://ftp.ensembl.org/pub/release-116/fasta/homo_sapiens/cds/Homo_sapiens.GRCh38.cds.all.fa.gz) | Protein kodlayan diziler |
+| Ensembl 116 · GRCh38 | [Birincil genom derlemesi](https://ftp.ensembl.org/pub/release-116/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz) | Genom genelinde GC hesabı |
+| NCBI MANE v1.5 | [MANE özet tablosu](https://ftp.ncbi.nlm.nih.gov/refseq/MANE/MANE_human/release_1.5/MANE.GRCh38.v1.5.summary.txt.gz) | Gen başına bir MANE Select transkripti seçimi |
+
+### Seçim ve kalite kontrolü
+
+382.428 ham CDS kaydından 19.293’ü MANE Select temel transkript kimliğiyle eşleşti. Bu eşleşme tek başına transkript sürümünü doğrulamaz. Eşleşmeyen 363.135 kayıt kalite kontrolünde elenen 62 kayıttan ayrı tutuldu. Kalite kontrolünde uzunluk nedeniyle 1, başlangıç kodonu nedeniyle 37 ve iç stop nedeniyle 24 kayıt elendi.
+
+Kalan 19.231 genin her biri için 64 kodon sayıldığında 1.230.784 satır elde edilir. Kodon sayımına son stop dahil edildi. Gen başına GC hesaplarında son stop çıkarıldı ve her gene eşit ağırlık verildi.
+
+| Genom GC | Ortalama CDS GC | Ortalama GC1 | Ortalama GC2 | Ortalama GC3 |
+|---:|---:|---:|---:|---:|
+| %40,869 | %53,08 | %56,26 | %42,73 | %60,26 |
+
+GC3 ortancası %60,92 ve standart sapması 16,60 yüzde puanıdır. Genler arasındaki bu değişkenlik tek başına izokor etkisini kanıtlamaz.
+
+## E. coli sonuçlarını yeniden üretme
+
+VS Code'da `ecoli_CDS.fna`, `genomic.gff` ve `Arda_Kontrol` klasörünün birlikte göründüğü depo kökünü açın. Python 3 ve Biopython gerekir. Terminalde komutları sırayla çalıştırın.
 
 ```powershell
-Test-Path .\Uye_C\kontrol.py
-python .\Uye_C\kontrol.py
+python -m pip install biopython
+python ./Arda_Kontrol/hazirla.py
 ```
 
-İlk komut True vermeli. İkincisi Python 3 ile çalışır. Ek paket gerekmez. Bir hata çıkarsa son satırı okuyun. Başarılı çalıştırmada 19.231 tekil gen, 1.230.784 sayım satırı ve 11.190.111 kodon beklenir. Arşivdeki .gz dosyalarını açmadan bırakın.
+[hazirla.py](Arda_Kontrol/hazirla.py) kendi klasöründeki betikleri geçici bir dizinde çalıştırır. Depo kökündeki eski QC raporunu karşılaştırma için okur. Aşağıdaki üç CSV dosyasını yeniler. Bu dosyalara elle eklediğiniz notları önce ayrı kaydedin.
 
-## 2. Dosyalar ve hesaplama
-
-| Yol | Kullanım |
+| Çıktı | Nasıl okunur? |
 |---|---|
-| veri/human_mane_clean_cds.fa.gz | Temiz FASTA, her başlıkta ENSG ve ENST temel kimliği |
-| veri/human_kodon_sayimlari.csv.gz | gen_id, organizma, kodon, sayi. Sıfırlar ve son stop dahil. pandas.read_csv sıkıştırmayı tanır. |
-| veri/human_gc_metrikleri.csv | Kaynaktaki tum_organizmalar_gc_metrikleri.csv yalnız insan içerdiği için adı değiştirildi. Gen başına CDS_GC, GC1, GC2 ve GC3 yüzdeleri. |
-| veri/gc_ozet_istatistikler.csv | Ortalama, örneklem standart sapması, ortanca |
-| veri/human_genom_gc.csv | A, T, G, C ve N sayıları. GC yüzdesinin paydası yalnız A+C+G+T. |
-| veri/human_filtre_akis_tablosu.csv | Özgün filtre sayıları |
-| sonuclar/insan_filtre_akisi.csv | Ham girdiden başlayarak ilk elenme nedenlerine göre aşamalı tablo |
-| sonuclar/mane_karsilastirma.csv.gz | Sürümlü MANE transkriptleri, karşılık gelen RefSeq kimlikleri ve dizi karşılaştırması |
-| sonuclar/*.png | İnsan grafiklerini gösterir. Hata çubukları ±1 standart sapmadır. |
+| [ecoli_filtre_akisi.csv](Arda_Kontrol/ecoli_filtre_akisi.csv) | 18 psödogen, 6 başlangıç kodonu ve 3 iç stop uyarısı ilk eleme nedenine göre sayıldı. |
+| [ecoli_kodon_ortak.csv](Arda_Kontrol/ecoli_kodon_ortak.csv) | Her CDS için 64 satır bulunur. Sıfır değerler ve son stop kodonu dahildir. |
+| [ortak_filtre_taslak.csv](Arda_Kontrol/ortak_filtre_taslak.csv) | Diğer türler için mevcut dosyalardaki sayıları aktarır. İnsan satırını boş bırakır. |
 
-## 3. Bulgular ve sınırlar
+Beklenen kontrol çıktısı `Doğrulanan satır: 274624` şeklindedir. Bu sayı 4.291 × 64 satırı ifade eder. Tablodaki `sayi` sütununun toplamı 1.330.151 kodondur.
 
-[Ensembl GRCh38](https://www.ensembl.org/Homo_sapiens/Info/Index) için bildirilen 382.428 ham kaydın 19.293'ü MANE Select temel kimlik filtresini geçti. Bu aşamada 363.135 kayıt ayrıldı. Uzunluk (1), başlangıç (37) ve iç stop (24) nedeniyle 62 kayıt daha elendi. Geriye 19.231 tekil gen kaldı. Seçimden önceki ve sonraki elenmeler farklı aşamalardır.
+**Sürüm farkı** — [Arda_Kontrol/ortak_qc.py](Arda_Kontrol/ortak_qc.py) belirsiz bazları ve altı bazdan kısa dizileri ayrıca işaretler. Kökteki [ortak_qc.py](ortak_qc.py) ile [maya betiği](ortak_qc_yeast.py) ayrı sürümlerdir. Bu çalıştırma yalnız E. coli sonuçlarını yeniden üretir.
 
-[NCBI MANE](https://www.ncbi.nlm.nih.gov/refseq/MANE/) v1.5 özet listesinde 19.363 farklı Select eşleşmesi var. Kaynak kod ENST sürüm ekini kaldırdığı için 19.293 sayısı sürüm doğrulaması anlamına gelmez. Ayrı kontrolde 19.231 temiz kaydın tamamı, aynı MANE sürümündeki karşılık gelen RefSeq CDS dizisiyle birebir eşleşti. Dosyada olmayan ham satırların hangi nedenle eksik olduğu çıkarılamaz. Yeni kod temel kimlikle seçim yapar, sürüm farkını ayrıca raporlar ve tekrarlanan gen veya gen-transkript uyuşmazlığı saptarsa durur. Psödogen taraması başlıktaki açık etiketlerle sınırlıdır.
+## Karşılaştırmalı analizlerin durumu
 
-Gen başına eşit ağırlıklı ortalamalar CDS GC %53,08, GC1 %56,26, GC2 %42,73 ve GC3 %60,26. Son stop bu hesaplardan çıkarıldı. GC3 standart sapması 16,60 yüzde puanı, ortancası %60,92. GC3 dağılımı tek başına izokor etkisini kanıtlamaz. Genom GC değeri bildirilen baz sayılarından %40,8690 olarak hesaplandı. Ham genom ve ham CDS bu pakette bulunmadığı için ilk seçim ve genom sayımı baştan doğrulanmadı. Ensembl sürüm numarası, gerçek indirme bağlantıları ve tarihleri kaynak kayıtlarından tamamlanmalıdır.
+| Analiz | Depodaki çalışma | Son kontrolde yapılacak iş |
+|---|---|---|
+| Kodon kullanımı | [E. coli RSCU](ecoli_rscu.csv) ve [maya RSCU](yeast_rscu.csv) | Ortak RSCU dosyasında başlık ve bazı kodonlar eksik. Tam tabloyu kaynak çıktıyla karşılaştırıp ribozomal genler ile tüm genlerin farkını doğrulayın. |
+| GC dağılımları | [E. coli gen bazlı GC sonuçları](ecoli_gc_sonuclari.csv) | Son stopun dahil edilmesi ve gen ortalamalarının ağırlıklandırılması için aynı yöntemi kullanın. İnsan için bildirilen sonuçları gen düzeyindeki verilerle doğrulayıp beş türün grafiklerini yenileyin. |
+| ENC ve CAI | [Üye D defteri](UyeD_Streptomyces_Analiz.ipynb) ve [gen düzeyindeki sonuçlar](streptomyces_enc_cai_ozet.csv) | Ribozomal gen sayısı bireysel tabloda 63, [grup özetinde](03_organizma_ozet_istatistikler.csv) 64. Kullanılan gen listesini ve ortalamaları karşılaştırın. |
+| Amino asit bileşimi | [Amino asit tablosu](04_amino_asit_bilesimi_ve_gc_korelasyon.csv) ve [karşılaştırma grafiği](fig06_plasmodium_uc_gc_profili.png) | Tablo başlığını ve eksik Arjinin satırını orijinal çıktıdan geri yükleyin. |
 
-## 4. İsteğe bağlı yeniden hesaplama
+## Teslim öncesi kontrol
 
-Depo kökünde çalıştırın. İlk iki analiz için iki büyük dosyaya gerek yoktur. Özgün GC tablosu korunur. Grafikler yeniden çizilir.
-
-```powershell
-python -m pip install biopython pandas matplotlib numpy
-python .\Uye_C\kod\insan_gc.py
-python .\Uye_C\kod\grafikler.py
-```
-
-insan_gc.py çıktıları yerel klasörüne yazar. grafikler.py veri klasöründeki teslim tablosunu okur. Beş tür karşılaştırması için ek_gc klasörüne aynı yöntemle hazırlanmış diğer türlerin gen bazlı CSV tablolarını koyun. Başlıklar Organizma,Gen_ID,CDS_GC,GC1,GC2,GC3 olmalı. Etiketler E. coli, S. cerevisiae, S. coelicolor, P. falciparum ve H. sapiens. Özet ortalamalar veya farklı stop kuralı kullanan tablolar doğrudan eklenmemeli. Yalnız insanla çalıştırma doğrulandı.
-
-Ham dosyalardan yeniden çalışmak isterseniz Uye_C içinde yerel klasörü oluşturun. Aşağıdaki her komut sadece kendi girdisini gerektirir. yerel klasörünü GitHub'a yüklemeyin.
-
-| yerel içine konacak dosya | Depo kökünden çalıştırılacak komut |
-|---|---|
-| Homo_sapiens.GRCh38.cds.all.fa | `python Uye_C/kod/insan_qc.py` |
-| Önceki komutun ürettiği human_mane_clean_cds.fa | `python Uye_C/kod/insan_gc.py --hamdan` |
-| Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz | `python Uye_C/kod/genom_gc.py` |
-| MANE.GRCh38.v1.5.refseq_rna.gbff.gz | `python Uye_C/kod/mane_dogrula.py` |
-
-Son komut paket içindeki temiz FASTA'yı karşılaştırır. yerel/ref.csv oluşur. Ham veriden yeni sürüm üretildiğinde eski dosyaları değiştirmeden önce farkları kontrol edin.
-
-## 5. Grup tablosuna aktarma
-
-18 Aralık'ta incelenen main sürümü 163a2ed. Arda_Kontrol/hazirla.py insan satırını her çalıştırmada boş yazıyor. Sadece çıktı CSV'sini elle değiştirmek geçici olur. Ortak ölçütlerin onayından sonra hazirla.py içindeki insan satırının yerine aşağıdaki parça aynı girintiyle eklenebilir. Bu değişiklik pakette ana betiğe uygulanmadı.
-
-```python
-    p = root / "Uye_C" / "sonuclar" / "insan_filtre_akisi.csv"
-    if p.exists():
-        t = oku(p)
-        ekle("H. sapiens", int(t[1]["kalan"]), int(t[-1]["kalan"]),
-             p.relative_to(root).as_posix(), "Girdi MANE seçiminden sonraki CDS sayısı")
-    else:
-        ekle("H. sapiens", "", "", "", "Güncel çalışma bekleniyor")
-```
-
-Önerilen QC satırı 19.293 giriş, 62 elenen, 19.231 kalan. 03_organizma_ozet_istatistikler.csv içinde 19.235 kayıt var. Bu dört kayıtlık farkın kaynağı gen listeleri karşılaştırılmadan belirlenemez. Türetilmiş ölçümleri elle değiştirmeyin. İnsan betiği ayrı bir uyarlamadır. Ortak QC betiğinin tüm türlerde kullanılması ayrıca teyit edilmelidir.
-
-## 6. GitHub ve günlük
-
-Bu klasörü yüklemeden önce depoda yazma yetkisi olan hesabı kullanın. Yalnız Uye_C dizinini seçin. Yeni dalda eklenen dosyaların listesini kontrol edin. Büyük kaynak dosyaları dışarıda bırakın.
-
-Yapay zekâ günlüğüne aktarılabilecek kayıt — 18 Aralık 2026. Amaç, mevcut insan sonuçlarını denetlemek ve depoya uygun boyutta paylaşmak. ChatGPT/Codex desteğiyle sayımlar ve GC tabloları temiz dizilerle karşılaştırıldı. MANE v1.5 RefSeq karşılaştırması yapıldı. Betikler düzenlendi ve grafikler yeniden çizildi. Ham genomun yeniden sayımı ile ilk seçim aşaması açık kaldı. Üye kendi çalıştırma sonucunu ve gözlemlerini ayrıca eklemelidir.
-## Üye C – Ham Veri Kaynakları ve İndirme Bağlantıları
-
-### Referans Bilgileri
-
-* Organizma: Homo sapiens
-* Referans genom: GRCh38
-* Veri tabanı: Ensembl
-* Doğrulanan Ensembl sürümü: Release 116
-* MANE Select sürümü: v1.5
-* Dosya formatı: FASTA
-
-### 1. Protein Kodlayan Diziler (CDS)
-
-İnsan genomuna ait protein kodlayan diziler Ensembl veri tabanından temin edilmiştir.
-
-Dosya adı: Homo_sapiens.GRCh38.cds.all.fa.gz
-
-[Ham CDS dosyasını indir](https://ftp.ensembl.org/pub/release-116/fasta/homo_sapiens/cds/Homo_sapiens.GRCh38.cds.all.fa.gz)
-
-İndirilen dosya sıkıştırılmış biçimdedir. Analiz öncesinde sıkıştırma kaldırılarak Homo_sapiens.GRCh38.cds.all.fa elde edilmelidir.
-
-### 2. İnsan Referans Genom Dizisi
-
-Genom genelindeki GC yüzdesinin hesaplanmasında GRCh38 birincil genom derlemesi kullanılmıştır.
-
-Dosya adı: Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz
-
-[Ham genom dosyasını indir](https://ftp.ensembl.org/pub/release-116/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz)
-
-Bu dosya sıkıştırılmış biçimiyle genom_gc.py betiği tarafından okunabilmektedir.
-
-### 3. MANE Select Referans Verisi
-
-Gen başına tek bir referans transkript seçimi için MANE Select v1.5 kullanılmıştır.
-
-Dosya adı: MANE.GRCh38.v1.5.summary.txt.gz
-
-[NCBI MANE v1.5 dosyasını indir](https://ftp.ncbi.nlm.nih.gov/refseq/MANE/MANE_human/release_1.5/MANE.GRCh38.v1.5.summary.txt.gz)
-
-### 4. Veri Saklama ve Tekrarlanabilirlik
-
-Ham CDS ve genom dosyaları yüksek dosya boyutları nedeniyle GitHub deposuna doğrudan eklenmemiştir.
-
-Analizlerin tekrarlanabilmesi amacıyla resmî veri kaynakları ve sürümlü indirme bağlantıları yukarıda paylaşılmıştır.
-
-Ham dosyalar Uye_C/yerel/ klasöründe saklanmalıdır.
-
-Temizlenmiş CDS verileri, kodon sayım tabloları, GC analiz sonuçları, grafikler ve Python betikleri Uye_C klasöründe sunulmaktadır.
-
-### 5. Veri Kontrol Sonuçları
-
-| Parametre | Sonuç |
-|---|---:|
-| Ham CDS sayısı | 382428 |
-| MANE Select eşleşmesi | 19293 |
-| Kalite kontrolünde elenen | 62 |
-| Temiz gen sayısı | 19231 |
-| Kodon sayım tablosu satır sayısı | 1230784 |
-| Genom GC | %40,869 |
-| CDS GC | %53,08 |
-| GC1 | %56,26 |
-| GC2 | %42,73 |
-| GC3 | %60,26 |
+- [ ] İnsan analizi için `Uye_C/` klasöründeki betikleri, tabloları ve grafikleri kontrol et. Doğrulanan sayıları ortak filtre tablosuna aktar.
+- [ ] Her tür için indirme tarihini, erişim numarasını ve kullanılan sürümü kaynak kaydından teyit et.
+- [ ] Ortak sayım biçimini kontrol et. Alanlar `gen_id`, `organizma`, `kodon` ve `sayi` olmalı. Geniş biçimdeki maya tablosunu birleştirmeden önce dönüştür.
+- [ ] Eksik CSV ve JSON dosyalarını tam sürümleriyle değiştir. Nihai tablo, şekil ve rapor sayılarını karşılaştır.
+- [ ] Windows'ta çakışan `Plasmodium` ve `plasmodium` dosyalarına, içerikleri korunarak farklı adlar ver.
+- [ ] Ekip üyelerinin katkılarını, akran kod incelemelerini, toplantı notlarını ve yapay zekâ kullanım kayıtlarını tamamla.
+- [ ] 24 Aralık 2026 saat 23.59'a kadar 8–12 sayfalık PDF raporu, GitHub deposunu ve sunumu teslim et. Her üye akran değerlendirmesini ayrı ve gizli gönderir.
+- [ ] 25 Aralık 2026 için 10 dakikalık sunumu ve 5 dakikalık soru-cevabı prova et.
