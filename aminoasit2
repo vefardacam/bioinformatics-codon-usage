@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+"""
+08_nur_simsek_amino_asit_grafikleri.py
+Hazırlayan: Nur Şimşek (nur_simsek)
+MBG403 Biyoinformatik — Grup 5: Amino Asit Bileşimi ve GC Korelasyon Grafikleri (300 DPI)
+
+Üretilen 4 yüksek çözünürlüklü grafik (her birinde "Hazırlayan: Nur Şimşek" imzası):
+  1. nur_simsek_fig01_bes_organizma_amino_asit_bilesimi.png
+  2. nur_simsek_fig02_garp_ala_gly_pro_arg_karsilastirma.png
+  3. nur_simsek_fig03_gc_ile_ala_gly_pro_arg_iliskisi.png
+  4. nur_simsek_fig04_korelasyon_analizi.png
+"""
+
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import seaborn as sns
+from scipy import stats
+
+ROOT = Path(__file__).resolve().parent.parent
+TABLE_DIR = ROOT / "results" / "tables"
+FIG_DIR = ROOT / "results" / "figures"
+FIG_DIR.mkdir(parents=True, exist_ok=True)
+
+plt.rcParams.update({
+    "font.family": "DejaVu Sans",
+    "font.size": 10,
+    "axes.titlesize": 11.5,
+    "axes.titleweight": "bold",
+    "axes.labelsize": 10,
