@@ -3,11 +3,11 @@ Beş organizmada (P. falciparum, S. cerevisiae, E. coli, H. sapiens, S. coelicol
 karşılaştırmalı ENC–GC3s ve CAI analiz betiği.
 
 Çıktılar:
-- bes_organizma_enc_cai_ozet.csv
-- bes_organizma_karsilastirma_ozet.csv
-- bes_organizma_cai_istatistik.csv
-- bes_organizma_enc_gc3s_karsilastirma.png
-- bes_organizma_cai_dagilimi.png
+- results/tables/bes_organizma_enc_cai_ozet.csv
+- results/tables/bes_organizma_karsilastirma_ozet.csv
+- results/tables/bes_organizma_cai_istatistik.csv
+- results/figures/bes_organizma_enc_gc3s_karsilastirma.png
+- results/figures/bes_organizma_cai_dagilimi.png
 """
 
 import glob
@@ -178,6 +178,7 @@ def analyze_organism(org_label, clean_records, is_ribo_fn):
     for h, s in clean_records:
         gid = h.split()[0]
         is_ribo = bool(is_ribo_fn(h))
+        cds_no_stop = s[:-3]
         codons_all = [s[i:i + 3] for i in range(0, len(s) - 3, 3)]
         codons_body = [s[i:i + 3] for i in range(3, len(s) - 3, 3)]
         c_body = Counter(codons_body)
@@ -194,7 +195,7 @@ def analyze_organism(org_label, clean_records, is_ribo_fn):
             "gen_id": gid,
             "ribozomal_mi": is_ribo,
             "uzunluk_bp": len(s),
-            "GC": (s.count("G") + s.count("C")) / len(s),
+            "GC": (cds_no_stop.count("G") + cds_no_stop.count("C")) / len(cds_no_stop),
             "GC3": sum(1 for c in codons_all if c[2] in ("G", "C")) / len(codons_all),
             "GC3s": gc3s_val,
             "ENC": calc_enc(c_body),
@@ -226,7 +227,11 @@ def fmt_p(p):
 def main():
     repo_root = find_repo_root()
     out_dir = os.getcwd()
+    tables_dir = os.path.join(out_dir, "results", "tables")
+    figures_dir = os.path.join(out_dir, "results", "figures")
     cache_dir = os.path.join(out_dir, "_tmp_cds_cache")
+    os.makedirs(tables_dir, exist_ok=True)
+    os.makedirs(figures_dir, exist_ok=True)
     os.makedirs(cache_dir, exist_ok=True)
 
     print("1/5: E. coli K-12 isleniyor...")
@@ -338,7 +343,7 @@ def main():
     all_df = pd.concat([df_pf, df_yeast, df_ecoli, df_human, df_strep], ignore_index=True)
     for col in ("GC", "GC3", "GC3s", "ENC", "CAI"):
         all_df[col] = all_df[col].round(6)
-    all_df.to_csv(os.path.join(out_dir, "bes_organizma_enc_cai_ozet.csv"), index=False)
+    all_df.to_csv(os.path.join(tables_dir, "bes_organizma_enc_cai_ozet.csv"), index=False)
 
     summary_rows, stats_rows, p_map = [], [], {}
     for org in ORDER:
@@ -372,8 +377,8 @@ def main():
 
     sum_df = pd.DataFrame(summary_rows)
     stats_df = pd.DataFrame(stats_rows)
-    sum_df.to_csv(os.path.join(out_dir, "bes_organizma_karsilastirma_ozet.csv"), index=False)
-    stats_df.to_csv(os.path.join(out_dir, "bes_organizma_cai_istatistik.csv"), index=False)
+    sum_df.to_csv(os.path.join(tables_dir, "bes_organizma_karsilastirma_ozet.csv"), index=False)
+    stats_df.to_csv(os.path.join(tables_dir, "bes_organizma_cai_istatistik.csv"), index=False)
 
     s_grid = np.linspace(0.01, 0.99, 400)
     wright_curve = 2.0 + s_grid + 29.0 / (s_grid ** 2 + (1.0 - s_grid) ** 2)
@@ -413,7 +418,7 @@ def main():
     ax_all.legend(fontsize=8, loc="lower left", frameon=True)
     fig1.suptitle("Beş Organizmada ENC – GC3s Dağılımı ve Wright Eğrisi Karşılaştırması", fontsize=14, fontweight="bold")
     plt.tight_layout(rect=[0, 0, 1, 0.96])
-    fig1.savefig(os.path.join(out_dir, "bes_organizma_enc_gc3s_karsilastirma.png"), dpi=300)
+    fig1.savefig(os.path.join(figures_dir, "bes_organizma_enc_gc3s_karsilastirma.png"), dpi=300)
     plt.close(fig1)
 
     fig2, axes2 = plt.subplots(2, 3, figsize=(16, 10), dpi=300)
@@ -467,7 +472,7 @@ def main():
     fig2.suptitle("Beş Organizmada Kodon Uyum İndeksi (CAI) Dağılımları (Referans: Kendi Ribozomal Genleri)",
                   fontsize=13.5, fontweight="bold")
     plt.tight_layout(rect=[0, 0, 1, 0.95])
-    fig2.savefig(os.path.join(out_dir, "bes_organizma_cai_dagilimi.png"), dpi=300)
+    fig2.savefig(os.path.join(figures_dir, "bes_organizma_cai_dagilimi.png"), dpi=300)
     plt.close(fig2)
 
 
