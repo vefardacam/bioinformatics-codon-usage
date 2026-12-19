@@ -2,7 +2,7 @@
 
 ## 1. Üye A — E. coli K-12 MG1655
 
-Bu bölüm [23955f1](https://github.com/vefardacam/bioinformatics-codon-usage/tree/23955f1) sürümündeki dosyaları tanımlar. Dosya adları depo köküne göredir. CSV dosyalarında ayraç virgüldür. Bir tabloyu okurken ilk satırdaki sütun adlarını kullanın.
+Bu bölüm 19 Aralık kontrolündeki dosyaları tanımlar. Dosya adları depo köküne göredir. CSV dosyalarında ayraç virgüldür. Bir tabloyu okurken ilk satırdaki sütun adlarını kullanın.
 
 ### Kaynaklar ve kalite kontrolü
 
@@ -47,9 +47,13 @@ Akış tablosunda her kayıt ilk elendiği aşamada bir kez sayılır. 18 psödo
 
 Kökteki `ecoli_gc_analizi.py` son stopu dahil eder ve genel konum yüzdelerini baz sayısıyla ağırlıklandırır. Aşağıdaki genel şemada stop hariç tutulur. Türler karşılaştırılırken aynı stop kuralı ve ortalama yöntemi kullanılmalıdır.
 
+### E. coli karşılaştırma dosyaları
+
+`Arda_Kontrol/ecoli_gc_ortak.csv` içindeki `Organizma` tür etiketidir. `Gen_ID` sayım tablosundaki `gen_id` ile eşleşir. `CDS_GC`, `GC1`, `GC2`, `GC3` son stop hariç yüzde değerleridir. `ecoli_gc_ozet.csv` her ölçüm için gen sayısı, eşit ağırlıklı ortalama, ortanca ve örneklem standart sapması (yüzde puanı) verir.
+
 ### Ortak filtre taslağı
 
-[Ortak taslakta](Arda_Kontrol/ortak_filtre_taslak.csv) `organizma` tür etiketidir. `girdi`, `elenen` ve `kalan` kayıt sayılarını, `kaynak` sayıları sağlayan dosyayı, `durum` doğrulama notunu gösterir. Boş hücre veri beklendiğini belirtir. Maya için başlangıç aşaması ve sayılar teyit bekliyor. İnsan satırı henüz boş.
+[Ortak taslakta](Arda_Kontrol/ortak_filtre_taslak.csv) `organizma` tür etiketidir. `girdi`, `elenen` ve `kalan` kayıt sayılarını, `kaynak` sayıları sağlayan dosyayı, `durum` doğrulama notunu gösterir. Boş hücre veri beklendiğini belirtir. Mayada 19 mitokondri kaydı ayrıldıktan sonraki 6.008 kayıt esas alınır. İnsan satırı MANE seçimi sonrası bildirilen 19.293 girdiyi gösterir ve kaynak dosyalarla doğrulanmayı bekler.
 
 ## 2. Grup analizlerinde kullanılan genel alanlar
 

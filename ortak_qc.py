@@ -2,6 +2,7 @@
 from pathlib import Path
 from Bio import SeqIO
 from urllib.parse import unquote
+import gzip
 import argparse
 import csv
 import re
@@ -13,18 +14,37 @@ parser.add_argument("--cds", type=Path, default=klasor / "ecoli_CDS.fna")
 parser.add_argument("--gff", type=Path, default=klasor / "genomic.gff")
 parser.add_argument("--rapor", type=Path, default=klasor / "ecoli_qc_sonuclari.csv")
 parser.add_argument("--temiz-fasta", type=Path, default=klasor / "ecoli_CDS_temiz.fna")
+parser.add_argument("--profil", choices=["ecoli", "maya"], default="ecoli")
 args = parser.parse_args()
+if args.profil == "maya" and any(
+    p == klasor / ad for p, ad in [
+        (args.cds, "ecoli_CDS.fna"), (args.gff, "genomic.gff"),
+        (args.rapor, "ecoli_qc_sonuclari.csv"), (args.temiz_fasta, "ecoli_CDS_temiz.fna")
+    ]
+):
+    parser.error("Maya için dört dosya yolunu da belirtin.")
+if len({p.resolve() for p in (args.cds, args.gff, args.rapor, args.temiz_fasta)}) != 4:
+    parser.error("Girdi ve çıktı yolları farklı olmalı.")
+
+def ac(path):
+    opener = gzip.open if path.suffix == ".gz" else open
+    return opener(path, "rt", encoding="utf-8-sig")
+
+def kayitlar(path):
+    with ac(path) as f:
+        yield from SeqIO.parse(f, "fasta")
+
 
 fasta = args.cds
 gff = args.gff
 
-baslangiclar = {"ATG", "GTG", "TTG"}
+baslangiclar = {"ATG"} if args.profil == "maya" else {"ATG", "GTG", "TTG"}
 stoplar = {"TAA", "TAG", "TGA"}
 
 # GFF dosyasındaki psödogen etiketleri
 pseudo_locus = set()
 
-with open(gff, encoding="utf-8") as f:
+with ac(gff) as f:
     for satir in f:
         if satir.startswith("#"):
             continue
@@ -54,7 +74,11 @@ with open(gff, encoding="utf-8") as f:
 sonuclar = []
 temiz_kayitlar = []
 
-for kayit in SeqIO.parse(str(fasta), "fasta"):
+ayrilan = 0
+for kayit in kayitlar(fasta):
+    if args.profil == "maya" and kayit.id.startswith("lcl|NC_001224.1_cds_"):
+        ayrilan += 1
+        continue
     dna = str(kayit.seq).upper()
 
     eslesme = re.search(
@@ -75,7 +99,10 @@ for kayit in SeqIO.parse(str(fasta), "fasta"):
     ):
         nedenler.append("psodogen")
 
-    if len(dna) % 3 != 0:
+    if set(dna) - set("ACGT"):
+        nedenler.append("belirsiz_baz")
+
+    if len(dna) < 6 or len(dna) % 3 != 0:
         nedenler.append("uzunluk")
 
     if dna[:3] not in baslangiclar:
@@ -106,6 +133,9 @@ for kayit in SeqIO.parse(str(fasta), "fasta"):
     if not nedenler:
         temiz_kayitlar.append(kayit)
 
+if not sonuclar:
+    parser.error("QC için kayıt bulunamadı.")
+print("QC öncesi ayrılan kayıt:", ayrilan)
 # Sonuç dosyalarını oluştur
 with open(
         args.rapor,

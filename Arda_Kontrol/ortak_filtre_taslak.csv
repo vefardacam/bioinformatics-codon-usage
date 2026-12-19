@@ -1,6 +1,6 @@
 ﻿organizma,girdi,elenen,kalan,kaynak,durum
 E. coli,4318,27,4291,ecoli_filtre_akisi.csv,E. coli tekrar çalıştırıldı
-S. cerevisiae,6008,6,6002,yeast_qc_report.csv,QC raporuna girenler. Grup özetiyle farkı teyit edin
-H. sapiens,,,,,Güncel çalışma bekleniyor
+S. cerevisiae,6008,6,6002,yeast_qc_report.csv,Mitokondri ayrıldıktan sonra. Grup özetiyle farkı teyit edin
+H. sapiens,19293,62,19231,README.md (4116b56b),MANE seçimi sonrası bildirildi. Üye C dosyalarıyla doğrulama bekleniyor
 S. coelicolor,8188,229,7959,streptomyces_filtre_akisi.csv,Üye tablosundan aktarıldı
 P. falciparum,5356,4,5352,01_filtre_akis_tablosu.csv ·,"Grup özetinden aktarıldı, teyit bekleniyor"
