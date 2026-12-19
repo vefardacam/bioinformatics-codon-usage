@@ -1,0 +1,36 @@
+from pathlib import Path
+import zipfile
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import pandas as pd
+import seaborn as sns
+kok = Path(__file__).resolve().parent
+# NCBI Standard Genetic Code (Table 1) in exact yeast_rscu.csv 61-codon order
+AA_KODONLARI = [
+    ("Phe", ["TTT", "TTC"]),
+    ("Leu", ["TTA", "TTG", "CTT", "CTC", "CTA", "CTG"]),
+    ("Ser", ["TCT", "TCC", "TCA", "TCG", "AGT", "AGC"]),
+    ("Tyr", ["TAT", "TAC"]),
+    ("Cys", ["TGT", "TGC"]),
+    ("Trp", ["TGG"]),
+    ("Pro", ["CCT", "CCC", "CCA", "CCG"]),
+    ("His", ["CAT", "CAC"]),
+    ("Gln", ["CAA", "CAG"]),
+    ("Arg", ["CGT", "CGC", "CGA", "CGG", "AGA", "AGG"]),
+    ("Ile", ["ATT", "ATC", "ATA"]),
+    ("Met", ["ATG"]),
+    ("Thr", ["ACT", "ACC", "ACA", "ACG"]),
+    ("Asn", ["AAT", "AAC"]),
+    ("Lys", ["AAA", "AAG"]),
+    ("Val", ["GTT", "GTC", "GTA", "GTG"]),
+    ("Ala", ["GCT", "GCC", "GCA", "GCG"]),
+    ("Asp", ["GAT", "GAC"]),
+    ("Glu", ["GAA", "GAG"]),
+    ("Gly", ["GGT", "GGC", "GGA", "GGG"]),
+]
+STOP_KODONLARI = {"TAA", "TAG", "TGA"}
+KODON_AA_MAP = {k: aa for aa, kodon_listesi in AA_KODONLARI for k in kodon_listesi}
+for stop_kodon in STOP_KODONLARI:
+    KODON_AA_MAP[stop_kodon] = "Stop"
+ANLAMLI_KODONLAR = [k for _, kodon_listesi in AA_KODONLARI for k in kodon_listesi]
