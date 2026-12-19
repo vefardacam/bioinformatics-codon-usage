@@ -1,0 +1,27 @@
+# Grup 5 — Genetik Kodun Lehçeleri: *Plasmodium falciparum* 3D7 ve Amino Asit Bileşimi (Üye E)
+# Grup 5 — Genetik Kodun Lehçeleri: *Plasmodium falciparum* 3D7 ve Amino Asit Bileşimi (Nur Şimşek)
+- **Ders:** MBG403 Biyoinformatik (2026–2027 Güz Dönemi)
+- **Kurum:** Sivas Cumhuriyet Üniversitesi, Fen Fakültesi, Moleküler Biyoloji ve Genetik
+- **Üye E Sorumlusu:** Nur Şimşek
+- **Hazırlayan / Sorumlu:** Nur Şimşek (`nur_simsek`)
+## Üye E – *Plasmodium* ve Amino Asit Bileşimi
+## Nur Şimşek – *Plasmodium* ve Amino Asit Bileşimi
+### Veri Kaynağı
+### Görev Kapsamı
+- *Plasmodium* veri setinin incelenmesi
+- Kalite kontrol sonuçlarının belgelenmesi
+- Amino asit bileşiminin karşılaştırılması
+- GARP ve FYMINK gruplarının incelenmesi
+- GC içeriği ile amino asit bileşimi arasındaki ilişkinin değerlendirilmesi
+- *Plasmodium* veri setinin incelenmesi ve bireysel kalite kontrol raporu
+- Temiz CDS (`plasmodium_temiz_cds.fna.gz`) ve gen bazlı 64 kodon sayımı (`gen_bazli_64_kodon_sayimi.csv`)
+- 20 standart amino asit bileşiminin doğrulanması ve 5 organizma karşılaştırması
+- GARP (Ala, Gly, Pro, Arg) ve FYMINK gruplarının incelenmesi
+- GC içeriği ile amino asit bileşimi arasındaki korelasyon grafiklerinin (300 DPI) üretilmesi
+### Filtre Akış Sonuçları (*P. falciparum* 3D7)
+*Plasmodium falciparum* 3D7 genomuna ait 5.356 ham CDS kaydının 5.352'si (%99,93) kalite kontrol kriterlerini karşılamıştır. Dört CDS kaydı, kodlama dizisi içerisinde stop kodonu bulunması nedeniyle analiz dışında bırakılmıştır. Psödogen, belirsiz baz, geçersiz uzunluk, geçersiz başlangıç ve geçersiz sonlandırma kodonu kriterleri kapsamında herhangi bir kayıt elenmemiştir.
+*Plasmodium falciparum* 3D7 genomuna ait 5.356 ham CDS kaydının 5.352'si (%99,93) kalite kontrol kriterlerini karşılamıştır. Dört CDS kaydı, kodlama dizisi içerisinde stop kodonu bulunması nedeniyle analiz dışında bırakılmıştır. Psödogen, belirsiz baz (`N`), geçersiz uzunluk, geçersiz başlangıç ve geçersiz sonlandırma kodonu kriterleri kapsamında herhangi bir kayıt elenmemiştir.
+| Kriter            | Kayıt Sayısı |
+| ----------------- | -----------: |
+| ------------------ | -----------: |
+| Ham CDS           |         5356 |
