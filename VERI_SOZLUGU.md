@@ -88,3 +88,43 @@ Kökteki `ecoli_gc_analizi.py` son stopu dahil eder ve genel konum yüzdelerini 
 | `03_organizma_ozet_istatistikler.csv` | Organizma bazında GC, GC1/2/3, ENC, CAI, Mann-Whitney U $p$-değeri, GARP/FYMINK ve nötralite eğimi |
 | `04_amino_asit_bilesimi_ve_gc_korelasyon.csv` | 20 amino asidin 5 organizmadaki frekansı, kodon GC12 oranı, CDS GC ile Pearson $r$, Spearman $\rho$ ve eğimi |
 | `05_key_findings_summary.json` | Rapor ve sunumun doğrudan okuduğu doğrulanmış anahtar istatistikler ve bonus kodon optimizasyonu sonucu |
+
+## Beş Organizma Karşılaştırmalı Analiz Çıktıları
+
+### Dosya Konumları
+
+| Dosya Adı | Konum | İçerik |
+| :--- | :--- | :--- |
+| `bes_organizma_enc_cai_ozet.csv` | `results/tables/` | Beş organizmadaki filtrelenmiş tüm genlerin ENC, GC, GC3, GC3s ve CAI değerleri |
+| `bes_organizma_karsilastirma_ozet.csv` | `results/tables/` | Organizma bazında gen sayısı ve temel ortalama metriklerin özeti |
+| `bes_organizma_cai_istatistik.csv` | `results/tables/` | Ribozomal ve diğer genler arasındaki CAI farkları ve Mann–Whitney U testi sonuçları |
+| `bes_organizma_enc_gc3s_karsilastirma.png` | `results/figures/` | Beş organizma için ENC–GC3s dağılımları ve Wright eğrisi karşılaştırması |
+| `bes_organizma_cai_dagilimi.png` | `results/figures/` | Ribozomal ve diğer genlerin CAI yoğunluk histogramları ile kutu grafiği |
+
+### Sütun Tanımları
+
+#### `bes_organizma_enc_cai_ozet.csv`
+- `organizma`: Analiz edilen organizma adı (*P. falciparum* 3D7, *S. cerevisiae* S288C, *E. coli* K-12, *H. sapiens* MANE, *S. coelicolor* A3(2)).
+- `gen_id`: İlgili CDS veya transkript kimliği.
+- `ribozomal_mi`: Genin referans ribozomal protein setinde yer alıp almadığı (`True` / `False`).
+- `uzunluk_bp`: Filtrelenmiş CDS dizisinin baz çifti cinsinden toplam uzunluğu.
+- `GC`: Son durdurma (stop) kodonu hariç kodlayıcı dizideki G+C oranı (`0–1`).
+- `GC3`: Durdurma kodonu hariç tüm kodonların üçüncü pozisyonundaki G+C oranı (`0–1`).
+- `GC3s`: Başlangıç/durdurma kodonları ve tek kodonlu amino asitler (Met, Trp) hariç eş anlamlı kodonların üçüncü pozisyonundaki G+C oranı (`0–1`).
+- `ENC`: Wright (1990) yöntemiyle hesaplanan Etkin Kodon Sayısı (`20–61`).
+- `CAI`: Her organizmanın kendi ribozomal protein genleri referans alınarak hesaplanan Kodon Uyum İndeksi (`0–1`).
+
+#### `bes_organizma_karsilastirma_ozet.csv`
+- `Organizma`: Organizma etiketi.
+- `Gen`: Filtrelemeden geçen toplam gen sayısı.
+- `Ribo`: Referans olarak seçilen ribozomal gen sayısı.
+- `GC3s_ort(%)`: Ortalama GC3s yüzdesi.
+- `ENC_ort` / `ENC_ribo`: Tüm genler ve ribozomal genler için ortalama ENC değerleri.
+- `CAI_genel` / `CAI_ribo`: Tüm genler ve ribozomal genler için ortalama CAI değerleri.
+
+#### `bes_organizma_cai_istatistik.csv`
+- `Organizma`, `Gen_sayisi`, `Ribo_sayisi`: Organizma adı, toplam gen sayısı ve ribozomal gen sayısı.
+- `CAI_genel_ort`, `CAI_diger_ort`, `CAI_diger_medyan`: Genel ve ribozomal olmayan genlerin CAI ortalama/medyan değerleri.
+- `CAI_ribo_ort`, `CAI_ribo_medyan`: Ribozomal genlerin CAI ortalama/medyan değerleri.
+- `Fark_ribo_diger`: Ribozomal ve diğer genlerin ortalama CAI farkı (`CAI_ribo_ort - CAI_diger_ort`).
+- `MWU_p`: İki yönlü Mann–Whitney U testi p-değeri.
