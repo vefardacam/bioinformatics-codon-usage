@@ -1,0 +1,40 @@
+grup05_kodon_yanliligi/
+├── .gitignore
+├── README.md
+├── YZ_GUNLUGU.md
+├── data/
+│   ├── VERI_SOZLUGU.md
+│   ├── processed/
+│   │   ├── all_organisms_gene_metrics.csv.gz
+│   │   ├── plasmodium_codon_counts_long.csv.gz
+│   │   └── plasmodium_temiz_cds.fna.gz
+│   └── raw/ (download_manifest.json + 5 organizma ham RefSeq/MANE dosyaları)
+├── notebooks/
+│   └── nur_simsek_plasmodium_ve_amino_asit_analizi.ipynb
+├── presentation/
+│   └── nur_simsek_plasmodium_ve_amino_asit_sunum.pptx
+├── report/
+│   ├── nur_simsek_plasmodium_ve_amino_asit_rapor.html
+│   └── nur_simsek_plasmodium_ve_amino_asit_rapor.pdf
+├── results/
+│   ├── nur_simsek_kalite_kontrol_raporu.md
+│   ├── figures/
+│   │   ├── fig01_gc3_dagilimi.png .. fig06_plasmodium_uc_gc_profili.png
+│   │   ├── nur_simsek_fig01_bes_organizma_amino_asit_bilesimi.png
+│   │   ├── nur_simsek_fig02_garp_ala_gly_pro_arg_karsilastirma.png
+│   │   ├── nur_simsek_fig03_gc_ile_ala_gly_pro_arg_iliskisi.png
+│   │   └── nur_simsek_fig04_korelasyon_analizi.png
+│   └── tables/
+│       ├── 01_filtre_akis_tablosu.csv
+│       ├── 02_organizma_kodon_rscu.csv
+│       ├── 03_organizma_ozet_istatistikler.csv
+│       ├── 04_amino_asit_bilesimi_ve_gc_korelasyon.csv
+│       ├── 05_key_findings_summary.json
+│       └── gen_bazli_64_kodon_sayimi.csv
+├── scripts/
+│   ├── 01_download_data.py .. 06_generate_pptx.py
+│   ├── 07_verify_nur_simsek_outputs.py
+│   ├── 08_nur_simsek_amino_asit_grafikleri.py
+│   ├── plasmodium_kalite_kontrol.py
+│   └── run_all_nur_simsek.py
+└── toplantilar/ (2026-11-20.md .. 2026-12-18.md)
