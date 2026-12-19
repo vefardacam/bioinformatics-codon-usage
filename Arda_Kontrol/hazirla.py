@@ -12,7 +12,7 @@ def oku(p):
         return list(csv.DictReader(f))
 def yaz(p, rows):
     with p.open("w", encoding="utf-8-sig", newline="") as f:
-        w=csv.writer(f)
+        w=csv.writer(f, lineterminator="\n")
         w.writerows(rows)
 def kontrol(ok, mesaj):
     if not ok:
@@ -22,7 +22,7 @@ def hazirla(d):
     for name in ("ecoli_CDS.fna","genomic.gff"):
         kontrol((root/name).is_file(), f"{root/name} yok. Arda_Kontrol klasörünü depo köküne koyun.")
     for name in ("ortak_qc.py","ecoli_filtre_akisi.py","ecoli_kodon_sayimi.py"):
-        shutil.copyfile(here/name,d/name)
+        shutil.copyfile((root if name == "ortak_qc.py" else here) / name, d/name)
         args=["--cds",str(root/"ecoli_CDS.fna"),"--gff",str(root/"genomic.gff")] if name=="ortak_qc.py" else []
         subprocess.run([sys.executable,str(d/name),*args],check=True)
     qc=oku(d/"ecoli_qc_sonuclari.csv")
@@ -33,14 +33,14 @@ def hazirla(d):
     if ref.exists():
         def status(rows):
             return Counter((r["gen_id"],r["durum"],r["nedenler"]) for r in rows)
-        print("Kökteki raporla kayıt bazında aynı mı?", status(qc)==status(oku(ref)))
+        kontrol(status(qc)==status(oku(ref)), "QC raporu referanstan farklı, çıktılar değiştirilmedi")
     all64={"".join(x) for x in product("ACGT",repeat=3)}
     seen=set()
     count=0
     fields=["gen_id","organizma","kodon","sayi"]
     with (d/"ecoli_kodon_sayimlari.csv").open(encoding="utf-8-sig",newline="") as f, (d/"ecoli_kodon_ortak.csv").open("w",encoding="utf-8-sig",newline="") as g:
         reader=csv.DictReader(f)
-        w=csv.writer(g)
+        w=csv.writer(g, lineterminator="\n")
         w.writerow(fields)
         for record in SeqIO.parse(d/"ecoli_CDS_temiz.fna","fasta"):
             kontrol(record.id in clean and record.id not in seen,"Kimlik hatası: "+record.id)
@@ -66,9 +66,11 @@ def hazirla(d):
     p=root/"yeast_qc_report.csv"
     if p.exists():
         y=oku(p)
-        ekle("S. cerevisiae",len(y),sum(r["durum"]=="GECTI" for r in y),p.name,"QC raporuna girenler. Grup özetiyle farkı teyit edin")
+        ekle("S. cerevisiae",len(y),sum(r["durum"]=="GECTI" for r in y),p.name,"Mitokondri ayrıldıktan sonra. Grup özetiyle farkı teyit edin")
     else: ekle("S. cerevisiae","","","","QC raporu bekleniyor")
-    ekle("H. sapiens","","","","Güncel çalışma bekleniyor")
+    # Yalnızca bildirilen değerler. Kaynak sürümü değişmeden izlenebilir.
+    ekle("H. sapiens",19293,19231,"README.md (4116b56b)",
+         "MANE seçimi sonrası bildirildi. Üye C dosyalarıyla doğrulama bekleniyor")
     p=root/"streptomyces_filtre_akisi.csv"
     if p.exists():
         t=oku(p)
@@ -79,7 +81,11 @@ def hazirla(d):
     if row: ekle("P. falciparum",int(row["ham_kayit"]),int(row["temiz_kayit"]),p.name,"Grup özetinden aktarıldı, teyit bekleniyor")
     else: ekle("P. falciparum","","","","Özet bekleniyor")
     yaz(d/"ortak_filtre_taslak.csv",rows)
-    for name in ("ecoli_kodon_ortak.csv","ortak_filtre_taslak.csv","ecoli_filtre_akisi.csv"):
+    from tablo_kontrol import denetle
+    denetle(d/"ecoli_kodon_ortak.csv", len(clean))
+    from gc_ortak import hesapla
+    hesapla(d/"ecoli_CDS_temiz.fna", d)
+    for name in ("ecoli_gc_ortak.csv","ecoli_gc_ozet.csv","ecoli_kodon_ortak.csv","ortak_filtre_taslak.csv","ecoli_filtre_akisi.csv"):
         shutil.copyfile(d/name,here/name)
     print("Tamamlandı. Çıktılar:",here)
 with tempfile.TemporaryDirectory() as temp:

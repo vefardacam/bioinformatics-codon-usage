@@ -1,4 +1,4 @@
-# Üye A • 18 Aralık taslağı
+# Üye A • 19 Aralık kontrolü
 
 **Görev sorumlusu — Arda (Üye A)**
 
@@ -6,23 +6,47 @@ Arda, *E. coli* verilerinin kalite kontrolünden, kodon sayımından ve ortak ka
 
 ## Çalıştırma
 
-Arda_Kontrol klasörünü ecoli_CDS.fna ve genomic.gff dosyalarının bulunduğu depo köküne koyun. VS Code'da depo kökünü açın. Python 3 ve Biopython gerekir. Terminalde iki komutu ayrı ayrı çalıştırın.
+Depo kökünde Python 3 ile aşağıdaki komutları sırayla çalıştırın. İlk iki betik için Biopython yeterli. Grafik için Matplotlib gerekir.
 
 ```powershell
-python -m pip install biopython
-python .\Arda_Kontrol\hazirla.py
+python -m pip install biopython matplotlib
+python Arda_Kontrol/hazirla.py
+python Arda_Kontrol/dogrula.py
+python Arda_Kontrol/gc3_grafik.py
 ```
 
-hazirla.py diğer üç Python dosyasını geçici klasörde çalıştırır. Yalnız bu klasördeki üç CSV yenilenir. Ana depodaki dosyalar değişmez. Buradaki ortak_qc.py, E. coli K-12 MG1655 için denenmiş bir öneridir. Diğer türler için onaylanmış ortak sürüm olarak kullanmayın. Bu sürüm ACGT dışı bazları ve altı bazdan kısa dizileri de işaretler. Filtre akışında birden fazla gerekçesi olan her kayıt ilk uygun aşamada bir kere sayılır.
+`hazirla.py` geçici klasörde E. coli sonuçlarını üretir. Kök raporu varsa her kaydın kimliğini, durumunu ve uyarılarını karşılaştırır. Fark bulursa çıktıları kopyalamadan durur. Yalnızca bu dizinde beş CSV yenilenir. Grafik ayrı komutla üretilir. Kök dizindeki eski GC tablosu ve grafiği son stopu içerdiği için karşılaştırmada kullanılmamalıdır.
 
-## Çıktılar
+## E. coli sonuçları
 
-- ecoli_filtre_akisi.csv aşamalara göre elenen ve kalan kayıtları verir.
-- ecoli_kodon_ortak.csv gen_id, organizma, kodon, sayi sütunlarını içerir. Son stop dahildir. Kaynak tabloda locus_tag korunur. Gen kimliği olarak depodaki kayit.id kullanılır.
-- ortak_filtre_taslak.csv diğer türler için yalnız mevcut özetleri aktarır. İnsan verisi gelince kaynağı ve filtre aşamalarını kontrol edip betikteki bekleme satırını güncelleyin. Elle düzenlenen çıktı yeniden çalıştırmada yenilenir. Maya QC raporunda 6008 giriş ve 6002 geçen var. Grup özetindeki 6027 ve 6004 ile farkı çözmeden kesin sonuç yazmayın.
+| Dosya | Kontrol |
+|---|---|
+| [Filtre akışı](ecoli_filtre_akisi.csv) | 4.318 girdiden ilk eleme nedenine göre 18 psödogen, 6 başlangıç ve 3 iç stop kaydı ayrıldı. 4.291 CDS kaldı. |
+| [Kodon sayımı](ecoli_kodon_ortak.csv) | 4.291 × 64 = 274.624 satır. Sıfırlar ve son stop dahil 1.330.151 kodon. Gen kimliği FASTA kayıt kimliğidir. |
+| [Ortak filtre taslağı](ortak_filtre_taslak.csv) | Kaynak ve doğrulama durumu her satırda ayrı yazılıdır. İnsan sayıları 4116b56b sürümündeki beyana dayanır. Yeni veri geldiğinde önce hazirla.py içindeki ilgili kaynak güncellenmelidir. |
+| [GC tablosu](ecoli_gc_ortak.csv) ve [özet](ecoli_gc_ozet.csv) | Son stop hariç, her gen eşit ağırlıklı. Ortalama CDS GC %51,02, GC1 %58,18, GC2 %40,21 ve GC3 %54,67. |
+| [GC3 dağılımı](ecoli_gc3_ortak.png) | Ortanca %55,93. Dağılım tek başına kodon tercihinin nedenini göstermez. |
 
-## Rapor taslağı
+## Ortak QC ve tablo kuralları
 
-E. coli K-12 MG1655 (GCF_000005845.2) için incelenen 4.318 CDS kaydının 18'i psödogen, 6'sı başlangıç kodonu ve 3'ü iç stop kodonu nedeniyle elendi. Kalan 4.291 kaydın her biri için 64 kodon sayıldı. Sıfır sayımların da korunduğu uzun biçimli tablo 274.624 veri satırı içerdi.
+Kökteki `ortak_qc.py` tek uygulamadır. Bu dizindeki aynı adlı dosya eski komutu kökteki betiğe yönlendirir. Girdiler FASTA ve GFF biçiminde, düz metin veya gzip olabilir. Çıktılar düz metindir. İki profil de psödogen etiketlerini, belirsiz bazları, uzunluğu (en az altı baz ve üçün katı), başlangıcı, son stopu ve iç stopu kontrol eder. Bir kayıt birden fazla uyarı alabilir.
 
-Kaynak depo vefardacam/bioinformatics-codon-usage. İncelenen sürüm 1c4ed63. Gerçek indirme tarihini ve veri kaynağını proje kaydından ekleyin. YZ_GUNLUGU.md dosyasına kod desteğini ve kendi doğrulamanızı yazın. Grup kabul ederse ortak betiğin tek sürümünü ana klasörde birleştirin.
+- `--profil ecoli` varsayılandır. ATG, GTG ve TTG kabul edilir.
+- `--profil maya` ATG kabul eder ve NC_001224.1 mitokondri kayıtlarını QC öncesinde ayırır. Dört dosya yolunu da açıkça belirtin. `dogrula.py` depodaki sıkıştırılmış maya girdileriyle bunu geçici klasörde yapar.
+- Diğer türler için profiller doğrulanmadı. MANE seçimi ayrıca yapılır.
+
+Yeni sayım tablosunu değiştirmeden kontrol etmek için aşağıdaki komutta yolu ve beklenen gen sayısını değiştirin. CSV ve CSV.GZ desteklenir.
+
+```powershell
+python Arda_Kontrol/tablo_kontrol.py Arda_Kontrol/ecoli_kodon_ortak.csv --gen 4291
+```
+
+Sütun sırası `gen_id,organizma,kodon,sayi` olmalıdır. Her organizma ve gen çifti için 64 farklı kodon ve negatif olmayan tam sayılar beklenir. Fazladan sütun içeren kaynakları koruyun ve ayrı bir ortak çıktı üretin. Şema denetimi tek başına sayımların dizilere uyduğunu kanıtlamaz.
+
+## Maya kodu incelemesi · otomatik kontrol
+
+`ortak_qc_yeast.py` mitokondri kayıtlarını rapordan önce ayırıyor. 6.027 − 19 = 6.008. Altı kayıtta hem psödogen hem iç stop uyarısı bulunuyor. Her kayıt bir kez sayılınca 6.002 kalır. Ortak profilin tüm durum ve uyarıları bireysel raporla, geçen kimlikler de maya sayım tablosuyla eşleşti.
+
+Standart kodla yalnızca sayı farkını araştırdığımızda 19 mitokondri kaydında 1 başlangıç ve 16 iç stop uyarısı görüldü. Kalan 2 kayıt eski özetteki 6.004 sayısıyla farkı açıklayabilir. Bu gözlem eski betiğin yöntemini kanıtlamaz. Mitokondri kayıtlarını çekirdek analizine eklemedik.
+
+**Üye A için kalan doğrulama** — Maya sorumlusuyla kapsamı ve 6.004 sayısının kaynağını kontrol edin. Kendi incelemenizi tarih ve bulguyla kaydedin. Bu otomatik kontrol bireysel akran incelemesinin yerine geçmez.

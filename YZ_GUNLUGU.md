@@ -23,3 +23,10 @@ Araçlar ChatGPT ve Codex. Aşağıdaki istemler konuşmalardan özetlenmiştir.
 - **Sonuç** — [Veri sözlüğüne](VERI_SOZLUGU.md) kaynak dosyalar, sütun adları, birimler ve sayım kuralları eklendi. Bu günlük yapay zekâ tarafından konuşma ve depo kayıtlarından derlendi.
 - **Doğrulama** — [23955f1](https://github.com/vefardacam/bioinformatics-codon-usage/tree/23955f1) sürümündeki CSV başlıkları ile filtre aşamaları karşılaştırıldı. Kontrol çalıştırmasındaki dört sütunlu tablonun toplamı 1.330.151 kodon ve 4.291 son stop olarak hesaplandı.
 - **Açık noktalar** — İlk veri indirme tarihi, diğer oturumlar ve üyenin kendi inceleme notları kaynak kayıtlarından tamamlanmalıdır.
+
+
+### 19 Aralık 2026 — Üye A için otomatik kontrol
+
+- **Amaç ve istem** — Diğer üyelerin yeni yüklemelerini beklemeden ortak QC, tablo denetimi ve GC karşılaştırma dosyalarını hazırla.
+- **Araç ve sonuç** — ChatGPT/Codex iki QC profili, uzun tablo denetimi, E. coli GC tablosu, özet ve grafik hazırladı. İnsan sayıları yalnızca bildirilmiş sonuç olarak işlendi.
+- **Doğrulama** — E. coli sayımları FASTA ile karşılaştırıldı. 274.624 satır doğrulandı. Eksik kodon, yinelenen kodon, negatif sayı ve eksik başlık denemeleri reddedildi. Son stop hariç GC değerleri 4.291 kayıt için yeniden hesaplandı. Maya QC raporunda 6.008 durum ve uyarı eşleşti. Üye A’nın kişisel incelemesi ve diğer türlerin doğrulaması bekleniyor.

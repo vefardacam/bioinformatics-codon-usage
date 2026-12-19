@@ -51,7 +51,7 @@ with open(cikti, "w", newline="",
           encoding="utf-8-sig") as f:
     yazici = csv.DictWriter(
         f,
-        fieldnames=["asama", "cikarilan", "kalan"]
+        fieldnames=["asama", "cikarilan", "kalan"], lineterminator="\n"
     )
     yazici.writeheader()
     yazici.writerows(tablo)
