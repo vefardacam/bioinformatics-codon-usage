@@ -1,0 +1,39 @@
+{
+  "hazirlayan": "Nur Şimşek",
+  "sorumlu_kod": "nur_simsek",
+  "grup": "Grup 5",
+  "organizma": "Plasmodium falciparum 3D7",
+  "assembly": "GCF_000002765.6",
+  "indirme_tarihi": "2026-12-08",
+  "python_version": "3.12.10",
+  "filtre_akis_ozeti": {
+    "ham_kayit": 5356,
+    "elendi_psodogen": 0,
+    "elendi_belirsiz_baz": 0,
+    "elendi_uzunluk_3": 0,
+    "elendi_baslangic": 0,
+    "elendi_stop": 0,
+    "elendi_ic_stop": 4,
+    "toplam_elenen": 4,
+    "temiz_kayit": 5352,
+    "korunma_orani_pct": 99.93
+  },
+  "gc_ozeti": {
+    "genom_gc_pct": 19.34,
+    "cds_gc_pct": 25.04,
+    "gc1_pct": 32.96,
+    "gc2_pct": 24.04,
+    "gc3_pct": 18.11
+  },
+  "amino_asit_ozeti": {
+    "garp_pct": 10.98,
+    "fymink_pct": 45.42,
+    "asn_pct_gen_ort": 12.1,
+    "asn_pct_proteom": 14.43,
+    "poli_asn5_gen_sayisi": 1694,
+    "poli_asn5_pct": 31.65,
+    "maks_ardisik_asn": 83
+  },
+  "verification_two_gene_rscu": {
+    "status": "PASSED",
+    "ATG_RSCU": 1.0,
