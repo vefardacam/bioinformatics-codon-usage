@@ -23,7 +23,7 @@ Wright eğrisi (`ENC = 2 + S + 29 / (S² + (1 − S)²)`), bir gende kodon kulla
 * ***P. falciparum*:** Genler eğrinin sol alt (aşırı AT-zengin) kolu boyunca ve eğriye oldukça yakın dizilmiştir (`ENC_ort = 38,12`; `ENC_ribo = 36,43`); belirgin bir aşağı sapma görülmemesi mutasyon baskısının baskınlığını düşündürmektedir.
 * ***H. sapiens*:** Genler çok geniş bir GC3s aralığında Wright eğrisini izleyen bir yay oluşturur; ribozomal genler de eğrinin altına inmek yerine genel dağılımla birlikte eğriye yakın kalır (`ENC_ribo = 50,00`).
 
-![Beş Organizmada ENC–GC3s Karşılaştırması](bes_organizma_enc_gc3s_karsilastirma.png)
+![Beş Organizmada ENC–GC3s Karşılaştırması](results/figures/bes_organizma_enc_gc3s_karsilastirma.png)
 
 ---
 
@@ -45,7 +45,7 @@ Ribozomal protein genleri hücrede sürekli ve çok yüksek düzeyde ifade edild
 * **Yüksek GC arka planında anlamlı ayrışma (*S. coelicolor*):** Genomun %92,29 GC3s ile neredeyse doygunluğa ulaşmasına rağmen *S. coelicolor* ribozomal genleri diğer genlerden istatistiksel olarak anlamlı derecede daha yüksek `CAI` değerine sahiptir (0,7539 vs. 0,6267; fark **+0,1272**, `p = 3,98 × 10⁻¹⁸`). Bu sonuç, aşırı GC baskısı altında bile özellikle tercih edilen G/C sonlu kodonlar üzerinde translasyonel seçilimin etkili olabileceğini göstermektedir.
 * **Ayrışmanın zayıf veya yok olması (*H. sapiens* ve *P. falciparum*):** *H. sapiens*'te ribozomal ve diğer genlerin `CAI` dağılımları neredeyse tamamen çakışır (0,7769 vs. 0,7692; `p = 0,0882`, istatistiksel olarak anlamsız). Memelilerde düşük etkin popülasyon büyüklüğü nedeniyle tekil eş anlamlı kodonlar üzerindeki zayıf seçilim genetik sürüklenmeyi yenemez. *P. falciparum*'da ise aşırı AT mutasyon baskısı tüm genomu aynı AT-sonlu kodonlara zorladığından ribozomal genler farklılaşamaz (0,7106 vs. 0,7185; fark −0,0079, `p = 0,0457`).
 
-![Beş Organizmada CAI Dağılımları](bes_organizma_cai_dagilimi.png)
+![Beş Organizmada CAI Dağılımları](results/figures/bes_organizma_cai_dagilimi.png)
 
 ---
 
