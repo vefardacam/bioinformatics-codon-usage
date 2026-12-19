@@ -1,5 +1,11 @@
 # Üye A • 18 Aralık taslağı
 
+**Görev sorumlusu — Arda (Üye A)**
+
+Arda, *E. coli* verilerinin kalite kontrolünden, kodon sayımından ve ortak kalite kontrol betiğinden sorumludur. [#2 kapsamındaki dosyaların](https://github.com/vefardacam/bioinformatics-codon-usage/pull/2) hazırlanması, denenmesi ve GitHub’a aktarılması sırasında grup dışından teknik destek alındı. İlk commit’in yazarı bu teknik desteği veren kişidir. Ayrıntılar [yapay zekâ kullanım günlüğünde](../YZ_GUNLUGU.md) yer alır.
+
+## Çalıştırma
+
 Arda_Kontrol klasörünü ecoli_CDS.fna ve genomic.gff dosyalarının bulunduğu depo köküne koyun. VS Code'da depo kökünü açın. Python 3 ve Biopython gerekir. Terminalde iki komutu ayrı ayrı çalıştırın.
 
 ```powershell
