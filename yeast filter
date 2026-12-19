@@ -1,0 +1,4 @@
+adim,aciklama,giren_dizi,elenen_dizi,kalan_dizi,kalan_yuzde
+giris_cds,Toplam degerlendirilen CDS (yeast_qc_report.csv),6008,0,6008,100.0
+filtre_uyari,UYARI - psodogen;ic_stop,6008,6,6002,99.9001
+temiz_cds,QC gecen temiz CDS (yeast_cds_clean.fna & yeast_codon_counts.csv),6002,0,6002,99.9001
