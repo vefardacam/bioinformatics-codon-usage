@@ -6,7 +6,12 @@ from collections import Counter
 import csv
 import re
 
-klasor = Path(__file__).resolve().parent
+import argparse
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--calisma", type=Path,
+                    default=Path(__file__).resolve().parents[1] / "results" / "tables")
+klasor = parser.parse_args().calisma
 
 girdi = klasor / "ecoli_CDS_temiz.fna"
 cikti = klasor / "ecoli_kodon_sayimlari.csv"

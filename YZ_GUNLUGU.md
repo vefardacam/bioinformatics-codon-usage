@@ -13,7 +13,7 @@ Araçlar ChatGPT ve Codex. Aşağıdaki istemler konuşmalardan özetlenmiştir.
 ### 18 Aralık 2026 — E. coli sonuçlarının kontrolü ve ortak tablo
 
 - **Amaç ve istem** — İnsan verisini beklemeden E. coli kalite kontrolünü gözden geçir, ortak dört sütunlu tabloyu ve filtre taslağını hazırla.
-- **Sonuç** — [Arda_Kontrol](Arda_Kontrol) içindeki deneme sürümüne belirsiz baz ve altı bazdan kısa dizi kontrolleri eklendi. Kaynak sayım tablosu korundu. Dört sütunlu çıktı ve geçici grup özeti oluşturuldu. [Değişiklik kaydı #2](https://github.com/vefardacam/bioinformatics-codon-usage/pull/2).
+- **Sonuç** — [Arda_Kontrol](https://github.com/vefardacam/bioinformatics-codon-usage/tree/ae39b0daac2e997262410ab7d574cb6a26b6f53e/Arda_Kontrol) içindeki deneme sürümüne belirsiz baz ve altı bazdan kısa dizi kontrolleri eklendi. Kaynak sayım tablosu korundu. Dört sütunlu çıktı ve geçici grup özeti oluşturuldu. [Değişiklik kaydı #2](https://github.com/vefardacam/bioinformatics-codon-usage/pull/2).
 - **Doğrulama** — VS Code çalıştırmasında önceki raporla kayıt kimliği, durum ve gerekçeler eşleşti. Temiz FASTA üzerinden 4.291 kayıt için 64'er kodon satırı kontrol edildi. Terminal 274.624 satırı doğruladı. Üç aşamadaki eleme toplamı 18 + 6 + 3 = 27.
 - **Sınır** — Bu deneme E. coli verisiyle yapıldı. Diğer türlerin sonuçları aynı betikle yeniden doğrulanmadı. İnsan satırı boş bırakıldı. Maya QC raporundaki 6.002 geçen kayıt ile grup özetindeki 6.004 arasındaki fark açık kaldı.
 
@@ -30,3 +30,9 @@ Araçlar ChatGPT ve Codex. Aşağıdaki istemler konuşmalardan özetlenmiştir.
 - **Amaç ve istem** — Diğer üyelerin yeni yüklemelerini beklemeden ortak QC, tablo denetimi ve GC karşılaştırma dosyalarını hazırla.
 - **Araç ve sonuç** — ChatGPT/Codex iki QC profili, uzun tablo denetimi, E. coli GC tablosu, özet ve grafik hazırladı. İnsan sayıları yalnızca bildirilmiş sonuç olarak işlendi.
 - **Doğrulama** — E. coli sayımları FASTA ile karşılaştırıldı. 274.624 satır doğrulandı. Eksik kodon, yinelenen kodon, negatif sayı ve eksik başlık denemeleri reddedildi. Son stop hariç GC değerleri 4.291 kayıt için yeniden hesaplandı. Maya QC raporunda 6.008 durum ve uyarı eşleşti. Üye A’nın kişisel incelemesi ve diğer türlerin doğrulaması bekleniyor.
+
+### Üye A dosyalarının taşınması
+
+- **Amaç** — Kodları, sonuçları ve çalıştırma notlarını ayırmak.
+- **İşlem** — ChatGPT/Codex betiklerin yollarını, [çalıştırma notlarını](docs/Arda.md) ve belge bağlantılarını güncelledi. Ortak QC betiği kökte kaldı.
+- **Denetim** — Boş bir sonuç diziniyle yapılan denemede beş CSV ve GC3 grafiği yeniden üretildi. Altı dosya da önceki sürümle bayt düzeyinde eşleşti.

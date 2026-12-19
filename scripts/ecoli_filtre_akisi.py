@@ -2,7 +2,12 @@
 import csv
 from pathlib import Path
 
-klasor = Path(__file__).resolve().parent
+import argparse
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--calisma", type=Path,
+                    default=Path(__file__).resolve().parents[1] / "results" / "tables")
+klasor = parser.parse_args().calisma
 
 girdi = klasor / "ecoli_qc_sonuclari.csv"
 cikti = klasor / "ecoli_filtre_akisi.csv"
