@@ -1,4 +1,4 @@
-# Üye A • 19 Aralık kontrolü
+# Üye A · 21 Aralık 2026 ortak kalite kontrolü
 
 **Görev sorumlusu — Arda (Üye A)**
 
@@ -23,17 +23,36 @@ python scripts/gc3_grafik.py
 |---|---|
 | [Filtre akışı](../results/tables/ecoli_filtre_akisi.csv) | 4.318 girdiden ilk eleme nedenine göre 18 psödogen, 6 başlangıç ve 3 iç stop kaydı ayrıldı. 4.291 CDS kaldı. |
 | [Kodon sayımı](../results/tables/ecoli_kodon_ortak.csv) | 4.291 × 64 = 274.624 satır. Sıfırlar ve son stop dahil 1.330.151 kodon. Gen kimliği FASTA kayıt kimliğidir. |
-| [Ortak filtre taslağı](../results/tables/ortak_filtre_taslak.csv) | Kaynak ve doğrulama durumu her satırda ayrı yazılıdır. İnsan sayıları 4116b56b sürümündeki beyana dayanır. Yeni veri geldiğinde önce hazirla.py içindeki ilgili kaynak güncellenmelidir. |
+| [Ortak filtre akışı](../results/tables/ortak_filtre_akisi.csv) | [Betik](../scripts/ortak_akis.py) ilk eleme nedenlerini ve ön ayrımı ayrı tutar. Sayılar uyuşmazsa işlem durur. |
 | [GC tablosu](../results/tables/ecoli_gc_ortak.csv) ve [özet](../results/tables/ecoli_gc_ozet.csv) | Son stop hariç, her gen eşit ağırlıklı. Ortalama CDS GC %51,02, GC1 %58,18, GC2 %40,21 ve GC3 %54,67. |
 | [GC3 dağılımı](../results/figures/ecoli_gc3_ortak.png) | Ortanca %55,93. Dağılım tek başına kodon tercihinin nedenini göstermez. |
 
 ## Ortak QC ve tablo kuralları
 
-Kökteki `ortak_qc.py` tek uygulamadır. Ana işlem bu betiği geçici dosya yollarıyla çağırır. Yardımcı betikleri ayrı denemek isteyenler için `scripts/ortak_qc.py` varsayılan E. coli girdilerini kökten okur ve ara dosyaları `results/tables/` içine yazar. Girdiler FASTA ve GFF biçiminde, düz metin veya gzip olabilir. Çıktılar düz metindir. İki profil de psödogen etiketlerini, belirsiz bazları, uzunluğu (en az altı baz ve üçün katı), başlangıcı, son stopu ve iç stopu kontrol eder. Bir kayıt birden fazla uyarı alabilir.
+Kökteki `ortak_qc.py` tek uygulamadır. Ana işlem bu betiği geçici dosya yollarıyla çağırır. Yardımcı betikleri ayrı denemek isteyenler için `scripts/ortak_qc.py` varsayılan E. coli girdilerini kökten okur ve ara dosyaları `results/tables/` içine yazar. Girdiler FASTA ve GFF biçiminde, düz metin veya gzip olabilir. Çıktılar düz metindir. Beş profil de psödogen etiketlerini, belirsiz bazları, uzunluğu (en az altı baz ve üçün katı), başlangıcı, son stopu ve iç stopu kontrol eder. Bir kayıt birden fazla uyarı alabilir.
 
 - `--profil ecoli` varsayılandır. ATG, GTG ve TTG kabul edilir.
 - `--profil maya` ATG kabul eder ve NC_001224.1 mitokondri kayıtlarını QC öncesinde ayırır. Dört dosya yolunu da açıkça belirtin. `dogrula.py` depodaki sıkıştırılmış maya girdileriyle bunu geçici klasörde yapar.
-- Diğer türler için profiller doğrulanmadı. MANE seçimi ayrıca yapılır.
+- `--profil insan` MANE Select seçimi yapılmış CDS bekler. ATG kabul edilir. Seçimi Üye C yapar.
+- `--profil streptomyces` ve `--profil plasmodium` üye raporlarındaki ATG, GTG ve TTG kuralını kullanır. Plasmodium için bu, Üye E'nin bildirdiği proje kuralıdır.
+- Son üç profilde `--cds`, `--rapor` ve `--temiz-fasta` gerekir. GFF verilmezse psödogen kontrolü başlık etiketleriyle sınırlıdır. Temiz dosyalarda bu etiketler kaybolmuş olabilir.
+
+### 21 Aralık kontrolünün kapsamı
+
+`python scripts/hazirla.py` E. coli ve maya için ham CDS ve GFF dosyalarını kullanır. İnsan, Streptomyces ve Plasmodium için yalnızca depodaki temiz FASTA dosyalarını yeniden denetler. Bu üç türde elenen kayıtları üye raporlarından okur. Temiz dosyalarla ham eleme nedenleri bağımsız biçimde doğrulanamaz. Her üye kendi çalıştırmasını ayrıca kaydetmelidir.
+
+Aşağıdaki örnek insanın temiz dosyasını ayrı bir klasörde tekrar kontrol eder. Her üye kendi profili ve girdi yollarını kullanmalıdır.
+
+```powershell
+python ortak_qc.py --profil insan --cds scripts/Uye_C/veri/human_mane_clean_cds.fa.gz --rapor yerel/insan_qc.csv --temiz-fasta yerel/insan_kontrol.fa
+python scripts/test_ortak_qc.py
+```
+
+Test betiğindeki yapay örnekler yalnızca yazılım kontrollerinde kullanılır. Sonuç tablolarına girmez. Test ortamı Python 3.12.16 ve Biopython 1.89.
+
+### E. coli veri kaydı
+
+`ncbi_dataset.zip` içindeki GFF ile kökteki `genomic.gff` birebir aynı. ZIP girdilerinin zaman damgası 14.11.2026. Bu arşivde `ecoli_CDS.fna` bulunmuyor. CDS indirme tarihi için ilk indirme kaydı gerekiyor.
 
 Yeni sayım tablosunu değiştirmeden kontrol etmek için aşağıdaki komutta yolu ve beklenen gen sayısını değiştirin. CSV ve CSV.GZ desteklenir.
 

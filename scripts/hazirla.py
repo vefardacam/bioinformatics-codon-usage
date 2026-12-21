@@ -11,10 +11,6 @@ tables = root / "results" / "tables"
 def oku(p):
     with p.open(encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
-def yaz(p, rows):
-    with p.open("w", encoding="utf-8-sig", newline="") as f:
-        w=csv.writer(f, lineterminator="\n")
-        w.writerows(rows)
 def kontrol(ok, mesaj):
     if not ok:
         raise ValueError(mesaj)
@@ -61,34 +57,14 @@ def hazirla(d):
             kontrol(found==all64,"Tekrar veya eksik kodon")
         kontrol(next(reader,None) is None and seen==clean and len(clean)>0,"Tablo ile FASTA uyuşmuyor")
     print("Doğrulanan satır:",count)
-    rows=[["organizma","girdi","elenen","kalan","kaynak","durum"]]
-    def ekle(ad,n,k,src,note):
-        rows.append([ad,n,n-k if n!="" else "",k,src,note])
-    ekle("E. coli",len(qc),len(clean),"ecoli_filtre_akisi.csv","E. coli tekrar çalıştırıldı")
-    p=root/"yeast_qc_report.csv"
-    if p.exists():
-        y=oku(p)
-        ekle("S. cerevisiae",len(y),sum(r["durum"]=="GECTI" for r in y),p.name,"Mitokondri ayrıldıktan sonra. Grup özetiyle farkı teyit edin")
-    else: ekle("S. cerevisiae","","","","QC raporu bekleniyor")
-    # Yalnızca bildirilen değerler. Kaynak sürümü değişmeden izlenebilir.
-    ekle("H. sapiens",19293,19231,"README.md (4116b56b)",
-         "MANE seçimi sonrası bildirildi. Üye C dosyalarıyla doğrulama bekleniyor")
-    p=root/"streptomyces_filtre_akisi.csv"
-    if p.exists():
-        t=oku(p)
-        ekle("S. coelicolor",int(t[0]["Kalan_Dizi"]),int(t[-1]["Kalan_Dizi"]),p.name,"Üye tablosundan aktarıldı")
-    else: ekle("S. coelicolor","","","","Filtre tablosu bekleniyor")
-    p=next(iter(sorted(root.glob("01_filtre_akis_tablosu.csv*"))),None)
-    row=next((r for r in oku(p) if r.get("organism_key")=="plasmodium"),None) if p else None
-    if row: ekle("P. falciparum",int(row["ham_kayit"]),int(row["temiz_kayit"]),p.name,"Grup özetinden aktarıldı, teyit bekleniyor")
-    else: ekle("P. falciparum","","","","Özet bekleniyor")
-    yaz(d/"ortak_filtre_taslak.csv",rows)
+    from ortak_akis import olustur
+    olustur(d)
     from tablo_kontrol import denetle
     denetle(d/"ecoli_kodon_ortak.csv", len(clean))
     from gc_ortak import hesapla
     hesapla(d/"ecoli_CDS_temiz.fna", d)
     tables.mkdir(parents=True, exist_ok=True)
-    for name in ("ecoli_gc_ortak.csv","ecoli_gc_ozet.csv","ecoli_kodon_ortak.csv","ortak_filtre_taslak.csv","ecoli_filtre_akisi.csv"):
+    for name in ("ecoli_gc_ortak.csv","ecoli_gc_ozet.csv","ecoli_kodon_ortak.csv","ortak_filtre_akisi.csv","ecoli_filtre_akisi.csv"):
         shutil.copyfile(d/name,tables/name)
     print("Tamamlandı. Çıktılar:",tables)
 with tempfile.TemporaryDirectory() as temp:

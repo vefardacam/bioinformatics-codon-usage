@@ -48,3 +48,7 @@ Araçlar ChatGPT ve Codex. Aşağıdaki istemler konuşmalardan özetlenmiştir.
   - Filtreleme kuralları (mitokondriyal CDS ayrımı, alternatif başlangıç kodonları, ribozomal gen seçimi) kontrol edilerek organizma gen sayıları (`5352`, `6002`, `4291`, `19231`, `7959`) tüm tablo ve metinlerde eşitlendi.
   - Toplam `GC` hesabında yöntem birliği sağlamak için son durdurma (stop) kodonu çıkarılacak şekilde (`s[:-3]`) betik güncellendi.
   - Çıktı yolları proje klasör düzenine (`results/tables/` ve `results/figures/`) uyarlandı ve GitHub üzerindeki bozuk görsel yüklemeleri tek tek doğrulanarak yenilendi.
+
+## 21 Aralık 2026 · Üye A görevlerine teknik destek
+
+ChatGPT/Codex ile ortak QC betiğine üç profil eklendi ve beş tür için filtre tablosu oluşturuldu. E. coli ve maya ham girdileriyle çalışıldı. İnsan, Streptomyces ve Plasmodium için üye raporları ve temiz FASTA dosyaları kullanıldı. Çalıştırma adımları ve sınırlılıklar [Üye A notlarında](docs/Arda.md) yer alıyor. Bu otomatik kontrol üyelerin bireysel çalıştırma veya akran inceleme beyanı değildir.

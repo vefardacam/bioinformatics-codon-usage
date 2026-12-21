@@ -51,9 +51,14 @@ Kökteki `ecoli_gc_analizi.py` son stopu dahil eder ve genel konum yüzdelerini 
 
 `results/tables/ecoli_gc_ortak.csv` içindeki `Organizma` tür etiketidir. `Gen_ID` sayım tablosundaki `gen_id` ile eşleşir. `CDS_GC`, `GC1`, `GC2`, `GC3` son stop hariç yüzde değerleridir. `ecoli_gc_ozet.csv` her ölçüm için gen sayısı, eşit ağırlıklı ortalama, ortanca ve örneklem standart sapması (yüzde puanı) verir.
 
-### Ortak filtre taslağı
+### Beş türün ortak filtre akışı
 
-[Ortak taslakta](results/tables/ortak_filtre_taslak.csv) `organizma` tür etiketidir. `girdi`, `elenen` ve `kalan` kayıt sayılarını, `kaynak` sayıları sağlayan dosyayı, `durum` doğrulama notunu gösterir. Boş hücre veri beklendiğini belirtir. Mayada 19 mitokondri kaydı ayrıldıktan sonraki 6.008 kayıt esas alınır. İnsan satırı MANE seçimi sonrası bildirilen 19.293 girdiyi gösterir ve kaynak dosyalarla doğrulanmayı bekler.
+[Ortak filtre tablosunda](results/tables/ortak_filtre_akisi.csv) her satır bir organizmayı gösterir. Sayıların birimi CDS kaydıdır.
+
+- `ham` ilk kayıt sayısıdır. `on_ayrim` mayada mitokondri, insanda MANE eşleştirmesi dışında kalan kayıtları gösterir.
+- `qc_girdi = ham − on_ayrim`. `psodogen`, `belirsiz_baz`, `uzunluk`, `baslangic`, `stop` (son stop yok) ve `ic_stop` ayrı eleme sayılarıdır. Çoklu uyarılar bir defa sayılır.
+- `qc_elenen` altı eleme sütununun toplamıdır. `kalan = qc_girdi − qc_elenen`.
+- `kaynak` sayının hangi dosyadan geldiğini, `kapsam` hangi aşamaların yeniden çalıştırıldığını belirtir. `ortak_filtre_taslak.csv` önceki sürümdür.
 
 ## 2. Grup analizlerinde kullanılan genel alanlar
 

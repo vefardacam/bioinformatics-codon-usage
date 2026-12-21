@@ -1,0 +1,6 @@
+﻿organizma,ham,on_ayrim,qc_girdi,psodogen,belirsiz_baz,uzunluk,baslangic,stop,ic_stop,qc_elenen,kalan,kaynak,kapsam
+E. coli,4318,0,4318,18,0,0,6,0,3,27,4291,ecoli_CDS.fna + genomic.gff,Ham CDS ve GFF ile tekrarlandı
+S. cerevisiae,6027,19,6008,6,0,0,0,0,0,6,6002,yeast_qc_report.csv,Ham CDS ve GFF ile tekrarlandı. Ön ayrım mitokondri
+H. sapiens,382428,363135,19293,0,0,1,37,0,24,62,19231,scripts/Uye_C/sonuclar/insan_filtre_akisi.csv,Eleme sayıları üye kaydından. Sadece temiz CDS tekrar kontrol edildi. Ön ayrım MANE Select eşleşmesi dışında kalanlar
+S. coelicolor,8188,0,8188,192,0,0,37,0,0,229,7959,streptomyces_filtre_akisi.csv,Eleme sayıları üye kaydından. Sadece temiz CDS tekrar kontrol edildi
+P. falciparum,5356,0,5356,0,0,0,0,0,4,4,5352,nur_simsek_kalite_kontrol_raporu 5.md,Eleme sayıları üye kaydından. Sadece temiz CDS tekrar kontrol edildi
