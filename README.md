@@ -24,7 +24,7 @@ Her üye kendi organizmasının protein kodlayan dizilerini (CDS), kalite kontro
 
 | Üye | Organizma | Kaynak ve sürüm | Sorumluluk |
 |---|---|---|---|
-| A | *Escherichia coli* K-12 MG1655 | [NCBI GCF_000005845.2](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000005845.2/) | Ortak QC kuralları ve filtre akışı |
+| A | *Escherichia coli* K-12 MG1655 | [NCBI GCF_000005845.2](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000005845.2/) · CDS indirme tarihi 14 Kasım 2026 | Ortak QC kuralları ve filtre akışı |
 | B | *Saccharomyces cerevisiae* S288C | [NCBI GCF_000146045.2](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000146045.2/) | Göreli eş anlamlı kodon kullanımı (RSCU) ve ısı haritaları |
 | C | *Homo sapiens* | GRCh38 · [Ensembl](https://www.ensembl.org/Homo_sapiens/Info/Index) ve [MANE Select](https://www.ncbi.nlm.nih.gov/refseq/MANE/) v1.5 | Gen başına tek transkript seçimi, genom ve CDS GC, GC1/2/3 |
 | D | *Streptomyces coelicolor* A3(2) | [NCBI GCF_000203835.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000203835.1/) | Etkin kodon sayısı (ENC), Wright eğrisi ve kodon uyum indeksi (CAI) |

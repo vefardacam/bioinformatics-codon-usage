@@ -6,7 +6,7 @@ Bu bölüm 19 Aralık kontrolündeki dosyaları tanımlar. Dosya adları depo k�
 
 ### Kaynaklar ve kalite kontrolü
 
-[NCBI RefSeq GCF_000005845.2](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000005845.2/) derlemesi ASM584v2, kromozom erişimi NC_000913.3. İndirme tarihi henüz doğrulanmadı.
+[NCBI RefSeq GCF_000005845.2](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000005845.2/) derlemesi ASM584v2, kromozom erişimi NC_000913.3. `ecoli_CDS.fna` dosyasının indirme tarihi 14 Kasım 2026 (ekip beyanı).
 
 | Dosya | İçerik |
 |---|---|

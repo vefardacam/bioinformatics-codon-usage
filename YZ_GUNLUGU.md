@@ -22,7 +22,7 @@ Araçlar ChatGPT ve Codex. Aşağıdaki istemler konuşmalardan özetlenmiştir.
 - **Amaç ve istem** — Üye A için veri sözlüğünü ve yapay zekâ kullanım günlüğünü hazırla.
 - **Sonuç** — [Veri sözlüğüne](VERI_SOZLUGU.md) kaynak dosyalar, sütun adları, birimler ve sayım kuralları eklendi. Bu günlük yapay zekâ tarafından konuşma ve depo kayıtlarından derlendi.
 - **Doğrulama** — [23955f1](https://github.com/vefardacam/bioinformatics-codon-usage/tree/23955f1) sürümündeki CSV başlıkları ile filtre aşamaları karşılaştırıldı. Kontrol çalıştırmasındaki dört sütunlu tablonun toplamı 1.330.151 kodon ve 4.291 son stop olarak hesaplandı.
-- **Açık noktalar** — İlk veri indirme tarihi, diğer oturumlar ve üyenin kendi inceleme notları kaynak kayıtlarından tamamlanmalıdır.
+- **Açık noktalar** — Diğer oturumlar ve üyenin kendi inceleme notları kaynak kayıtlarından tamamlanmalıdır.
 
 
 ### 19 Aralık 2026 — Üye A için otomatik kontrol
@@ -52,3 +52,5 @@ Araçlar ChatGPT ve Codex. Aşağıdaki istemler konuşmalardan özetlenmiştir.
 ## 21 Aralık 2026 · Üye A görevlerine teknik destek
 
 ChatGPT/Codex ile ortak QC betiğine üç profil eklendi ve beş tür için filtre tablosu oluşturuldu. E. coli ve maya ham girdileriyle çalışıldı. İnsan, Streptomyces ve Plasmodium için üye raporları ve temiz FASTA dosyaları kullanıldı. Çalıştırma adımları ve sınırlılıklar [Üye A notlarında](docs/Arda.md) yer alıyor. Bu otomatik kontrol üyelerin bireysel çalıştırma veya akran inceleme beyanı değildir.
+
+Ekip, Arda’nın E. coli CDS dosyasını 14 Kasım 2026 tarihinde indirdiğini bildirdi. Tarih README, veri sözlüğü ve Üye A notlarına işlendi.

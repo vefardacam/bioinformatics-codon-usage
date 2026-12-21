@@ -52,7 +52,7 @@ Test betiğindeki yapay örnekler yalnızca yazılım kontrollerinde kullanılı
 
 ### E. coli veri kaydı
 
-`ncbi_dataset.zip` içindeki GFF ile kökteki `genomic.gff` birebir aynı. ZIP girdilerinin zaman damgası 14.11.2026. Bu arşivde `ecoli_CDS.fna` bulunmuyor. CDS indirme tarihi için ilk indirme kaydı gerekiyor.
+`ncbi_dataset.zip` içindeki GFF ile kökteki `genomic.gff` birebir aynı. ZIP girdilerinin zaman damgası 14.11.2026. Bu arşivde `ecoli_CDS.fna` bulunmuyor. Arda, `ecoli_CDS.fna` dosyasını 14 Kasım 2026 tarihinde indirdi. Bu tarih ekip beyanına dayanır.
 
 Yeni sayım tablosunu değiştirmeden kontrol etmek için aşağıdaki komutta yolu ve beklenen gen sayısını değiştirin. CSV ve CSV.GZ desteklenir.
 
