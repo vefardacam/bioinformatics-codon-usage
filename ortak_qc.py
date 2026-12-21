@@ -9,22 +9,37 @@ import re
 
 klasor = Path(__file__).resolve().parent
 
-parser = argparse.ArgumentParser(description="CDS kalite kontrolü")
+parser = argparse.ArgumentParser(allow_abbrev=False, description="CDS kalite kontrolü")
 parser.add_argument("--cds", type=Path, default=klasor / "ecoli_CDS.fna")
-parser.add_argument("--gff", type=Path, default=klasor / "genomic.gff")
+parser.add_argument("--gff", type=Path, help="E. coli ve maya için GFF gereklidir.")
 parser.add_argument("--rapor", type=Path, default=klasor / "ecoli_qc_sonuclari.csv")
 parser.add_argument("--temiz-fasta", type=Path, default=klasor / "ecoli_CDS_temiz.fna")
-parser.add_argument("--profil", choices=["ecoli", "maya"], default="ecoli")
+# Türlere ait izinler, grubun mevcut QC raporlarına göre tanımlandı.
+profiller = {
+    "ecoli": {"ATG", "GTG", "TTG"},
+    "maya": {"ATG"},
+    "insan": {"ATG"},  # MANE Select eşleştirmesi QC'den önce yapılır.
+    "streptomyces": {"ATG", "GTG", "TTG"},
+    "plasmodium": {"ATG", "GTG", "TTG"},
+}
+parser.add_argument("--profil", choices=profiller, default="ecoli")
 args = parser.parse_args()
-if args.profil == "maya" and any(
-    p == klasor / ad for p, ad in [
-        (args.cds, "ecoli_CDS.fna"), (args.gff, "genomic.gff"),
-        (args.rapor, "ecoli_qc_sonuclari.csv"), (args.temiz_fasta, "ecoli_CDS_temiz.fna")
+if args.profil == "ecoli" and args.gff is None:
+    args.gff = klasor / "genomic.gff"
+if args.profil == "maya" and args.gff is None:
+    parser.error("Maya için --gff belirtin.")
+if args.profil != "ecoli" and any(
+    p.resolve() == (klasor / ad).resolve() for p, ad in [
+        (args.cds, "ecoli_CDS.fna"), (args.rapor, "ecoli_qc_sonuclari.csv"),
+        (args.temiz_fasta, "ecoli_CDS_temiz.fna")
     ]
 ):
-    parser.error("Maya için dört dosya yolunu da belirtin.")
-if len({p.resolve() for p in (args.cds, args.gff, args.rapor, args.temiz_fasta)}) != 4:
+    parser.error("Bu profil için --cds, --rapor ve --temiz-fasta belirtin.")
+yollar = [p.resolve() for p in (args.cds, args.gff, args.rapor, args.temiz_fasta) if p]
+if len(set(yollar)) != len(yollar):
     parser.error("Girdi ve çıktı yolları farklı olmalı.")
+if args.gff is None:
+    print("GFF verilmedi. Psödogen kontrolü yalnız FASTA başlıklarına dayanır.")
 
 def ac(path):
     opener = gzip.open if path.suffix == ".gz" else open
@@ -38,37 +53,38 @@ def kayitlar(path):
 fasta = args.cds
 gff = args.gff
 
-baslangiclar = {"ATG"} if args.profil == "maya" else {"ATG", "GTG", "TTG"}
+baslangiclar = profiller[args.profil]
 stoplar = {"TAA", "TAG", "TGA"}
 
 # GFF dosyasındaki psödogen etiketleri
 pseudo_locus = set()
 
-with ac(gff) as f:
-    for satir in f:
-        if satir.startswith("#"):
-            continue
+if gff is not None:
+    with ac(gff) as f:
+        for satir in f:
+            if satir.startswith("#"):
+                continue
 
-        alanlar = satir.rstrip("\n").split("\t")
+            alanlar = satir.rstrip("\n").split("\t")
 
-        if len(alanlar) < 9:
-            continue
+            if len(alanlar) < 9:
+                continue
 
-        ozellikler = {}
+            ozellikler = {}
 
-        for parca in alanlar[8].split(";"):
-            if "=" in parca:
-                anahtar, deger = parca.split("=", 1)
-                ozellikler[anahtar] = unquote(deger)
+            for parca in alanlar[8].split(";"):
+                if "=" in parca:
+                    anahtar, deger = parca.split("=", 1)
+                    ozellikler[anahtar] = unquote(deger)
 
-        if (
-            alanlar[2].lower() == "pseudogene"
-            or ozellikler.get("pseudo", "").lower() == "true"
-            or "pseudogene" in ozellikler
-        ):
-            locus = ozellikler.get("locus_tag")
-            if locus:
-                pseudo_locus.add(locus)
+            if (
+                alanlar[2].lower() == "pseudogene"
+                or ozellikler.get("pseudo", "").lower() == "true"
+                or "pseudogene" in ozellikler
+            ):
+                locus = ozellikler.get("locus_tag")
+                if locus:
+                    pseudo_locus.add(locus)
 
 # Kalite kontrol sonuçları
 sonuclar = []
@@ -96,6 +112,7 @@ for kayit in kayitlar(fasta):
         or "pseudo=true" in baslik
         or "pseudogene=" in baslik
         or "[pseudo]" in baslik
+        or re.search(r"(?:gene_biotype:|transcript_biotype:)\S*pseudogene", baslik)
     ):
         nedenler.append("psodogen")
 
@@ -136,6 +153,8 @@ for kayit in kayitlar(fasta):
 if not sonuclar:
     parser.error("QC için kayıt bulunamadı.")
 print("QC öncesi ayrılan kayıt:", ayrilan)
+for yol in (args.rapor, args.temiz_fasta):
+    yol.parent.mkdir(parents=True, exist_ok=True)
 # Sonuç dosyalarını oluştur
 with open(
         args.rapor,

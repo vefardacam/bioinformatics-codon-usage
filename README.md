@@ -4,9 +4,9 @@
 **Grup 5 · MBG403 Biyoinformatik · 2026–2027 Güz**  
 Sivas Cumhuriyet Üniversitesi · Fen Fakültesi · Moleküler Biyoloji ve Genetik
 
-[Veri sözlüğü](VERI_SOZLUGU.md) · [Yapay zekâ günlüğü](YZ_GUNLUGU.md) · [Filtre akış taslağı](results/tables/ortak_filtre_taslak.csv) · [E. coli çalıştırma notları](docs/Arda.md)
+[Veri sözlüğü](VERI_SOZLUGU.md) · [Yapay zekâ günlüğü](YZ_GUNLUGU.md) · [Ortak filtre akışı](results/tables/ortak_filtre_akisi.csv) · [E. coli çalıştırma notları](docs/Arda.md)
 
-**19 Aralık 2026 · Taslak sonuçlar.** E. coli için 4.318 kayıttan 4.291’i kalite kontrolünü geçti. İnsan için MANE Select seçiminin ardından 19.231 gen bildirildi. Beş türün karşılaştırılması için insan analiz dosyalarının depoda doğrulanması ve aşağıdaki sayım farklarının açıklanması gerekiyor.
+**21 Aralık 2026 · Ortak kalite kontrolü.** Beş türde 42.835 temiz CDS var. E. coli ve mayada ham verilerden QC tekrarlandı. Diğer üç türde üye raporlarındaki eleme sayıları kullanıldı ve temiz diziler ortak betikten geçirildi. [Ayrıntılı yöntem](docs/Arda.md)
 
 ## Taslak rapor
 
@@ -24,7 +24,7 @@ Her üye kendi organizmasının protein kodlayan dizilerini (CDS), kalite kontro
 
 | Üye | Organizma | Kaynak ve sürüm | Sorumluluk |
 |---|---|---|---|
-| A | *Escherichia coli* K-12 MG1655 | [NCBI GCF_000005845.2](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000005845.2/) | Ortak QC kuralları ve filtre akışı |
+| A | *Escherichia coli* K-12 MG1655 | [NCBI GCF_000005845.2](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000005845.2/) · CDS indirme tarihi 14 Kasım 2026 | Ortak QC kuralları ve filtre akışı |
 | B | *Saccharomyces cerevisiae* S288C | [NCBI GCF_000146045.2](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000146045.2/) | Göreli eş anlamlı kodon kullanımı (RSCU) ve ısı haritaları |
 | C | *Homo sapiens* | GRCh38 · [Ensembl](https://www.ensembl.org/Homo_sapiens/Info/Index) ve [MANE Select](https://www.ncbi.nlm.nih.gov/refseq/MANE/) v1.5 | Gen başına tek transkript seçimi, genom ve CDS GC, GC1/2/3 |
 | D | *Streptomyces coelicolor* A3(2) | [NCBI GCF_000203835.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000203835.1/) | Etkin kodon sayısı (ENC), Wright eğrisi ve kodon uyum indeksi (CAI) |
@@ -32,7 +32,7 @@ Her üye kendi organizmasının protein kodlayan dizilerini (CDS), kalite kontro
 
 ## Filtre akışı
 
-Girdi sayısı ilgili kaynak tabloda izlenen ilk aşamaya aittir. Türler arasında başlangıç aşamaları farklı olabileceği için şu an ortak bir toplam verilmiyor.
+Tabloda girdi, ön ayrımdan sonra QC’ye giren kayıt sayısıdır. Ham sayılar, ön ayrım ve eleme nedenleri [ortak filtre akışında](results/tables/ortak_filtre_akisi.csv) bulunur.
 
 | Organizma | Girdi | Elenen | Kalan | Kaynak ve doğrulama durumu |
 |---|---:|---:|---:|---|
@@ -40,13 +40,13 @@ Girdi sayısı ilgili kaynak tabloda izlenen ilk aşamaya aittir. Türler arası
 | Maya | 6.008 | 6 | 6.002 | [QC raporu](yeast_qc_report.csv) esas alındı. 6.027 ham kayıttan 19 mitokondri kaydı ayrıldı. Grup özetindeki 6.004 için [inceleme](docs/Arda.md). |
 | İnsan | 19.293 | 62 | 19.231 | MANE Select eşleşmesinden sonraki kalite kontrolü. [Seçim ve hesaplama ayrıntıları](#insan-gc) |
 | S. coelicolor | 8.188 | 229 | 7.959 | [Üye D filtre tablosundan](streptomyces_filtre_akisi.csv) aktarıldı. |
-| P. falciparum | 5.356 | 4 | 5.352 | [Ortak taslaktaki](results/tables/ortak_filtre_taslak.csv) sayılar grup özetinden aktarıldı. Kaynak çıktılarla teyit bekliyor. |
+| P. falciparum | 5.356 | 4 | 5.352 | [Üye E raporunda](nur_simsek_kalite_kontrol_raporu%205.md) dört iç stop kaydı bildirildi. Temiz CDS sayısı doğrulandı. |
 
 <a id="insan-gc"></a>
 
 ## İnsan verileri ve GC sonuçları
 
-[Üye C’nin ayrıntılı yöntem, dosya ve doğrulama notları](https://github.com/vefardacam/bioinformatics-codon-usage/blob/29c8d0ab974aff8dc32e04846b3e47ee01c9d979/README.md) önceki sürümde korunuyor. Aşağıdaki sayılar bu notlardan aktarıldı. `Uye_C/kontrol.py` ve beklenen klasör yapısı ana dalda henüz bulunmadığı için bu bölümdeki sonuçlar depodan bağımsız olarak yeniden üretilmedi.
+[Üye C dosyaları](scripts/Uye_C/) insan verilerinin seçim ve analiz adımlarını içerir. Temiz CDS sayısı [filtre kaydıyla](scripts/Uye_C/sonuclar/insan_filtre_akisi.csv) eşleşti. Ham Ensembl CDS verisinden MANE seçimi bu kontrolde tekrarlanmadı.
 
 ### Ham veriler
 
@@ -68,7 +68,7 @@ Kalan 19.231 genin her biri için 64 kodon sayıldığında 1.230.784 satır eld
 
 GC3 ortancası %60,92 ve standart sapması 16,60 yüzde puanıdır. Genler arasındaki bu değişkenlik tek başına izokor etkisini kanıtlamaz.
 
-## E. coli sonuçlarını yeniden üretme
+## E. coli sonuçlarını ve ortak filtre tablosunu yeniden üretme
 
 VS Code'da `ecoli_CDS.fna`, `genomic.gff` ve `scripts` klasörünün birlikte göründüğü depo kökünü açın. Python 3, Biopython ve grafik için Matplotlib gerekir. Terminalde komutları sırayla çalıştırın.
 
@@ -85,11 +85,11 @@ python scripts/gc3_grafik.py
 |---|---|
 | [ecoli_filtre_akisi.csv](results/tables/ecoli_filtre_akisi.csv) | 18 psödogen, 6 başlangıç kodonu ve 3 iç stop uyarısı ilk eleme nedenine göre sayıldı. |
 | [ecoli_kodon_ortak.csv](results/tables/ecoli_kodon_ortak.csv) | Her CDS için 64 satır bulunur. Sıfır değerler ve son stop kodonu dahildir. |
-| [ortak_filtre_taslak.csv](results/tables/ortak_filtre_taslak.csv) | Diğer türler için mevcut dosyalardaki sayıları aktarır. İnsan satırı MANE seçimi sonrası bildirilen geçici değerleri gösterir. |
+| [ortak_filtre_akisi.csv](results/tables/ortak_filtre_akisi.csv) | Beş türde ön ayrım, QC nedenleri, kalan CDS sayısı ve doğrulama kapsamı. |
 
 Beklenen kontrol çıktısı `Doğrulanan satır: 274624` şeklindedir. Bu sayı 4.291 × 64 satırı ifade eder. Tablodaki `sayi` sütununun toplamı 1.330.151 kodondur.
 
-**Ortak kontrol** — [Kökteki betik](ortak_qc.py) E. coli ve maya için aynı kontrol kurallarını iki ayrı profille uygular. Eski maya betiği karşılaştırma için korunmuştur. [Doğrulama adımları ve maya incelemesi](docs/Arda.md) iki profilin kapsamını açıklar.
+**Ortak kontrol** · [Tek betik](ortak_qc.py) beş tür profili kullanır. [Çalıştırma ve test adımları](docs/Arda.md) her profilin kapsamını gösterir.
 
 **Karşılaştırmaya hazır E. coli verileri** — [Gen bazlı GC](results/tables/ecoli_gc_ortak.csv) · [Özet](results/tables/ecoli_gc_ozet.csv) · [GC3 grafiği](results/figures/ecoli_gc3_ortak.png). Son stop hariç tutuldu ve her gene eşit ağırlık verildi.
 
@@ -97,16 +97,16 @@ Beklenen kontrol çıktısı `Doğrulanan satır: 274624` şeklindedir. Bu sayı
 
 | Analiz | Depodaki çalışma | Son kontrolde yapılacak iş |
 |---|---|---|
-| Kodon kullanımı | [E. coli RSCU](ecoli_rscu.csv) ve [maya RSCU](yeast_rscu.csv) | Ortak RSCU dosyasında başlık ve bazı kodonlar eksik. Tam tabloyu kaynak çıktıyla karşılaştırıp ribozomal genler ile tüm genlerin farkını doğrulayın. |
-| GC dağılımları | [E. coli gen bazlı GC sonuçları](results/tables/ecoli_gc_ortak.csv) | Son stopun dahil edilmesi ve gen ortalamalarının ağırlıklandırılması için aynı yöntemi kullanın. İnsan için bildirilen sonuçları gen düzeyindeki verilerle doğrulayıp beş türün grafiklerini yenileyin. |
-| ENC ve CAI | [Üye D defteri](UyeD_Streptomyces_Analiz.ipynb) ve [gen düzeyindeki sonuçlar](streptomyces_enc_cai_ozet.csv) | Ribozomal gen sayısı bireysel tabloda 63, [grup özetinde](03_organizma_ozet_istatistikler.csv) 64. Kullanılan gen listesini ve ortalamaları karşılaştırın. |
-| Amino asit bileşimi | [Amino asit tablosu](04_amino_asit_bilesimi_ve_gc_korelasyon.csv) ve [karşılaştırma grafiği](fig06_plasmodium_uc_gc_profili.png) | Tablo başlığını ve eksik Arjinin satırını orijinal çıktıdan geri yükleyin. |
+| Kodon kullanımı | [Beş türün RSCU tablosu](bes_organizma_ortak_rscu000.csv) | Güncel sayımlar ve ribozomal referans listeleriyle karşılaştırın. |
+| GC dağılımları | [Beş türün GC sonuçları](scripts/Uye_C/sonuclar/) | Genom GC kaynaklarını ve betiklerin girdi yollarını kontrol edin. |
+| ENC ve CAI | [Gen düzeyindeki sonuçlar](results/tables/bes_organizma_enc_cai_ozet.csv) | Başlangıç kodonu ve ribozomal gen seçimini karşılaştırın. |
+| Amino asit bileşimi | [20 amino asit tablosu](nur_simsek_amino_asit_ve_gc_korelasyon%2055.csv) | Güncel CDS dosyalarıyla yüzdeleri doğrulayın. |
 
 ## Teslim öncesi kontrol
 
-- [ ] İnsan analizi için `Uye_C/` klasöründeki betikleri, tabloları ve grafikleri kontrol et. Doğrulanan sayıları ortak filtre tablosuna aktar.
+- [ ] Üye C betiklerinin girdi yollarını ve MANE seçim kaydını kontrol et.
 - [ ] Her tür için indirme tarihini, erişim numarasını ve kullanılan sürümü kaynak kaydından teyit et.
-- [ ] Ortak sayım biçimini kontrol et. Alanlar `gen_id`, `organizma`, `kodon` ve `sayi` olmalı. Geniş biçimdeki maya tablosunu birleştirmeden önce dönüştür.
+- [ ] Nihai sayım dosyalarında ortak şemayı koru (`gen_id,organizma,kodon,sayi`).
 - [ ] Eksik CSV ve JSON dosyalarını tam sürümleriyle değiştir. Nihai tablo, şekil ve rapor sayılarını karşılaştır.
 - [ ] Windows'ta çakışan `Plasmodium` ve `plasmodium` dosyalarına, içerikleri korunarak farklı adlar ver.
 - [ ] Ekip üyelerinin katkılarını, akran kod incelemelerini, toplantı notlarını ve yapay zekâ kullanım kayıtlarını tamamla.
