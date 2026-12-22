@@ -59,3 +59,11 @@ Ekip, Arda’nın E. coli CDS dosyasını 14 Kasım 2026 tarihinde indirdiğini 
 - **Kullanılan araç:** Gemini
 - **Amaç:** `streptomyces_CDS_temiz.fna` dosyasının dışa aktarılması, güncel `ortak_qc.py --profil streptomyces` betiğinin ham NCBI verisiyle çalıştırılıp karşılaştırılması, `scripts/bes_organizma_enc_cai_analiz.py` betiğinin beş organizmada uyumlu başlangıç kodonu ve ENC eksik-veri kuralıyla güncellenmesi, ribozomal gen listesi ve GC3s gerekçesi belgesinin hazırlanması.
 - **Doğrulama:** Kodlar Google Colab'da çalıştırıldı. `ortak_qc.py` çıktısı ile `streptomyces_CDS_temiz.fna` dosyasının 7.959/7.959 birebir örtüştüğü, güncellenen *S. coelicolor* değerlerinin (`ENC: 31,72 -> 31,58`, `CAI: 0,6277 -> 0,6254`) tutarlı olduğu ve elenen 26 `"ribosomal"` kaydının yapısal ribozomal protein olmadığı konsol çıktısıyla doğrulandı.
+- 
+- ### Üye C (Büşra) – 22 Aralık 2026
+- **Kullanılan araç:** Claude (claude.ai)
+- **Amaç:** Üye C betiklerinin (`kontrol.py`, `gc.analizleri.py`) depoda neden çalışmadığını bulmak ve düzeltmek; Üye C README'sini depo düzenine uyarlamak.
+- **İstem:** Üye C klasörünü, ödev sayfasını ve ekip arkadaşlarının geri bildirimini yükledim, betiklerin neden çöktüğünü ve nasıl düzeltileceğini sordum.
+- **Sonuç:** `kontrol.py` GC özet tablosunu `veri/` altında arıyordu ve tablonun son satırını alıyordu. Tablo ise `sonuclar/` altında ve beş organizmalıydı. Dosya yolu düzeltildi, satır `H. sapiens` etiketine göre seçildi. `gc.analizleri.py` çalışma dizinini değiştirip dosyalara kendi klasöründen ulaşmaya çalışıyordu. Dosya `gc_analizleri.py` olarak yeniden adlandırıldı, yollar depo köküne göre verildi, eksik girdi dosyası artık hata veriyor. README yolları ve dosya tablosu güncellendi. [PR #12](https://github.com/vefardacam/bioinformatics-codon-usage/pull/12).
+- **Doğrulama:** İki betiği kendi Windows bilgisayarımda (Python 3.15.2) çalıştırdım. `kontrol.py`: 19.231 tekil gen, 1.230.784 sayım satırı, 11.190.111 kodon, genom GC %40,869. `gc_analizleri.py`: E. coli 4.291, maya 6.002, insan 19.231, S. coelicolor 7.959, P. falciparum 5.352 gen. Özet tablo depodaki `gc_ozet_istatistikler.csv` ile aynı çıktı.
+- **Sınır:** Ham Ensembl CDS dosyasından MANE seçimi (382.428 → 19.293) ve ham genom sayımı bu çalışmada yeniden yapılmadı.
