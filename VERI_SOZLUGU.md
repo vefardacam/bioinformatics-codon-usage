@@ -133,3 +133,19 @@ Kökteki `ecoli_gc_analizi.py` son stopu dahil eder ve genel konum yüzdelerini 
 - `CAI_ribo_ort`, `CAI_ribo_medyan`: Ribozomal genlerin CAI ortalama/medyan değerleri.
 - `Fark_ribo_diger`: Ribozomal ve diğer genlerin ortalama CAI farkı (`CAI_ribo_ort - CAI_diger_ort`).
 - `MWU_p`: İki yönlü Mann–Whitney U testi p-değeri.
+
+### Üye D (Semanur) – Nihai Dosyalar
+
+| Dosya | Açıklama |
+| --- | --- |
+| `streptomyces_CDS_temiz.fna` | *S. coelicolor* A3(2) (`GCF_000203835.1`) temizlenmiş 7.959 CDS dizisi (nihai sürüm; `ortak_qc.py` çıktısıyla birebir aynı). |
+| `scripts/bes_organizma_enc_cai_analiz.py` | Beş organizmada aynı başlangıç kodonu (`s[3:-3]`) ve ENC eksik-veri kuralıyla çalışan, taşınabilir karşılaştırmalı analiz betiği (nihai sürüm). |
+| `results/tables/streptomyces_qc_sonuclari.csv` | Ham *S. coelicolor* CDS ve GFF verisi üzerinde `ortak_qc.py --profil streptomyces` kalite kontrol sonuç tablosu (nihai sürüm). |
+| `results/tables/streptomyces_ribozomal_genler.csv` | *S. coelicolor* CAI referansında kullanılan 63 yapısal ribozomal genin listesi ve metrikleri (nihai sürüm). |
+| `results/tables/bes_organizma_ribozomal_genler.csv` | Beş organizmanın CAI referansında kullanılan tüm yapısal ribozomal genlerin birleştirilmiş listesi (nihai sürüm). |
+| `results/tables/bes_organizma_enc_cai_ozet.csv` | Beş organizmada gen bazlı GC, GC3, GC3s, ENC ve CAI tablosu (nihai sürüm). |
+| `results/tables/bes_organizma_karsilastirma_ozet.csv` | Beş organizmanın özet istatistikleri (gen sayısı, ribozomal gen sayısı, ortalama GC3s, ENC ve CAI; nihai sürüm). |
+| `results/tables/bes_organizma_cai_istatistik.csv` | Beş organizmada ribozomal ve diğer genlerin CAI ortalama/medyan farkları ile Mann–Whitney U test sonuçları (nihai sürüm). |
+| `results/figures/bes_organizma_enc_gc3s_karsilastirma.png` | Beş organizma ENC–GC3s ve Wright eğrisi karşılaştırma grafiği (nihai sürüm). |
+| `results/figures/bes_organizma_cai_dagilimi.png` | Beş organizma CAI dağılım ve kutu grafiği (nihai sürüm). |
+| `Docs/streptomyces_ortak_qc_ve_surumler.md` | *S. coelicolor* indirme tarihi, yazılım/kütüphane sürümleri, `ortak_qc.py` özeti ve GC3s gerekçesi belgesi (nihai sürüm). |
