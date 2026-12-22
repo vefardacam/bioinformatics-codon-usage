@@ -71,8 +71,8 @@ for gene,t,s in fasta():
         values[j].append(v)
 test(len(seen)==n and next(table,None) is None,'FASTA veya sayım satır sayısı')
 print('Tekil gen:',len(seen),'Doğrulanan satır:',64*n,'Kodon toplamı:',tot)
-with open(data/'gc_ozet_istatistikler.csv',encoding='utf-8-sig') as f:
-    summary=list(csv.reader(f))[-1][1:]
+with open(base/'sonuclar'/'gc_ozet_istatistikler.csv',encoding='utf-8-sig') as f:
+    summary=next(row for row in csv.reader(f) if row and row[0]=='H. sapiens')[1:]
 calc=[round(func(v),2) for v in values for func in (mean,stdev,median)]
 test(calc==list(map(float,summary)),'GC özetinde fark')
 print('CDS GC, GC1, GC2, GC3 ortalamaları (%):',calc[::3])
