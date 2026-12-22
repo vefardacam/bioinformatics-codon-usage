@@ -54,3 +54,8 @@ Araçlar ChatGPT ve Codex. Aşağıdaki istemler konuşmalardan özetlenmiştir.
 ChatGPT/Codex ile ortak QC betiğine üç profil eklendi ve beş tür için filtre tablosu oluşturuldu. E. coli ve maya ham girdileriyle çalışıldı. İnsan, Streptomyces ve Plasmodium için üye raporları ve temiz FASTA dosyaları kullanıldı. Çalıştırma adımları ve sınırlılıklar [Üye A notlarında](docs/Arda.md) yer alıyor. Bu otomatik kontrol üyelerin bireysel çalıştırma veya akran inceleme beyanı değildir.
 
 Ekip, Arda’nın E. coli CDS dosyasını 14 Kasım 2026 tarihinde indirdiğini bildirdi. Tarih README, veri sözlüğü ve Üye A notlarına işlendi.
+
+### Üye D (Semanur) – 22 Aralık 2026
+- **Kullanılan araç:** Gemini
+- **Amaç:** `streptomyces_CDS_temiz.fna` dosyasının dışa aktarılması, güncel `ortak_qc.py --profil streptomyces` betiğinin ham NCBI verisiyle çalıştırılıp karşılaştırılması, `scripts/bes_organizma_enc_cai_analiz.py` betiğinin beş organizmada uyumlu başlangıç kodonu ve ENC eksik-veri kuralıyla güncellenmesi, ribozomal gen listesi ve GC3s gerekçesi belgesinin hazırlanması.
+- **Doğrulama:** Kodlar Google Colab'da çalıştırıldı. `ortak_qc.py` çıktısı ile `streptomyces_CDS_temiz.fna` dosyasının 7.959/7.959 birebir örtüştüğü, güncellenen *S. coelicolor* değerlerinin (`ENC: 31,72 -> 31,58`, `CAI: 0,6277 -> 0,6254`) tutarlı olduğu ve elenen 26 `"ribosomal"` kaydının yapısal ribozomal protein olmadığı konsol çıktısıyla doğrulandı.
