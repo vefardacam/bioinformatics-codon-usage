@@ -1,11 +1,14 @@
 """
 Beş organizmada (P. falciparum, S. cerevisiae, E. coli, H. sapiens, S. coelicolor)
-karşılaştırmalı ENC–GC3s ve CAI analiz betiği.
+karşılaştırmalı ENC–GC3s ve CAI analiz betiği (beş organizmada uyumlu başlangıç
+kodonu ve ENC eksik-veri kuralı ile).
 
 Çıktılar:
 - results/tables/bes_organizma_enc_cai_ozet.csv
 - results/tables/bes_organizma_karsilastirma_ozet.csv
 - results/tables/bes_organizma_cai_istatistik.csv
+- results/tables/streptomyces_ribozomal_genler.csv
+- results/tables/bes_organizma_ribozomal_genler.csv
 - results/figures/bes_organizma_enc_gc3s_karsilastirma.png
 - results/figures/bes_organizma_cai_dagilimi.png
 """
@@ -19,6 +22,8 @@ import subprocess
 import urllib.request
 from collections import Counter
 
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -64,10 +69,9 @@ def find_repo_root():
     if "__file__" in globals():
         script_dir = os.path.dirname(os.path.abspath(__file__))
         candidates.extend([script_dir, os.path.dirname(script_dir)])
-    candidates.append("/content/bioinformatics-codon-usage")
 
     for path in candidates:
-        if os.path.isfile(os.path.join(path, "streptomyces_enc_cai_ozet.csv")):
+        if os.path.isfile(os.path.join(path, "streptomyces_CDS_temiz.fna")):
             return path
 
     clone_dir = os.path.join(os.getcwd(), "bioinformatics-codon-usage")
@@ -116,7 +120,7 @@ def fetch_ncbi_cds(base_url, acc_prefix, dest):
 def read_fasta(path):
     opener = gzip.open if path.endswith(".gz") else open
     records, h, parts = [], None, []
-    with opener(path, "rt", encoding="utf-8", errors="ignore") as f:
+    with opener(path, "rt", encoding="utf-8-sig", errors="ignore") as f:
         for line in f:
             line = line.strip()
             if not line:
@@ -173,8 +177,21 @@ def calc_enc(counts):
     return float(min(61.0, max(20.0, enc)))
 
 
+def parse_header_meta(h):
+    def get_tag(tag):
+        m = re.search(rf"\[{tag}=([^\]]+)\]", h)
+        return m.group(1) if m else ""
+    return {
+        "gen_id": h.split()[0],
+        "locus_tag": get_tag("locus_tag"),
+        "gene": get_tag("gene"),
+        "protein": get_tag("protein"),
+        "baslik": h,
+    }
+
+
 def analyze_organism(org_label, clean_records, is_ribo_fn):
-    gene_counts, ribo_total, rows = [], Counter(), []
+    gene_counts, ribo_total, rows, ribo_meta = [], Counter(), [], []
     for h, s in clean_records:
         gid = h.split()[0]
         is_ribo = bool(is_ribo_fn(h))
@@ -190,7 +207,7 @@ def analyze_organism(org_label, clean_records, is_ribo_fn):
             sum(1 for c in syn_list if c[2] in ("G", "C")) / len(syn_list)
             if len(syn_list) > 0 else np.nan
         )
-        rows.append({
+        row = {
             "organizma": org_label,
             "gen_id": gid,
             "ribozomal_mi": is_ribo,
@@ -199,7 +216,10 @@ def analyze_organism(org_label, clean_records, is_ribo_fn):
             "GC3": sum(1 for c in codons_all if c[2] in ("G", "C")) / len(codons_all),
             "GC3s": gc3s_val,
             "ENC": calc_enc(c_body),
-        })
+        }
+        rows.append(row)
+        if is_ribo:
+            ribo_meta.append((len(rows) - 1, parse_header_meta(h)))
 
     weights = {}
     for _aa, cs in AA_CODONS.items():
@@ -213,7 +233,23 @@ def analyze_organism(org_label, clean_records, is_ribo_fn):
             row["CAI"] = float(math.exp(sum(math.log(weights[c]) for c in syn_list) / len(syn_list)))
         else:
             row["CAI"] = np.nan
-    return pd.DataFrame(rows)
+
+    ribo_rows = []
+    for row_idx, meta in ribo_meta:
+        r = rows[row_idx]
+        ribo_rows.append({
+            "organizma": org_label,
+            "gen_id": meta["gen_id"],
+            "locus_tag": meta["locus_tag"],
+            "gene": meta["gene"],
+            "protein": meta["protein"],
+            "uzunluk_bp": r["uzunluk_bp"],
+            "GC3s": round(r["GC3s"], 6) if pd.notna(r["GC3s"]) else np.nan,
+            "ENC": round(r["ENC"], 6),
+            "CAI": round(r["CAI"], 6) if pd.notna(r["CAI"]) else np.nan,
+            "baslik": meta["baslik"],
+        })
+    return pd.DataFrame(rows), pd.DataFrame(ribo_rows)
 
 
 def fmt_p(p):
@@ -245,7 +281,7 @@ def main():
         "assembly", "biogenesis", "acetyl", "modif", "hibernation", "modulation",
         "chaperone", "rescue", "peptidase", "protease", "hydrolase", "maturation", "regulator"
     )
-    df_ecoli = analyze_organism(
+    df_ecoli, ribo_ecoli = analyze_organism(
         "E. coli K-12",
         filter_cds(read_fasta(ecoli_path), allow_alt_starts=True),
         lambda h: ("ribosomal subunit protein" in h.lower() or "ribosomal protein" in h.lower())
@@ -264,7 +300,7 @@ def main():
         "transferase", "kinase", "factor", "biogenesis", "assembly", "processing",
         "like", "methyl", "chaperone", "export", "maturation", "regulator", "deubiquitin"
     )
-    df_yeast = analyze_organism(
+    df_yeast, ribo_yeast = analyze_organism(
         "S. cerevisiae S288C",
         filter_cds(read_fasta(yeast_path), allow_alt_starts=False, drop_mito=True),
         lambda h: ("ribosomal" in h.lower() and "protein" in h.lower())
@@ -283,7 +319,7 @@ def main():
         "transferase", "kinase", "factor", "methyl", "synthase", "silencing",
         "assembly", "biogenesis", "like", "processing", "maturation", "chaperone"
     )
-    df_pf = analyze_organism(
+    df_pf, ribo_pf = analyze_organism(
         "P. falciparum 3D7",
         filter_cds(read_fasta(pf_path), allow_alt_starts=False),
         lambda h: ("ribosomal protein" in h.lower() or "ribosomal subunit protein" in h.lower())
@@ -315,6 +351,8 @@ def main():
             break
         except Exception:
             continue
+    if not (os.path.isfile(human_cds_path) and os.path.getsize(human_cds_path) > 1000):
+        raise RuntimeError("Insan CDS dosyasi indirilemedi.")
 
     seen_enst, human_raw = set(), []
     for h, s in read_fasta(human_cds_path):
@@ -325,25 +363,34 @@ def main():
             human_raw.append((f"{h.split()[0]} [gene={sym}] [protein={desc}]", s))
 
     bad_hum = ("like", "kinase", "transferase", "assembly", "biogenesis", "factor", "pseudogene", "modifying")
-    df_human = analyze_organism(
+    df_human, ribo_human = analyze_organism(
         "H. sapiens (MANE)",
         filter_cds(human_raw, allow_alt_starts=False),
         lambda h: "ribosomal protein" in h.lower() and not any(b in h.lower() for b in bad_hum),
     )
 
-    print("5/5: S. coelicolor A3(2) yukleniyor...")
-    df_strep = pd.read_csv(os.path.join(repo_root, "streptomyces_enc_cai_ozet.csv"))
-    df_strep["organizma"] = "S. coelicolor A3(2)"
-    df_strep["ribozomal_mi"] = df_strep["ribozomal_mi"].astype(str).str.lower().isin(["true", "1", "evet"])
-    for col in ("GC", "GC3", "GC3s"):
-        if df_strep[col].max() > 1.5:
-            df_strep[col] = df_strep[col] / 100.0
-    df_strep = df_strep[["organizma", "gen_id", "ribozomal_mi", "uzunluk_bp", "GC", "GC3", "GC3s", "ENC", "CAI"]]
+    print("5/5: S. coelicolor A3(2) isleniyor (ortak kurallarla)...")
+    strep_path = os.path.join(repo_root, "streptomyces_CDS_temiz.fna")
+    bad_strep = (
+        "transferase", "kinase", "factor", "methyl", "synthase", "silencing",
+        "assembly", "biogenesis", "acetyl", "modif", "hibernation", "modulation",
+        "chaperone", "rescue", "peptidase", "protease", "hydrolase", "maturation", "regulator"
+    )
+    df_strep, ribo_strep = analyze_organism(
+        "S. coelicolor A3(2)",
+        filter_cds(read_fasta(strep_path), allow_alt_starts=True),
+        lambda h: ("ribosomal subunit protein" in h.lower() or "ribosomal protein" in h.lower())
+                  and not any(b in h.lower() for b in bad_strep),
+    )
 
     all_df = pd.concat([df_pf, df_yeast, df_ecoli, df_human, df_strep], ignore_index=True)
     for col in ("GC", "GC3", "GC3s", "ENC", "CAI"):
         all_df[col] = all_df[col].round(6)
     all_df.to_csv(os.path.join(tables_dir, "bes_organizma_enc_cai_ozet.csv"), index=False)
+
+    ribo_all = pd.concat([ribo_pf, ribo_yeast, ribo_ecoli, ribo_human, ribo_strep], ignore_index=True)
+    ribo_strep.to_csv(os.path.join(tables_dir, "streptomyces_ribozomal_genler.csv"), index=False)
+    ribo_all.to_csv(os.path.join(tables_dir, "bes_organizma_ribozomal_genler.csv"), index=False)
 
     summary_rows, stats_rows, p_map = [], [], {}
     for org in ORDER:
@@ -474,6 +521,7 @@ def main():
     plt.tight_layout(rect=[0, 0, 1, 0.95])
     fig2.savefig(os.path.join(figures_dir, "bes_organizma_cai_dagilimi.png"), dpi=300)
     plt.close(fig2)
+    print("Analiz tamamlandi.")
 
 
 if __name__ == "__main__":
