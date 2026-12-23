@@ -4,7 +4,7 @@
 **Grup 5 · MBG403 Biyoinformatik · 2026–2027 Güz**  
 Sivas Cumhuriyet Üniversitesi · Fen Fakültesi · Moleküler Biyoloji ve Genetik
 
-[Veri sözlüğü](VERI_SOZLUGU.md) · [Yapay zekâ günlüğü](YZ_GUNLUGU.md) · [Ortak filtre akışı](results/tables/ortak_filtre_akisi.csv) · [E. coli çalıştırma notları](docs/Arda.md)
+[Veri sözlüğü](VERI_SOZLUGU.md) · [Yapay zekâ günlüğü](YZ_GUNLUGU.md) · [Toplantı notları](toplantilar/TOPLANTI_NOTLARI.md) · [Ortak filtre akışı](results/tables/ortak_filtre_akisi.csv) · [Üye A notları](docs/Arda.md) · [Üye B RSCU notları](docs/UyeB_Maya_RSCU.md)
 
 **21 Aralık 2026 · Ortak kalite kontrolü.** Beş türde 42.835 temiz CDS var. E. coli ve mayada ham verilerden QC tekrarlandı. Diğer üç türde üye raporlarındaki eleme sayıları kullanıldı ve temiz diziler ortak betikten geçirildi. [Ayrıntılı yöntem](docs/Arda.md)
 
@@ -97,18 +97,18 @@ Beklenen kontrol çıktısı `Doğrulanan satır: 274624` şeklindedir. Bu sayı
 
 | Analiz | Depodaki çalışma | Son kontrolde yapılacak iş |
 |---|---|---|
-| Kodon kullanımı | [Beş türün RSCU tablosu](bes_organizma_ortak_rscu000.csv) | Güncel sayımlar ve ribozomal referans listeleriyle karşılaştırın. |
+| Kodon kullanımı | [Beş türün RSCU tablosu](02_organizma_kodon_rscu.csv) · [Üye B notları](docs/UyeB_Maya_RSCU.md) | 61 anlamlı kodon ve başlık doğrulandı; 6.002 çekirdek maya CDS'si esas alındı. |
 | GC dağılımları | [Beş türün GC sonuçları](scripts/Uye_C/sonuclar/) | Genom GC kaynaklarını ve betiklerin girdi yollarını kontrol edin. |
 | ENC ve CAI | [Gen düzeyindeki sonuçlar](results/tables/bes_organizma_enc_cai_ozet.csv) | Başlangıç kodonu ve ribozomal gen seçimini karşılaştırın. |
-| Amino asit bileşimi | [20 amino asit tablosu](nur_simsek_amino_asit_ve_gc_korelasyon%2055.csv) | Güncel CDS dosyalarıyla yüzdeleri doğrulayın. |
+| Amino asit bileşimi | [20 amino asit tablosu](04_amino_asit_bilesimi_ve_gc_korelasyon.csv) · [Özet tablo](03_organizma_ozet_istatistikler.csv) · [Analiz defteri](nur_simsek_plasmodium_ve_amino_asit_analizi.ipynb) | 20 AA (R dahil), geçerli JSON ve nihai beş tür sayılarıyla eşitlendi. |
 
 ## Teslim öncesi kontrol
 
 - [ ] Üye C betiklerinin girdi yollarını ve MANE seçim kaydını kontrol et.
 - [ ] Her tür için indirme tarihini, erişim numarasını ve kullanılan sürümü kaynak kaydından teyit et.
 - [ ] Nihai sayım dosyalarında ortak şemayı koru (`gen_id,organizma,kodon,sayi`).
-- [ ] Eksik CSV ve JSON dosyalarını tam sürümleriyle değiştir. Nihai tablo, şekil ve rapor sayılarını karşılaştır.
-- [ ] Windows'ta çakışan `Plasmodium` ve `plasmodium` dosyalarına, içerikleri korunarak farklı adlar ver.
+- [x] Eksik CSV ve JSON dosyalarını tam sürümleriyle değiştir (`02_organizma_kodon_rscu.csv`, `03_organizma_ozet_istatistikler.csv`, `04_amino_asit_bilesimi_ve_gc_korelasyon.csv`, `05_key_findings_summary.json` onarıldı ve eşitlendi).
+- [x] Windows'ta çakışan `Plasmodium` ve `plasmodium` dosyalarına, içerikleri korunarak farklı adlar ver (PR #11 ile `docs/taslak_plasmodium_not1.md` ve `docs/taslak_plasmodium_not2.md` olarak ayrıştırıldı).
 - [ ] Ekip üyelerinin katkılarını, akran kod incelemelerini, toplantı notlarını ve yapay zekâ kullanım kayıtlarını tamamla.
 - [ ] 24 Aralık 2026 saat 23.59'a kadar 8–12 sayfalık PDF raporu, GitHub deposunu ve sunumu teslim et. Her üye akran değerlendirmesini ayrı ve gizli gönderir.
 - [ ] 25 Aralık 2026 için 10 dakikalık sunumu ve 5 dakikalık soru-cevabı prova et.
