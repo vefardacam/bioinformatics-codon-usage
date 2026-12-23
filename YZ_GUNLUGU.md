@@ -59,11 +59,15 @@ Ekip, Arda’nın E. coli CDS dosyasını 14 Kasım 2026 tarihinde indirdiğini 
 - **Kullanılan araç:** Gemini
 - **Amaç:** `streptomyces_CDS_temiz.fna` dosyasının dışa aktarılması, güncel `ortak_qc.py --profil streptomyces` betiğinin ham NCBI verisiyle çalıştırılıp karşılaştırılması, `scripts/bes_organizma_enc_cai_analiz.py` betiğinin beş organizmada uyumlu başlangıç kodonu ve ENC eksik-veri kuralıyla güncellenmesi, ribozomal gen listesi ve GC3s gerekçesi belgesinin hazırlanması.
 - **Doğrulama:** Kodlar Google Colab'da çalıştırıldı. `ortak_qc.py` çıktısı ile `streptomyces_CDS_temiz.fna` dosyasının 7.959/7.959 birebir örtüştüğü, güncellenen *S. coelicolor* değerlerinin (`ENC: 31,72 -> 31,58`, `CAI: 0,6277 -> 0,6254`) tutarlı olduğu ve elenen 26 `"ribosomal"` kaydının yapısal ribozomal protein olmadığı konsol çıktısıyla doğrulandı.
--
-   ### Üye C (Büşra) – 22 Aralık 2026
-- **Kullanılan araç:** Claude (claude.ai)
-- **Amaç:** Üye C betiklerinin (`kontrol.py`, `gc.analizleri.py`) depoda neden çalışmadığını bulmak ve düzeltmek; Üye C README'sini depo düzenine uyarlamak.
-- **İstem:** Üye C klasörünü, ödev sayfasını ve ekip arkadaşlarının geri bildirimini yükledim, betiklerin neden çöktüğünü ve nasıl düzeltileceğini sordum.
-- **Sonuç:** `kontrol.py` GC özet tablosunu `veri/` altında arıyordu ve tablonun son satırını alıyordu. Tablo ise `sonuclar/` altında ve beş organizmalıydı. Dosya yolu düzeltildi, satır `H. sapiens` etiketine göre seçildi. `gc.analizleri.py` çalışma dizinini değiştirip dosyalara kendi klasöründen ulaşmaya çalışıyordu. Dosya `gc_analizleri.py` olarak yeniden adlandırıldı, yollar depo köküne göre verildi, eksik girdi dosyası artık hata veriyor. README yolları ve dosya tablosu güncellendi. [PR #12](https://github.com/vefardacam/bioinformatics-codon-usage/pull/12).
-- **Doğrulama:** İki betiği kendi Windows bilgisayarımda (Python 3.15.2) çalıştırdım. `kontrol.py`: 19.231 tekil gen, 1.230.784 sayım satırı, 11.190.111 kodon, genom GC %40,869. `gc_analizleri.py`: E. coli 4.291, maya 6.002, insan 19.231, S. coelicolor 7.959, P. falciparum 5.352 gen. Özet tablo depodaki `gc_ozet_istatistikler.csv` ile aynı çıktı.
-- **Sınır:** Ham Ensembl CDS dosyasından MANE seçimi (382.428 → 19.293) ve ham genom sayımı bu çalışmada yeniden yapılmadı.
+
+### Üye B (Feyza Ünal) – *S. cerevisiae* S288C ve RSCU Analizleri
+- **Kullanılan araçlar:** ChatGPT / Gemini
+- **Amaç:** *S. cerevisiae* S288C (`GCF_000146045.2`) çekirdek CDS kalite kontrolü (`ortak_qc_yeast.py`), mitokondriyal kayıtların (`NC_001224.1`, 19 kayıt) ön ayrımı, gen/tür düzeyinde RSCU hesaplamaları ve beş organizmalı RSCU / ΔRSCU ısı haritalarının hazırlanması.
+- **Doğrulama:** `scripts/dogrula.py` ile ham maya CDS/GFF girdileri üzerinden `ortak_qc.py --profil maya` tekrar çalıştırılarak 6.008 girdi, 6 uyarı ve 6.002 temiz çekirdek CDS sonucu birebir doğrulandı; başlığı ve ilk 23 kodonu eksik kalan `02_organizma_kodon_rscu.csv` dosyası 61 anlamlı kodonun tamamını içeren güncel `bes_organizma_ortak_rscu000.csv` sürümüyle onarıldı.
+
+### Üye E (Nur Şimşek) – *P. falciparum* 3D7, Amino Asit Bileşimi ve Depo Hijyeni (22–23 Aralık 2026)
+- **Kullanılan araçlar:** Gemini / Antigravity
+- **Amaç:** *P. falciparum* 3D7 (`GCF_000002765.6`, indirme tarihi 08.12.2026) kalite kontrolü, 67 çoklu izoformlu lokusun (`_t1/_t2/_t3`) veri kaybı olmadan benzersizleştirilmesi, 20 standart amino asit (GARP vs. FYMINK) korelasyon analizi, tekil `nur_simsek_plasmodium_ve_amino_asit_analizi.ipynb` defterinin oluşturulması ve kök dizindeki çakışan/kesik dosyaların temizlenmesi.
+- **Doğrulama:**
+  - PR #11 (`e6914aa`) ile Windows/macOS'ta çakışan `Plasmodium` / `plasmodium` dosyaları veri kaybı olmadan `docs/` altına ayrıştırıldı, 34 kalıntı/kopya/kırık dosya temizlendi ve tekil notebook tüm 6 kod hücresiyle çalıştırıldı (`ortak_qc.py --profil plasmodium`: 5.352/5.352 `GECTI`; `scripts/tablo_kontrol.py --gen 5352`: 342.528 satır, 4.099.702 kodon).
+  - Kesik `04_amino_asit_bilesimi_ve_gc_korelasyon.csv` (20 AA + Arjinin `R`), bozuk `05_key_findings_summary.json` (`json.load` doğrulamalı) ve eski `03_organizma_ozet_istatistikler.csv` (beş organizmanın nihai `42.835` gen ve güncel ENC/CAI/ribozomal sayılarıyla) eşitlendi.
