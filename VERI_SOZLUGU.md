@@ -148,4 +148,38 @@ Kökteki `ecoli_gc_analizi.py` son stopu dahil eder ve genel konum yüzdelerini 
 | `results/tables/bes_organizma_cai_istatistik.csv` | Beş organizmada ribozomal ve diğer genlerin CAI ortalama/medyan farkları ile Mann–Whitney U test sonuçları (nihai sürüm). |
 | `results/figures/bes_organizma_enc_gc3s_karsilastirma.png` | Beş organizma ENC–GC3s ve Wright eğrisi karşılaştırma grafiği (nihai sürüm). |
 | `results/figures/bes_organizma_cai_dagilimi.png` | Beş organizma CAI dağılım ve kutu grafiği (nihai sürüm). |
-| `Docs/streptomyces_ortak_qc_ve_surumler.md` | *S. coelicolor* indirme tarihi, yazılım/kütüphane sürümleri, `ortak_qc.py` özeti ve GC3s gerekçesi belgesi (nihai sürüm). |
+| `docs/streptomyces_ortak_qc_ve_surumler.md` | *S. coelicolor* indirme tarihi, yazılım/kütüphane sürümleri, `ortak_qc.py` özeti ve GC3s gerekçesi belgesi (nihai sürüm). |
+
+### Üye B (Feyza Ünal) – Nihai Dosyalar (*S. cerevisiae* S288C ve RSCU)
+
+| Dosya | Açıklama |
+| --- | --- |
+| `ortak_qc_yeast.py` | *S. cerevisiae* S288C (`GCF_000146045.2`) mitokondriyal ön ayrım ve çekirdek CDS kalite kontrol betiği. |
+| `yeast_qc_report.csv` | 6.008 çekirdek CDS kaydının kalite kontrol sonuçları (6.002 `GECTI`, 6 `UYARI`; 19 mitokondri kaydı ön ayrımda ayrıldı). |
+| `yeast_cds_clean.fna` | Kontrolden geçen 6.002 temiz çekirdek CDS dizisi. |
+| `yeast_codon_counts.csv` | 6.002 maya geni için geniş format 64 kodon sayım tablosu. |
+| `yeast_ortak_kodon_sayimi 9.csv` | Ortak dört sütunlu (`gen_id,organizma,kodon,sayi`) maya kodon sayım tablosu. |
+| `yeast_kodon_frekanslari33.csv` | 64 kodonun maya genelindeki toplam sayı, frekans ve yüzde tablosu. |
+| `yeast_species_rscu11.csv` | 61 anlamlı kodonun *S. cerevisiae* tür geneli ve gen ortalaması RSCU değerleri. |
+| `02_organizma_kodon_rscu.csv` | 61 anlamlı kodon × 5 organizma için tüm genler RSCU, ribozomal genler RSCU ve ΔRSCU (tam 61 kodon + başlık, `bes_organizma_ortak_rscu000.csv` ile eşitlendi). |
+| `yeast_species_rscu_heatmap 1.png` | *S. cerevisiae* tür geneli RSCU ısı haritası. |
+| `bes_organizma_rscu_heatmap0.png` | Beş organizma karşılaştırmalı RSCU ısı haritası. |
+| `ribozomal_vs_tum_genler_delta_rscu_heatmap60.png` | Beş organizmada ribozomal ve tüm genler ΔRSCU ısı haritası. |
+| `docs/UyeB_Maya_RSCU.md` | Maya kalite kontrolü, 6.002/6.004 mitokondri açıklaması ve RSCU doğrulama belgesi. |
+
+### Üye E (Nur Şimşek) – Nihai Dosyalar (*P. falciparum* 3D7 ve Amino Asit Bileşimi)
+
+| Dosya | Açıklama |
+| --- | --- |
+| `nur_simsek_plasmodium_ve_amino_asit_analizi.ipynb` | `ortak_qc.py` ve `scripts/tablo_kontrol.py` ile çalışan, kendi içinde tam (self-contained) ve tüm hücreleri doğrulanmış analiz defteri. |
+| `plasmodium_temiz_cds.fna55.gz` | *P. falciparum* 3D7 (`GCF_000002765.6`, indirme tarihi 08.12.2026) temizlenmiş 5.352 CDS dizisi (5.356 ham → 4 iç stop elendi). |
+| `nur_simsek_kalite_kontrol_raporu 5.md` | *P. falciparum* 3D7 bireysel kalite kontrol raporu ve elenen 4 kaydın listesi. |
+| `nur_simsek_gen_bazli_64_kodon_sayimi_genis_format 6.csv` | 5.352 benzersiz `gen_id` (67 çoklu izoformlu lokus `_t1/_t2/_t3` ile ayrıştırıldı) × 69 sütun geniş format 64 kodon tablosu. |
+| `nur_simsek_gen_bazli_kodon_uzun_format 6.csv` | Ortak dört sütunlu uzun format kodon tablosu (342.528 satır, 4.099.702 kodon; `scripts/tablo_kontrol.py` ile doğrulandı). |
+| `03_organizma_ozet_istatistikler.csv` | Beş organizmanın nihai ortak sayılarıyla (`5352`, `6002`, `19231`, `4291`, `7959`) eşitlenmiş özet GC, ENC, CAI, GARP/FYMINK ve nötralite tablosu. |
+| `04_amino_asit_bilesimi_ve_gc_korelasyon.csv` | 20 standart amino asit (Arjinin `R` dahil) × 5 organizma proteom frekansları, CDS GC Pearson `r` ve Spearman `ρ` korelasyon tablosu (`nur_simsek_amino_asit_ve_gc_korelasyon 55.csv` ile eşitlendi). |
+| `05_key_findings_summary.json` | Doğrulanmış geçerli JSON formatında *P. falciparum* QC, poli-Asn (`NNNNN+`), GARP/FYMINK korelasyonları ve TP53 kodon optimizasyonu özeti. |
+| `nur_simsek_fig01_bes_organizma_amino_asit_bilesimi 5.png` | Beş organizmada 20 amino asit ve GARP/FYMINK/Nötr proteom dağılımı (300 DPI). |
+| `nur_simsek_fig02_garp_ala_gly_pro_arg_karsilastirma 5.png` | Beş organizmada GC-zengin Ala, Gly, Pro ve Arg amino asitlerinin karşılaştırması (300 DPI). |
+| `nur_simsek_fig03_gc_ile_ala_gly_pro_arg_iliskisi 5.png` | CDS GC içeriği ile Ala, Gly, Pro ve Arg frekanslarının 2×2 doğrusal regresyon analizi (300 DPI). |
+| `nur_simsek_fig04_korelasyon_analizi 5.png` | GC metrikleri ve amino asitler Pearson korelasyon ısı haritası ile GARP/FYMINK regresyonu (300 DPI). |
